@@ -1086,6 +1086,26 @@ function applyRemote(raw) {
   }
   ensurePassengerSlot();
   syncCarPositions();
+  // GPS 를 공유하지 않는 차량: 다른 기기(기사·관리자)에서 상태가 바뀌면 이 기기의 위치 시뮬레이션도 맞춰
+  // 탑승자 화면의 ETA·경로선이 기사 화면과 같은 위치를 기준으로 계산되게 한다
+  const prevCarsRaw = (prevRaw && prevRaw.cars) || {};
+  state.cars.forEach(c => {
+    if (hasGpsFix(c)) return;
+    const ps = prevCarsRaw[c.id] ? prevCarsRaw[c.id].status : null;
+    const psPh = ps === 'boarding' ? 'enroute' : ps;
+    const ph = carPhase(c);
+    if (psPh === ph) return;
+    if (ph === 'driving') {
+      const startStop = stopById(c.tripFrom) ? c.tripFrom : (stopById(c.currentStop) ? c.currentStop : 'suwon');
+      carPosMap[c.id] = { ...(dirOf(c) === 'toHome' ? CAMPUS_KM : stopKm(startStop)) };
+      startCarMove(c);
+    } else if (ph === 'enroute') {
+      startCarMove(c);
+    } else {
+      delete carTrips[c.id];
+      carPosMap[c.id] = { ...carTargetKm(c) };
+    }
+  });
   render();
   if (!first) {
     detectAlerts(prevRaw, raw);
