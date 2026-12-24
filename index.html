@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3EFE5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="수원대 카풀">
 <title>수원대 학생총회 카풀</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
 :root{
@@ -625,6 +632,51 @@ h1,h2,h3,p{margin:0;}
 .sm-sub .sub-x:active{background:rgba(192,57,43,.18); color:var(--danger);}
 .smc-sub-empty{font-size:11.5px; color:var(--faint); font-weight:700;}
 .dtag.off{background:#9AA1AC;}
+
+/* ── 13. 추가: 화면 켜짐 유지 · 전체 현황 · 차량 팝업 · 예상 경로선 · 배차 대기 · 설치 안내 ── */
+.carchip.st-assigned .cc-dot{background:#D79A12;}
+.carchip.st-enroute .cc-dot{background:#2563EB;}
+.carchip.allboard{padding:0 12px; border-color:#BBDCC8; background:#EDF6F1; color:var(--green-d); font-weight:800;}
+.driver-banner .db-all{flex:none; margin-left:6px; height:30px; padding:0 10px; border:0; border-radius:999px; background:rgba(255,255,255,.2); color:#fff; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;}
+.driver-banner .db-all:active{background:rgba(255,255,255,.32);}
+.carcard-gps.wake{margin-top:6px;}
+.preroute-notice{margin-top:12px; border-radius:16px; padding:12px 15px; background:var(--green-soft); border:1.5px solid var(--green-line); color:var(--green-d); font-size:14.5px; font-weight:900; display:flex; gap:9px; align-items:flex-start; line-height:1.35;}
+.preroute-notice small{display:block; font-size:12px; font-weight:700; color:#3E6B55; margin-top:3px;}
+.eta-box.pre{background:var(--green-soft); color:var(--green-d); border:1.5px solid var(--green-line); box-shadow:none; font-size:15px; font-weight:900; padding:12px 15px 13px;}
+.eta-box.pre .eta-sub{color:#3E6B55; opacity:1;}
+#carPop{position:absolute; left:12px; right:12px; bottom:calc(var(--sheetH, 320px) + 14px); z-index:18; background:#fff; border-radius:16px; box-shadow:0 8px 26px rgba(15,23,42,.26), 0 0 0 1.5px rgba(30,41,59,.08); padding:12px 14px; display:none;}
+#carPop.show{display:block; animation:pop .16s ease;}
+#carPop .cp-close{position:absolute; right:8px; top:8px; width:28px; height:28px; border:0; border-radius:50%; background:#F1F1EE; font-size:15px; font-weight:800; cursor:pointer; color:#374151; line-height:1;}
+.cp-top{display:flex; align-items:center; gap:6px; padding-right:32px; flex-wrap:wrap;}
+.cp-no{font-size:17px; font-weight:900; color:var(--green-d); letter-spacing:-.2px;}
+.cp-name{font-size:12.5px; font-weight:800; color:#4B5563;}
+.cp-going{font-size:14px; font-weight:900; margin-top:5px; color:var(--ink);}
+.cp-meta{display:flex; gap:12px; flex-wrap:wrap; font-size:12.5px; font-weight:800; color:#374151; margin-top:4px;}
+#installHint{position:absolute; left:10px; right:10px; top:calc(84px + env(safe-area-inset-top)); z-index:29; display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.97); border:1.5px solid var(--green-line); border-radius:14px; padding:7px 8px 7px 12px; box-shadow:0 4px 14px rgba(15,23,42,.16);}
+#installHint[hidden]{display:none;}
+#installHint .ih-main{flex:1 1 auto; min-width:0; border:0; background:none; font-family:inherit; font-size:12.5px; font-weight:800; color:var(--green-d); text-align:left; cursor:pointer; padding:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#installHint .ih-x{flex:none; width:28px; height:28px; border:0; border-radius:50%; background:#F1F1EE; color:#4B5563; font-size:15px; font-weight:800; cursor:pointer; line-height:1;}
+.allcars-list{display:flex; flex-direction:column; gap:7px;}
+.allcar-row{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; border:1.5px solid #ECE9E2; background:#fff; border-radius:13px; padding:10px 12px; cursor:pointer; min-height:56px;}
+.allcar-row:active{background:#F6F6F2;}
+.allcar-row.cur{border-color:var(--green); background:#EDF6F1;}
+.allcar-row .ac-main{min-width:0; flex:1 1 auto;}
+.allcar-row .ac-lead{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.ac-no{font-size:15px; font-weight:900; color:var(--ink);}
+.ac-model{font-size:12px; font-weight:800; color:#4B5563;}
+.ac-pax{font-size:12.5px; font-weight:900; color:var(--green-d);}
+.ac-st{font-size:12.5px; font-weight:800; color:#374151; margin-top:3px; line-height:1.35;}
+.allcar-row.st-idle .ac-st{color:var(--muted);}
+.allcar-row.st-assigned .ac-st{color:var(--amber-d);}
+.allcar-row.st-enroute .ac-st{color:#1D4ED8;}
+.allcar-row.st-driving .ac-st{color:var(--green-d);}
+.allcar-row .ac-side{flex:none;}
+.ac-cur{font-size:11px; font-weight:900; color:var(--green-d); background:var(--green-soft); border:1px solid var(--green-line); border-radius:999px; padding:3px 7px; white-space:nowrap;}
+.ac-go{font-size:12px; font-weight:800; color:var(--green-d); white-space:nowrap;}
+.install-card .inst-steps{margin-top:10px; background:#F7F6F2; border-radius:14px; padding:12px 14px;}
+.inst-step b{font-size:13.5px; font-weight:900;}
+.inst-step ol{margin:6px 0 0; padding-left:18px; font-size:13.5px; line-height:1.65; font-weight:700;}
+.inst-step li{margin:2px 0;}
 </style>
 </head>
 <body>
@@ -651,6 +703,10 @@ h1,h2,h3,p{margin:0;}
     <div id="noticeBar" hidden><span class="nb-ic">📢</span><span id="noticeText"></span></div>
   </div>
   <div id="alertBar" role="alert" aria-live="assertive"></div>
+  <div id="installHint" hidden>
+    <button class="ih-main" id="installHintBtn" type="button">📲 홈 화면에 앱처럼 추가하면 전체 화면으로 열려요</button>
+    <button class="ih-x" id="installHintX" type="button" aria-label="설치 안내 닫기">×</button>
+  </div>
 
   <div id="zoombox" aria-label="지도 확대·축소">
     <button data-map="zin" aria-label="확대">+</button>
@@ -661,6 +717,7 @@ h1,h2,h3,p{margin:0;}
     <button class="float-btn" id="locBtn" data-map="loc"><span id="locIco"></span><span class="lbl">내 차</span></button>
   </div>
 
+  <div id="carPop" role="dialog" aria-label="차량 정보" hidden></div>
   <section id="sheet" aria-live="polite"></section>
   <div id="modalRoot"></div>
   <input type="file" id="carPhotoInput" accept="image/*" capture="environment" class="vh-file" aria-hidden="true" tabindex="-1">
@@ -1122,6 +1179,11 @@ function detectAlerts(prevRaw, raw) {
       const curNote = ((raw.notes || {}).car || {})[cb.carId];
       const pn = prevNote && prevNote.text, cn = curNote && curNote.text;
       if (cb.status !== 'done' && cn && cn !== pn) alertUser(`📝 ${cb.no}번 · 기사님 쪽지: ${cn}`, { kind: 'chime' });
+      if (cb.status === 'assigned' && cb.carId) {
+        const pc2 = ((prevRaw || {}).cars || {})[cb.carId];
+        const cc2 = (raw.cars || {})[cb.carId];
+        if (pc2 && cc2 && pc2.status === 'assigned' && cc2.status === 'enroute') alertUser(`🚗 ${cc2.label || '기사님'} 거점으로 출발했어요! 남은 시간과 지도 경로를 확인하세요`, { kind: 'chime' });
+      }
     }
   }
   // ── 탑승 문의 · 새 거점 요청 · 1:1 짧은 채팅 알림 ──
@@ -1344,6 +1406,8 @@ const state = {
   deselected: new Set(),// 관리자: 안 온 번호(탑승 제외)
   walkin: 0,            // 관리자: 번호 없이 탄 사람
   distOpen: false,      // 거점별 현황 펼침(기본 접힘)
+  carPopId: null,       // 탑승자 화면: 지도에서 탭한 차량 팝업 ID
+  allCarsOpen: false,   // 관리자: 전체 차량 현황 모달 열림
   me: null,             // 내 위치(km)
   _key: null,
   modalCb: null
@@ -1357,7 +1421,12 @@ const stopWaiting = (id, dir) => state.bookings.filter(b => b.stopId === id && (
 const stopAssigned = (id, carId = state.carId, dir) => state.bookings.filter(b => b.stopId === id && b.status === 'assigned' && b.carId === carId && (!dir || dirOf(b) === dir)).sort((a, b) => a.no - b.no);
 const carById = id => state.cars.find(c => c.id === id) || null;
 const maxSeats = () => Math.max(1, ...state.cars.map(c => c.seats));
-const carsAtStop = (id, dir) => state.cars.filter(c => c.status === 'boarding' && c.currentStop === id && (!dir || dirOf(c) === dir));
+// 차량 상태: idle(대기) → assigned(배차 완료·거점 출발 대기) → enroute(거점으로 이동 중) → driving(운행 중) → idle
+// (구버전 저장값 boarding 은 enroute 로 취급한다)
+const PRE_STOP_STATES = { assigned: 1, enroute: 1, boarding: 1 };
+const isPreStop = c => !!(c && PRE_STOP_STATES[c.status]);
+const carPhase = c => !c ? 'idle' : (c.status === 'boarding' ? 'enroute' : c.status);
+const carsAtStop = (id, dir) => state.cars.filter(c => isPreStop(c) && c.currentStop === id && (!dir || dirOf(c) === dir));
 const carAssignedPax = (car, stopId) => state.bookings.filter(b => b.stopId === stopId && b.status === 'assigned' && b.carId === car.id && dirOf(b) === dirOf(car)).reduce((s, b) => s + b.pax, 0);
 function assignWaitingToCar(car, stopId) {
   let used = 0;
@@ -1370,7 +1439,7 @@ function stopStats(id, dir) {
   const list = stopWaiting(id, dir);
   return { teams: list.length, pax: list.reduce((s, b) => s + b.pax, 0), nums: list.map(b => b.no).sort((a, b) => a - b) };
 }
-const activeCarStop = () => state.car.status === 'boarding' ? state.car.currentStop : null;
+const activeCarStop = () => isPreStop(state.car) ? state.car.currentStop : null;
 
 /* 거점별 탑승 가능 시간 */
 const stopTimesOf = id => state.stopTimes[id] || [];
@@ -1465,7 +1534,7 @@ function deleteCustomStop(stopId) {
   state.customSubStops = Object.assign({}, state.customSubStops); delete state.customSubStops[stopId];
   const nextST = Object.assign({}, state.stopTimes); delete nextST[stopId]; state.stopTimes = nextST;
   state.bookings.forEach(b => { if (b.stopId === stopId && (b.status === 'waiting' || b.status === 'assigned')) { b.status = 'cancelled'; b.cancelledAt = Date.now(); b.carId = null; } });
-  state.cars.forEach(c => { if (c.currentStop === stopId && (c.status === 'boarding' || c.status === 'driving')) { c.status = 'idle'; c.currentStop = null; c.tripPax = 0; c.tripWalkin = 0; c.tripFrom = null; c.lastUpdate = Date.now(); } });
+  state.cars.forEach(c => { if (c.currentStop === stopId && (isPreStop(c) || c.status === 'driving')) { c.status = 'idle'; c.currentStop = null; c.tripPax = 0; c.tripWalkin = 0; c.tripFrom = null; c.lastUpdate = Date.now(); } });
   fbUpdate({
     ['customStops/' + stopId]: null, ['stopTimes/' + stopId]: null, ['meta/stopDetails/' + stopId]: null, ['meta/stopNames/' + stopId]: null,
     ['hiddenStops/' + stopId]: null, ['subStopsEnabled/' + stopId]: null, ['customSubStops/' + stopId]: null
@@ -1578,6 +1647,7 @@ function initMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   }).addTo(leafletMap);
   leafletMap.setView(latLngOfKm(CAMPUS_KM), 10, { animate: false });
+  leafletMap.on('click', () => { if (state.carPopId) hideCarPopup(); });
 }
 
 function fitAll(animate = true) {
@@ -1616,7 +1686,8 @@ function zoomBy(f) {
 /* 핀 렌더 */
 function curCar() { return state.car; }
 function carTargetKm(car) {
-  if (car && car.status === 'boarding' && car.currentStop) return dirOf(car) === 'toHome' ? CAMPUS_KM : stopKm(car.currentStop);
+  // assigned(출발 대기) 상태에서는 아직 차가 대운동장에 있으므로 목표 지점은 대운동장이다
+  if (car && carPhase(car) === 'enroute' && car.currentStop) return dirOf(car) === 'toHome' ? CAMPUS_KM : stopKm(car.currentStop);
   if (car && car.status === 'driving' && car.currentStop) return dirOf(car) === 'toHome' ? stopKm(car.currentStop) : CAMPUS_KM;
   return CAMPUS_KM;
 }
@@ -1627,8 +1698,12 @@ function carKm(car) {
 }
 function carAnchorKm(car) {
   const p = carKm(car);
-  // 거점에 서 있을 때는 초록 말풍선 핀과 겹치지 않게 차 핀을 살짝 옆에 둔다 (GPS 위치일 때는 제외)
-  return car && car.status === 'boarding' && !hasGpsFix(car) ? { x: p.x + 0.50, y: p.y - 0.30 } : p;
+  // 거점에 도착해 서 있을 때는 초록 말풍선 핀과 겹치지 않게 차 핀을 살짝 옆에 둔다 (GPS 위치·이동 중에는 제외)
+  if (car && carPhase(car) === 'enroute' && !hasGpsFix(car)) {
+    const t = carTargetKm(car);
+    if (Math.hypot(p.x - t.x, p.y - t.y) < 0.08) return { x: p.x + 0.50, y: p.y - 0.30 };
+  }
+  return p;
 }
 function syncCarPositions() {
   state.cars.forEach(c => { if (!carPosMap[c.id]) carPosMap[c.id] = { ...carTargetKm(c) }; });
@@ -1658,13 +1733,14 @@ function tickCarTrips() {
     moved = true;
     if (p >= 1) {
       carPosMap[id] = { ...tr.to }; delete carTrips[id];
-      if (c.status === 'boarding' && c.currentStop) arrivedCar = c;
+      if (carPhase(c) === 'enroute' && c.currentStop) arrivedCar = c;
     }
   });
   if (moved) { updateCarMarkers(); updateEtaWidgets(); }
   if (arrivedCar && state.mode === 'admin' && arrivedCar.id === state.carId) {
     const stop = stopById(arrivedCar.currentStop);
-    if (stop) toast(`${arrivedCar.label}가 ${stop.name}에 도착했어요 · 탑승 대기 중`);
+    const at = dirOf(arrivedCar) === 'toHome' ? '수원대학교 대운동장' : (stop ? stop.name : '거점');
+    toast(`${arrivedCar.label} ${at} 도착 · 탑승 대기 중`);
   }
 }
 
@@ -1673,15 +1749,18 @@ const osrmCache = new Map();   // "pos;dest" -> 분
 const osrmLast = {};           // slot -> { min, at }
 const osrmPending = {};        // slot -> true
 const osrmLastReq = {};        // slot -> timestamp
+const osrmSlotGeo = {};        // slot -> { coords:[[lat,lng],...], at, destKey } 실제 도로 예상 경로선
+const OSRM_REQ_GAP_MS = 9000;  // 슬롯별 최소 요청 간격 (차량이 움직이면 이 간격으로 경로·ETA 갱신)
 function osrmKey(pos, dest) { return `${pos.lat.toFixed(3)},${pos.lng.toFixed(3)};${dest.lat.toFixed(3)},${dest.lng.toFixed(3)}`; }
+function routeDestKey(dest) { return `${dest.lat.toFixed(3)},${dest.lng.toFixed(3)}`; }
 function requestOsrm(slot, pos, dest, key) {
   if (osrmPending[slot]) return;
   const now = Date.now();
-  if (osrmLastReq[slot] && now - osrmLastReq[slot] < 12000) return;
+  if (osrmLastReq[slot] && now - osrmLastReq[slot] < OSRM_REQ_GAP_MS) return;
   osrmLastReq[slot] = now; osrmPending[slot] = true;
-  const url = `https://router.project-osrm.org/route/v1/driving/${pos.lng.toFixed(5)},${pos.lat.toFixed(5)};${dest.lng.toFixed(5)},${dest.lat.toFixed(5)}?overview=false`;
+  const url = `https://router.project-osrm.org/route/v1/driving/${pos.lng.toFixed(5)},${pos.lat.toFixed(5)};${dest.lng.toFixed(5)},${dest.lat.toFixed(5)}?overview=full&geometries=geojson`;
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 6000) : null;
+  const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 7000) : null;
   fetch(url, ctl ? { signal: ctl.signal } : undefined)
     .then(r => r.ok ? r.json() : null)
     .then(j => {
@@ -1690,6 +1769,16 @@ function requestOsrm(slot, pos, dest, key) {
         const min = Math.max(1, Math.round(rt.duration / 60));
         osrmCache.set(key, min);
         osrmLast[slot] = { min, at: Date.now() };
+        // 실제 도로 경로선(폴리라인) 좌표 — OSRM 은 [lng,lat] 순서라 [lat,lng] 로 뒤집는다
+        const cs = rt.geometry && Array.isArray(rt.geometry.coordinates) ? rt.geometry.coordinates : null;
+        if (cs && cs.length > 1) {
+          const step = Math.max(1, Math.ceil(cs.length / 400));
+          const coords = [];
+          for (let i = 0; i < cs.length; i += step) { const c = cs[i]; if (c && isFinite(c[0]) && isFinite(c[1])) coords.push([c[1], c[0]]); }
+          const lastC = cs[cs.length - 1];
+          if (lastC && isFinite(lastC[0]) && isFinite(lastC[1])) coords.push([lastC[1], lastC[0]]);
+          if (coords.length > 1) osrmSlotGeo[slot] = { coords, at: Date.now(), destKey: routeDestKey(dest) };
+        }
         updateEtaWidgets();
       }
     })
@@ -1769,10 +1858,57 @@ function updateEtaWidgets() {
     el.innerHTML = r.html;
   });
   if (typeof refreshHotBadges === 'function') refreshHotBadges();
+  updateRouteLine();
+  refreshCarPopup();
+}
+
+/* ── 5-2b. 지도 위 실제 도로 예상 경로선 (OSRM route geometry · 실패 시 직선 점선) ── */
+let routeLayer = null;
+function trackedRouteCar() {
+  if (state.mode === 'admin') {
+    const c = state.car; if (!c) return null;
+    const ph = carPhase(c);
+    if ((ph !== 'enroute' && ph !== 'driving') || !c.currentStop) return null;
+    return { car: c, stage: ph === 'enroute' ? 'pickup' : 'drop' };
+  }
+  // 탑승자 화면: 내 번호표 차량이 거점으로 오는 중(enroute)이거나 내가 타고 운행 중(driving)일 때
+  const b = myBooking(); if (!b || !b.carId) return null;
+  const c = carById(b.carId); if (!c) return null;
+  const ph = carPhase(c);
+  if (b.status === 'assigned' && ph === 'enroute') return { car: c, stage: 'pickup' };
+  if (b.status === 'riding' && ph === 'driving') return { car: c, stage: 'drop' };
+  return null;
+}
+function updateRouteLine() {
+  if (!leafletMap) return;
+  if (!routeLayer) routeLayer = L.layerGroup().addTo(leafletMap);
+  routeLayer.clearLayers();
+  const tr = trackedRouteCar();
+  if (!tr) return;
+  const car = tr.car, stage = tr.stage;
+  const stop = stopById(car.currentStop); if (!stop) return;
+  const dest = etaDestFor(stage, car, car.currentStop);
+  const slot = car.id + ':' + stage;
+  const pos = carLiveLatLng(car);
+  const e = calcEta(car, dest, slot);        // OSRM 요청·ETA 캐시 갱신 (요청은 슬롯별 스로틀)
+  if (e.arrived) return;                      // 이미 도착하면 경로선 없음
+  const color = stage === 'pickup' ? '#146C43' : '#926C15';
+  const start = [pos.lat, pos.lng];
+  const g = osrmSlotGeo[slot];
+  const solid = (g && g.coords && g.coords.length > 1 && g.destKey === routeDestKey(dest) && Date.now() - g.at < 150000) ? g.coords : null;
+  if (solid) {
+    const pts = [start].concat(solid);
+    L.polyline(pts, { color: '#FFFFFF', weight: 9, opacity: 0.85, className: 'route-casing', interactive: false, lineJoin: 'round' }).addTo(routeLayer);
+    L.polyline(pts, { color, weight: 6, opacity: 0.92, className: 'route-line solid', interactive: false, lineJoin: 'round', lineCap: 'round' }).addTo(routeLayer);
+  } else {
+    // 폴백: 직선 점선 (OSRM 응답 전·실패 시)
+    L.polyline([start, [dest.lat, dest.lng]], { color, weight: 5, opacity: 0.85, dashArray: '10 9', className: 'route-line fallback', interactive: false }).addTo(routeLayer);
+  }
 }
 function hotBitsFor(b) {
   const car = b && b.carId ? carById(b.carId) : null;
   if (!b || b.status !== 'assigned' || !car) return [];
+  if (carPhase(car) !== 'enroute') return [];   // 배차 완료·출발 대기 단계에서는 ETA/도착 임박 표시 없음
   const e = calcEta(car, etaDestFor('pickup', car, b.stopId), car.id + ':pickup');
   const left = car.seats - carAssignedPax(car, b.stopId);
   const bits = [];
@@ -1818,8 +1954,8 @@ function updateCarMarkers() {
         L.DomEvent.stopPropagation(e);
         const c = carById(car.id);
         if (!c) return;
-        if (state.mode === 'admin' && state.carId !== c.id) selectCar(c.id, { focus: false });
-        focusPoint(carAnchorKm(c), 6.0, 0.5);
+        if (state.mode === 'admin') { if (state.carId !== c.id) selectCar(c.id, { focus: false }); focusPoint(carAnchorKm(c), 6.0, 0.5); }
+        else { focusPoint(carAnchorKm(c), 6.0, 0.5); showCarPopup(c.id); }
       });
       carMarkers[car.id] = m;
     } else {
@@ -1873,6 +2009,53 @@ function renderPins() {
     });
   }
   updateCarMarkers();
+  updateRouteLine();
+}
+
+/* ── 5-4. 탑승 전 "지금 근처 오는 차" 미니 팝업 (지도 차량 마커 탭) ── */
+function carGoingText(c) {
+  const ph = carPhase(c);
+  const stop = c.currentStop ? stopById(c.currentStop) : null;
+  if (ph === 'driving') return dirOf(c) === 'toHome' ? (stop ? stop.name + '로 이동 중' : '거점으로 이동 중') : '수원대 대운동장으로 이동 중';
+  if (ph === 'enroute') return dirOf(c) === 'toHome' ? '수원대 대운동장 승차장으로 이동 중' : (stop ? stop.name + ' 거점으로 이동 중' : '거점으로 이동 중');
+  if (ph === 'assigned') return (stop ? stop.name + ' 배차 완료 · 출발 대기 중' : '배차 완료 · 출발 대기 중');
+  return '대기 중 · 수원대 대운동장';
+}
+function carPopupHtml(c) {
+  const ph = carPhase(c);
+  const reg = c.name.indexOf(c.label) === 0 ? c.name.slice(c.label.length).trim() : c.name;
+  const left = Math.max(0, (c.seats || 0) - carLoadPax(c));
+  let timeTxt = ph === 'assigned' ? '출발 대기 중' : '대기 중';
+  if (ph === 'enroute' || ph === 'driving') {
+    const stage = ph === 'enroute' ? 'pickup' : 'drop';
+    const dest = etaDestFor(stage, c, c.currentStop);
+    const e = calcEta(c, dest, c.id + ':' + stage);
+    timeTxt = e.arrived ? (ph === 'enroute' ? '거점 도착 · 탑승 대기 중' : '곧 도착') : `약 ${fmtMin(e.min)} 남음 · ${hhmm(e.arriveAt)} 예정`;
+  }
+  const icon = ph === 'driving' ? (dirOf(c) === 'toHome' ? '🏠' : '🏫') : ph === 'enroute' ? '🚗' : ph === 'assigned' ? '🚗' : '🅿️';
+  return `<button class="cp-close" data-act="car-pop-close" aria-label="차량 정보 닫기">×</button>
+    <div class="cp-top"><span class="cp-no">${esc(c.label)}</span><span class="cp-name">${esc(reg || c.name)}</span>${c.plate ? `<span class="plate-badge">${esc(c.plate)}</span>` : ''}</div>
+    <div class="cp-going">${icon} ${esc(carGoingText(c))}</div>
+    <div class="cp-meta"><span>⏱ ${esc(timeTxt)}</span><span>💺 ${left}석 남음</span></div>`;
+}
+function showCarPopup(id) {
+  const c = carById(id); if (!c) return;
+  state.carPopId = id;
+  const el = document.getElementById('carPop'); if (!el) return;
+  el.innerHTML = carPopupHtml(c); el.hidden = false; el.classList.add('show');
+}
+function refreshCarPopup() {
+  const el = document.getElementById('carPop'); if (!el) return;
+  if (!state.carPopId) return;
+  if (state.mode !== 'passenger') { hideCarPopup(); return; }
+  const c = carById(state.carPopId);
+  if (!c) { hideCarPopup(); return; }
+  el.innerHTML = carPopupHtml(c); el.hidden = false; el.classList.add('show');
+}
+function hideCarPopup() {
+  state.carPopId = null;
+  const el = document.getElementById('carPop'); if (!el) return;
+  el.classList.remove('show'); el.hidden = true; el.innerHTML = '';
 }
 
 /* ── 6. 시트 렌더 ────────────────────────────────── */
@@ -1907,6 +2090,8 @@ function render() {
   $('#locIco').innerHTML = state.mode === 'admin' ? ICON.carSm : ICON.target;
   $('#locBtn .lbl').textContent = state.mode === 'admin' ? '내 차' : '내 위치';
   renderPins();
+  if (state.carPopId) refreshCarPopup();
+  if (state.allCarsOpen) refreshAllCarsModal();
 }
 
 /* ── 6-1. 바텀시트 손잡이 · 접힘/기본/확장 ─────────── */
@@ -1918,7 +2103,8 @@ function sheetMiniText() {
   }
   const b = myBooking();
   if (b) {
-    const st = b.status === 'assigned' ? '지금 타세요' : b.status === 'riding' ? '운행 중' : b.status === 'done' ? '운행 완료' : '배차 대기 중';
+    const bcar = b.carId ? carById(b.carId) : null;
+    const st = b.status === 'assigned' ? (bcar && carPhase(bcar) === 'assigned' ? '배차 완료 · 출발 대기' : '지금 타세요') : b.status === 'riding' ? '운행 중' : b.status === 'done' ? '운행 완료' : '배차 대기 중';
     return `${b.no}번 번호표 · ${st} · ${stopById(b.stopId).name}`;
   }
   return `예약하기 · ${stopById(state.pStop).name} ${state.pDir === 'toHome' ? '귀가' : '학교행'}`;
@@ -1943,6 +2129,7 @@ function updateChrome() {
     bb.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     bb.title = soundOn ? '알림음 ON' : '알림음 OFF';
   }
+  updateInstallHint();
 }
 
 const SHEET_COLLAPSED_H = 70;
@@ -2023,7 +2210,7 @@ function passengerBooking() {
     const sel = state.pStop === s.id;
     const openCnt = openSlotsOf(s.id, state.pDir).length;
     // 이 거점에 지금 배차된 차량: 5분 이하 도착 임박 / 좌석 1석 남음 강조
-    const carHere = carsAtStop(s.id, state.pDir)[0];
+    const carHere = carsAtStop(s.id, state.pDir).find(c => carPhase(c) === 'enroute');
     let hotHtml = '';
     if (carHere) {
       const left = carHere.seats - carAssignedPax(carHere, s.id);
@@ -2077,8 +2264,14 @@ function passengerStatus(b) {
     title = '배차 대기 중';
     sub = isHome ? '대운동장에서 출발하는 귀가 차량이 배정되면 남은 시간을 알려드려요.' : '차량이 배정되면 거점까지 남은 시간을 알려드려요.';
   } else if (b.status === 'assigned') {
-    title = '지금 타세요';
-    sub = `${cn} 기사에게 ${b.no}번이라고 말해 주세요.${isHome ? ' 대운동장 승차예요.' : ''}`;
+    const ph = car ? carPhase(car) : 'assigned';
+    if (ph === 'assigned') {
+      title = '배차 완료 · 거점 출발 대기 중';
+      sub = `${cn}가 거점으로 출발하면 남은 시간과 지도 경로를 알려드려요.${isHome ? ' 대운동장 승차예요.' : ''}`;
+    } else {
+      title = '지금 타세요';
+      sub = `${cn} 기사에게 ${b.no}번이라고 말해 주세요.${isHome ? ' 대운동장 승차예요.' : ''}`;
+    }
     carLine = cn;
     carSub = car ? `좌석 ${car.seats}석` : '';
   } else if (b.status === 'riding') {
@@ -2092,9 +2285,12 @@ function passengerStatus(b) {
     carLine = cn;
     carSub = '운행 완료';
   }
-  const eta = b.status === 'assigned' && car
-    ? etaBox('pickup', car.id, b.stopId)
-    : (b.status === 'riding' && car ? etaBox('drop', car.id, b.stopId) : '');
+  // 배차 완료(assigned) 단계에서는 ETA·경로선을 표시하지 않고, '거점으로 출발'(enroute)부터 표시한다
+  let eta = '', preNote = '';
+  if (b.status === 'assigned' && car) {
+    if (carPhase(car) === 'enroute') eta = etaBox('pickup', car.id, b.stopId);
+    else if (carPhase(car) === 'assigned') preNote = `<div class="eta-box pre" data-eta-pre="assigned">🚗 배차 완료 · 거점 출발 대기 중<div class="eta-sub">${esc(cn)}가 출발하면 거점까지 남은 시간과 지도 경로를 알려드려요</div></div>`;
+  } else if (b.status === 'riding' && car) eta = etaBox('drop', car.id, b.stopId);
   // 도착 5분 이하 · 좌석 1석 남음 강조 배지 (OSRM 갱신 때마다 refreshHotBadges 로 다시 계산)
   const hotBadges = hotBadgesHtml(b);
   // 노쇼 방지: 탑승 재확인 버튼 (배차된 상태에서만)
@@ -2140,6 +2336,7 @@ function passengerStatus(b) {
         <div class="status-text"><div class="st-title">${title}</div><div class="st-sub">${esc(sub)}</div></div>
       </div>
       ${paxPhoto}
+      ${preNote}
       ${eta}
       ${hotBadges}
       ${reconfirm}
@@ -2163,12 +2360,16 @@ function adminSheet() {
   const st = state.car.status;
   if (st === 'driving') return adminDriving();
   if (st === 'idle') return adminIdle();
-  return adminBoarding();
+  if (st === 'assigned') return adminPreDepart('assigned');
+  return adminPreDepart('enroute');
 }
-function carStatusText(c) { return c.status === 'driving' ? '운행중' : c.status === 'boarding' ? '배차됨' : '대기'; }
+function carStatusText(c) {
+  const ph = carPhase(c);
+  return ph === 'driving' ? '운행중' : ph === 'enroute' ? '거점 이동' : ph === 'assigned' ? '배차됨' : '대기';
+}
 function carLoadPax(c) {
   if (c.status === 'driving') return c.tripPax || 0;
-  if (c.status === 'boarding') return carAssignedPax(c, c.currentStop) + (c.id === state.carId ? state.walkin : 0);
+  if (isPreStop(c)) return carAssignedPax(c, c.currentStop) + (c.id === state.carId ? state.walkin : 0);
   return 0;
 }
 function carStrip() {
@@ -2178,14 +2379,14 @@ function carStrip() {
       <span class="cc-dot"></span><span class="cc-l">${esc(c.label)}</span>
     </button>`;
   }).join('');
-  return `<div class="carstrip" aria-label="차량 선택">${chips}<button class="carchip add" data-act="a-caradd" aria-label="차량 추가">+</button></div>`;
+  return `<div class="carstrip" aria-label="차량 선택"><button class="carchip allboard" data-act="a-allboard" aria-label="전체 차량 현황">🚐 전체 현황</button>${chips}<button class="carchip add" data-act="a-caradd" aria-label="차량 추가">+</button></div>`;
 }
 // ?car=N 기사님 링크면 차량 선택 줄 대신 "기사님 화면 · N호차" 배너를 최상단에 고정한다
 function driverBanner() {
   if (!state.driverCarNo) return carStrip();
   const c = state.car;
   if (!c) return '';
-  return `<div class="driver-banner"><b>🚗 기사님 화면 · ${esc(c.label)}</b><span>${esc(c.name)} · ${c.seats}석</span></div>`;
+  return `<div class="driver-banner"><b>🚗 기사님 화면 · ${esc(c.label)}</b><span>${esc(c.name)} · ${c.seats}석</span><button class="db-all" data-act="a-allboard" aria-label="전체 차량 현황">🚐 전체 현황</button></div>`;
 }
 function gpsAgo(t) {
   if (!t) return '';
@@ -2208,11 +2409,14 @@ function carCard() {
   const pax = carLoadPax(c);
   const on = !!c.gpsSharing;
   const isHome = dirOf(c) === 'toHome';
-  const statusLine = c.status === 'boarding'
-    ? (isHome ? `대운동장 승차 배차됨 · ${stopById(c.currentStop).name} 귀가행` : `${stopById(c.currentStop).name} 배차됨 · 탑승 대기`)
-    : c.status === 'driving'
-      ? (isHome ? `운행 중 · ${stopById(c.currentStop).name}로 이동` : '운행 중 · 대운동장으로 이동')
-      : '대기 중 · 대운동장';
+  const ph = carPhase(c);
+  const statusLine = ph === 'assigned'
+    ? '배차 완료 · 거점 출발 대기 중'
+    : ph === 'enroute'
+      ? (isHome ? `대운동장 승차장으로 이동 중 · ${stopById(c.currentStop).name} 귀가행` : `거점으로 이동 중 · ${stopById(c.currentStop).name}`)
+      : ph === 'driving'
+        ? (isHome ? `운행 중 · ${stopById(c.currentStop).name}로 이동` : '운행 중 · 대운동장으로 이동')
+        : '대기 중 · 대운동장';
   const note = state.carNotes[c.id] ? state.carNotes[c.id].text : '';
   const plate = c.plate ? String(c.plate) : '';
   const photoHtml = c.photo
@@ -2237,6 +2441,10 @@ function carCard() {
       <div class="carcard-gps ${on ? 'on' : ''}">
         <span class="gps-lbl">📍 GPS 공유 <b>${on ? 'ON' : 'OFF'}</b><span class="gps-ago" id="gpsStatus">${esc(gpsShort(c))}</span></span>
         <button class="switch ${on ? 'on' : ''}" data-act="a-gps" role="switch" aria-checked="${on}" aria-label="${esc(c.label)} GPS 위치 공유 켜기/끄기"><span class="knob"></span></button>
+      </div>
+      <div class="carcard-gps wake ${wakeWanted ? 'on' : ''}" data-wake-row>
+        <span class="gps-lbl">🔆 화면 켜짐 유지 <b>${wakeWanted ? 'ON' : 'OFF'}</b><span class="gps-ago" id="wakeState">${esc(wakeStateText())}</span></span>
+        <button class="switch ${wakeWanted ? 'on' : ''}" data-act="a-wake" data-wake-switch role="switch" aria-checked="${wakeWanted ? 'true' : 'false'}" aria-label="화면 켜짐 유지 켜기/끄기"><span class="knob"></span></button>
       </div>
       <div class="carnote carplate">
         <div class="carnote-lbl">🔢 차량번호 <span>· 탑승자 번호표에 표시돼요</span></div>
@@ -2313,7 +2521,7 @@ function selectCar(id, opts = {}) {
   DataAdapter.saveSelectedCar(id);
   render();
   if (opts.focus !== false) {
-    if (c.status === 'boarding') focusStop(c.currentStop);
+    if (isPreStop(c)) focusStop(c.currentStop);
     else if (c.status === 'driving') fitPoints([stopKm(c.tripFrom || 'suwon'), CAMPUS_KM], 54);
     else focusPoint(carAnchorKm(c), 6.0, 0.52);
   }
@@ -2397,7 +2605,9 @@ function inqStrip() {
       ${cards}
     </div>`;
 }
-function adminBoarding() {
+// 배차 완료(assigned: 출발 대기, ETA·경로선 없음) / 거점으로 출발(enroute: ETA·경로선 표시)
+function adminPreDepart(phase) {
+  const enr = phase === 'enroute';
   const car = state.car;
   const stop = stopById(car.currentStop);
   const isHome = dirOf(car) === 'toHome';
@@ -2433,7 +2643,9 @@ function adminBoarding() {
           <button class="link-btn" data-act="a-pickstop">거점 변경</button>
         </div>
       </div>
-      ${etaBox('pickup', car.id, stop.id)}
+      ${enr
+        ? etaBox('pickup', car.id, stop.id)
+        : `<div class="preroute-notice" data-state="assigned"><span>🚗</span><div><b>배차 완료 · 거점 출발 대기 중</b><small>거점으로 출발을 누르면 거점까지 남은 시간과 지도 경로선이 표시돼요.</small></div></div>`}
       ${hoursToggle(stop.id, dirOf(car))}
       <div class="chips-head">
         <div class="ch-title">탑승자 ${selCount}팀 · ${selPax}명${state.walkin ? ` + 현장 ${state.walkin}명` : ''}</div>
@@ -2458,7 +2670,9 @@ function adminBoarding() {
       ${districtSection()}
     </div>
     <div class="sheet-foot admin-foot">
-      <button class="btn btn-primary full big" data-act="a-depart" ${total > 0 && over <= 0 ? '' : 'disabled'}>출발하기${total > 0 ? ` · ${total}명` : ''}</button>
+      ${enr
+        ? `<button class="btn btn-primary full big" data-act="a-depart" ${total > 0 && over <= 0 ? '' : 'disabled'}>출발하기${total > 0 ? ` · ${total}명` : ''}</button>`
+        : `<button class="btn btn-primary full big" data-act="a-enroute">🚗 거점으로 출발</button>`}
     </div>`;
 }
 function adminDriving() {
@@ -3115,20 +3329,38 @@ function selectStop(id, dir) {
   const car = state.car;
   const d = dir || dirOf(car);
   if (car.status === 'driving') { toast('운행 중에는 거점을 바꿀 수 없어요'); return; }
-  if (car.status === 'boarding' && car.currentStop === id && dirOf(car) === d) { focusStop(id); return; }
+  if (isPreStop(car) && car.currentStop === id && dirOf(car) === d) { focusStop(id); return; }
   // 이 차량의 이전 거점 배차(미탑승) 예약만 대기로 되돌리고, 새 거점·방향 대기 번호를 좌석 수만큼 배차한다
   state.bookings.forEach(b => { if (b.status === 'assigned' && b.carId === car.id) { b.status = 'waiting'; b.carId = null; } });
-  car.status = 'boarding'; car.dir = d; car.currentStop = id; car.lastUpdate = Date.now();
+  car.status = 'assigned'; car.dir = d; car.currentStop = id; car.lastUpdate = Date.now();
+  delete carTrips[car.id];
   assignWaitingToCar(car, id);
   state.deselected = new Set();
   state.walkin = 0;
   saveBookings(); saveCar();
   render();
   focusStop(id);
-  startCarMove(car);
   const st = stopStats(id, d);
   const place = d === 'toHome' ? `${stopById(id).name} 귀가행` : stopById(id).name;
-  toast(st.pax ? `${place}에 차를 보냈어요 · ${st.pax}명 대기` : `${place}에 차를 보냈어요 (대기 없음)`);
+  toast(st.pax ? `${place} 배차 완료 · 거점 출발 대기 중 · ${st.pax}명` : `${place} 배차 완료 · 거점 출발 대기 중 (대기 없음)`);
+}
+
+// 배차 완료(assigned) → 거점으로 출발(enroute): 이때부터 ETA·지도 경로선 표시
+function goEnroute() {
+  const car = state.car;
+  if (!car || carPhase(car) !== 'assigned' || !car.currentStop) return;
+  const stop = stopById(car.currentStop);
+  const isHome = dirOf(car) === 'toHome';
+  car.status = 'enroute'; car.lastUpdate = Date.now();
+  saveCar();
+  render();
+  updateRouteLine();
+  const toName = isHome ? '수원대학교 대운동장' : stop.name;
+  toast(`${car.label} ${toName}로 출발 · 남은 시간과 지도 경로를 표시할게요`);
+  startCarMove(car);
+  const destKm = isHome ? CAMPUS_KM : stop.km;
+  if (Math.hypot(carKm(car).x - destKm.x, carKm(car).y - destKm.y) > 0.05) fitPoints([carKm(car), destKm], 64);
+  else focusPoint(destKm, 6.4, 0.52);
 }
 
 function toggleChip(id) {
@@ -3138,7 +3370,7 @@ function toggleChip(id) {
 
 function depart() {
   const car = state.car;
-  if (car.status !== 'boarding') return;
+  if (!car || carPhase(car) !== 'enroute') return;
   const stopId = car.currentStop;
   const dir = dirOf(car);
   const list = stopAssigned(stopId, car.id, dir);
@@ -3184,21 +3416,24 @@ function arrive() {
   state.bookings.forEach(b => { if (b.status === 'riding' && b.carId === car.id) { b.status = 'done'; b.doneAt = Date.now(); stopPaxGps('booking', b.id, true); } });
   const donePax = car.tripPax || 0;
   recordTripStats(car, tripStopId, donePax);
+  // GPS를 공유하지 않는 차량은 도착 지점(학교행: 대운동장, 귀가행: 내린 거점)에 세운다
+  if (!hasGpsFix(car) && car.currentStop) carPosMap[car.id] = { ...(dirOf(car) === 'toHome' ? stopKm(car.currentStop) : CAMPUS_KM) };
+  delete carTrips[car.id];
   car.status = 'idle'; car.tripPax = 0; car.tripWalkin = 0; car.tripFrom = null; car.currentStop = null; car.lastUpdate = Date.now();
   saveBookings(); saveCar();
   const next = pickNextStop();
   {
     if (next) {
-      // 다음 거점·방향으로 자동 배차 (이 차량 좌석 수만큼)
-      car.status = 'boarding'; car.dir = next.dir; car.currentStop = next.id; car.lastUpdate = Date.now();
+      // 다음 거점·방향으로 자동 배차 (이 차량 좌석 수만큼) — 출발 대기(assigned) 상태로 두고 '거점으로 출발'을 기다린다
+      car.status = 'assigned'; car.dir = next.dir; car.currentStop = next.id; car.lastUpdate = Date.now();
       const used = assignWaitingToCar(car, next.id);
       if (used > 0) {
         state.deselected = new Set(); state.walkin = 0;
+        delete carTrips[car.id];
         saveBookings(); saveCar();
         render();
         focusStop(next.id);
-        startCarMove(car);
-        toast(`${donePax}명 하차 완료 · ${next.dir === 'toHome' ? next.name + ' 귀가행' : next.name}에 ${next.pax}명이 기다려 ${car.label}를 보냈어요`);
+        toast(`${donePax}명 하차 완료 · ${next.dir === 'toHome' ? next.name + ' 귀가행' : next.name}에 ${next.pax}명이 기다려 ${car.label} 배차 완료 · 거점 출발 대기 중`);
         return;
       }
       car.status = 'idle'; car.currentStop = null; car.lastUpdate = Date.now();
@@ -3239,7 +3474,7 @@ async function createBooking(name, phone4) {
   if (!slot || !isSlotOpen(stopId, slot) || !slotsForDir(dir).includes(slot)) { closeModal(); render(); toast('운영 중인 시간대를 골라 주세요'); return; }
   ensurePassengerSubStop();
   const subStop = enabledSubStops(stopId).includes(state.subStop) ? state.subStop : null;
-  const car = state.cars.find(c => c.status === 'boarding' && c.currentStop === stopId && dirOf(c) === dir && carAssignedPax(c, stopId) + state.pax <= c.seats) || null;
+  const car = state.cars.find(c => isPreStop(c) && c.currentStop === stopId && dirOf(c) === dir && carAssignedPax(c, stopId) + state.pax <= c.seats) || null;
   const assigned = !!car;
   const id = fbRoot ? fbRoot.child('bookings').push().key : ('b-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6));
   state._bookPending = true;
@@ -3302,7 +3537,7 @@ function cancelMyBooking() {
 }
 
 /* ── 8. 모달 ─────────────────────────────────────── */
-function closeModal() { modalRoot.innerHTML = ''; state.modalCb = null; state.inqChatId = null; }
+function closeModal() { modalRoot.innerHTML = ''; state.modalCb = null; state.inqChatId = null; state.allCarsOpen = false; }
 function openModal(html) { state.inqChatId = null; modalRoot.innerHTML = html; }
 function confirmModal({ title, body, confirmText, cancelText = '닫기', danger = true, onConfirm }) {
   state.modalCb = onConfirm;
@@ -3392,7 +3627,7 @@ function openStopPicker() {
         <button class="dirseg-b ${!isHome ? 'on' : ''}" data-mact="pickdir" data-dir="toCampus" role="tab" aria-selected="${!isHome}"><b>🏫 학교행</b><span>거점 → 대운동장 · 14시~00시</span></button>
         <button class="dirseg-b ${isHome ? 'on' : ''}" data-mact="pickdir" data-dir="toHome" role="tab" aria-selected="${isHome}"><b>🏠 귀가행</b><span>대운동장 → 거점 · 01시~06시</span></button>
       </div>
-      <p class="mc-sub" style="margin-top:10px">${isHome ? '거점을 고르면 차가 대운동장에서 승차해 그 거점으로 출발해요.' : '거점을 고르면 ' + esc(state.car.label) + '가 그 거점으로 이동하고, 대기 번호에 배차돼요.'}</p>
+      <p class="mc-sub" style="margin-top:10px">${isHome ? '거점을 고르면 차가 대운동장에서 승차 대기로 배차돼요. 거점으로 출발을 누르면 이동과 ETA·경로선이 표시돼요.' : '거점을 고르면 ' + esc(state.car.label) + '가 그 거점에 배차돼요. 거점으로 출발을 누르면 남은 시간과 지도 경로선이 표시돼요.'}</p>
       <div class="pick-list">${rows}</div>
     </div></div>`);
 }
@@ -3502,6 +3737,7 @@ function openNoticeModal() {
 function openMenu() {
   const authed = isAdminAuthed();
   const adminRows = authed ? `
+      <button class="menu-row" data-mact="m-allcars">🚐 전체 차량 현황<span>1~${state.cars.length}호차 한눈에 · 탭해서 전환</span></button>
       <button class="menu-row" data-mact="m-carlist">🚗 차량 관리<span>${state.cars.length}대 · 추가 · 수정 · 삭제</span></button>
       <button class="menu-row" data-mact="m-stoptimes">🕒 거점 탑승 시간 설정<span>학교행 · 귀가행 시간대 ON/OFF</span></button>
       <button class="menu-row" data-mact="m-stopdetails">📍 거점 · 세부역 관리<span>이름·집결지 수정 · 숨기기 · 삭제 · 세부역 편집</span></button>
@@ -3516,13 +3752,14 @@ function openMenu() {
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>메뉴</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       ${adminRows}
+      <button class="menu-row" data-mact="m-install">📲 홈 화면에 앱처럼 추가<span>${isStandalone() ? '이미 앱처럼 실행 중' : '아이콘으로 바로 열기 · 전체 화면'}</span></button>
       <button class="menu-row" data-mact="m-info">📖 검수 안내<span>관리자 · 기사 · 탑승자 화면 사용법</span></button>
       <div class="btn-row"><button class="btn btn-ghost full" data-mact="close">닫기</button></div>
     </div></div>`);
 }
 function openCarList() {
   const rows = state.cars.map(c => `<div class="menu-row car-row">
-      <div style="min-width:0"><div class="cc-l">${esc(c.name)}</div><div class="cc-m">${carStatusText(c)} · ${c.seats}석${c.status === 'boarding' && c.currentStop ? ' · ' + esc(stopById(c.currentStop).name) : ''}</div></div>
+      <div style="min-width:0"><div class="cc-l">${esc(c.name)}</div><div class="cc-m">${carStatusText(c)} · ${c.seats}석${isPreStop(c) && c.currentStop ? ' · ' + esc(stopById(c.currentStop).name) : ''}</div></div>
       <div class="car-row-btns"><button class="link-btn" data-mact="car-edit" data-id="${c.id}">수정</button><button class="link-btn danger" data-mact="car-del" data-id="${c.id}">삭제</button></div>
     </div>`).join('');
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
@@ -3586,6 +3823,10 @@ function openInfo() {
         <li><b>긴급 공지</b> — 메뉴 → 긴급 공지 1줄 로 올리면 모든 화면 상단에 빨간 배너로 실시간 표시돼요.</li>
         <li><b>바텀시트</b> — 손잡이(—)를 아래로 드래그하거나 탭하면 접혀서 지도가 넓게 보여요. 오른쪽 버튼으로 접힘 ↔ 기본 ↔ 확장.</li>
         <li><b>다중 차량</b> — 1호차~10호차를 따로 배차·운행하고, 메뉴 → 차량 관리에서 추가·수정·삭제할 수 있어요(좌석 1~12석).</li>
+        <li><b>배차 → 거점으로 출발 → 출발하기</b> — <b>배차하기</b>를 누르면 차량이 <b>배차 완료 · 거점 출발 대기 중</b>이 되고(이때는 ETA·경로선 없음), <b>🚗 거점으로 출발</b>을 누르면 그때부터 <b>거점까지 남은 시간(ETA)</b>과 지도 위 <b>차량 → 거점 실제 도로 예상 경로선</b>이 그려져요. 탑승자를 태우고 <b>출발하기</b>를 누르면 지도 경로선이 <b>차량 → 대운동장</b>(귀가행은 <b>대운동장 → 거점</b>)으로 바뀌고 목적지 ETA가 표시돼요. 도착 완료 후 실적이 누적돼요.</li>
+        <li><b>전체 차량 현황</b> — 관리자 차량 칩 줄의 <b>🚐 전체 현황</b>(또는 메뉴 → 전체 차량 현황)을 누르면 1~10호차 상태·인원·번호판을 한눈에 보고, 한 번 탭하면 그 호차로 전환돼요.</li>
+        <li><b>지금 근처 오는 차</b> — 탑승자 화면에서 지도 위 차량 아이콘을 탭하면 <b>호차 · 차량명 · 번호판 · 어디로 가는 중 · 남은 시간 · 남은 좌석</b>이 미니 카드로 떠요.</li>
+        <li><b>화면 켜짐 유지(Wake Lock)</b> — 기사·관리자 차량 카드의 <b>🔆 화면 켜짐 유지</b> 스위치를 켜면 운전 중 화면이 꺼지지 않아요(지원 브라우저에서). 메뉴 → <b>📲 홈 화면에 앱처럼 추가</b>로 홈 화면 아이콘(전체 화면 실행)으로도 쓸 수 있어요.</li>
         <li>초기에는 예약·대기 <b>0명</b>이에요. 메뉴 → <b>샘플 예약 채우기</b> / <b>전체 초기화</b>로 되돌릴 수 있어요.</li>
       </ul>
       <div class="btn-row"><button class="btn btn-ghost full" data-mact="close">확인</button></div>
@@ -3630,7 +3871,7 @@ function switchMode(mode) {
   render();
   if (mode === 'admin') {
     const st = state.car.status;
-    if (st === 'boarding') focusStop(state.car.currentStop);
+    if (isPreStop(state.car)) focusStop(state.car.currentStop);
     else if (st === 'driving') fitPoints([stopKm(state.car.tripFrom || 'suwon'), CAMPUS_KM], 54);
     else fitAll();
   } else {
@@ -3655,6 +3896,144 @@ function locateMe() {
   );
 }
 
+/* ── 10-2. 화면 켜짐 유지 (Screen Wake Lock API) ─────── */
+const WAKE_KEY = 'suwonCarpool.wake.v1';
+let wakeLock = null, wakeWanted = false;
+function wakeSupported() { return !!(typeof navigator !== 'undefined' && navigator.wakeLock && typeof navigator.wakeLock.request === 'function'); }
+function wakeStateText() {
+  if (!wakeSupported()) return '이 브라우저는 미지원';
+  if (wakeLock) return '화면 꺼짐 방지 중';
+  if (wakeWanted) return '켜는 중…';
+  return '켜면 운전 중 화면이 꺼지지 않아요';
+}
+async function acquireWakeLock(quiet) {
+  if (!wakeSupported()) { if (!quiet) toast('이 브라우저는 화면 켜짐 유지를 지원하지 않아요 · Chrome 앱에서 써 주세요'); return false; }
+  if (document.visibilityState !== 'visible') return false;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    try { wakeLock.addEventListener('release', () => { wakeLock = null; updateWakeUi(); }); } catch (e) {}
+    updateWakeUi();
+    return true;
+  } catch (e) {
+    wakeLock = null;
+    if (!quiet) toast('화면 켜짐 유지를 켤 수 없어요 · 배터리 절약 모드를 풀고 다시 눌러 주세요');
+    return false;
+  }
+}
+function updateWakeUi() {
+  const on = !!wakeWanted;
+  document.querySelectorAll('[data-wake-switch]').forEach(el => { el.classList.toggle('on', on); el.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  const st = document.getElementById('wakeState');
+  if (st) st.textContent = wakeStateText();
+  const row = document.querySelector('[data-wake-row]');
+  if (row) {
+    row.classList.toggle('on', !!wakeLock);
+    const b = row.querySelector('.gps-lbl b'); if (b) b.textContent = on ? 'ON' : 'OFF';
+  }
+}
+async function toggleWake() {
+  if (wakeWanted) {
+    wakeWanted = false;
+    try { localStorage.setItem(WAKE_KEY, '0'); } catch (e) {}
+    if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
+    render();
+    toast('화면 켜짐 유지를 껐어요');
+    return;
+  }
+  wakeWanted = true;
+  try { localStorage.setItem(WAKE_KEY, '1'); } catch (e) {}
+  const ok = await acquireWakeLock(false);
+  if (!ok) { wakeWanted = false; try { localStorage.setItem(WAKE_KEY, '0'); } catch (e) {} render(); return; }
+  render();
+  toast('🔆 화면 켜짐 유지 ON · 운전 중 화면이 꺼지지 않아요');
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && wakeWanted && !wakeLock) acquireWakeLock(true);
+});
+document.addEventListener('pointerdown', () => { if (wakeWanted && !wakeLock) acquireWakeLock(true); });
+
+/* ── 10-3. 홈 화면에 앱처럼 추가 (PWA manifest + 설치 안내) ── */
+const INSTALL_KEY = 'suwonCarpool.installHint.v1';
+let deferredInstall = null;
+function isStandalone() { try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; } }
+window.addEventListener('beforeinstallprompt', e => { try { e.preventDefault(); } catch (err) {} deferredInstall = e; });
+window.addEventListener('appinstalled', () => { deferredInstall = null; try { localStorage.setItem(INSTALL_KEY, '1'); } catch (e) {} updateInstallHint(); toast('📲 홈 화면에 추가했어요 · 아이콘으로 바로 열려요'); });
+function updateInstallHint() {
+  const el = document.getElementById('installHint'); if (!el) return;
+  let dismissed = false; try { dismissed = localStorage.getItem(INSTALL_KEY) === '1'; } catch (e) {}
+  el.hidden = dismissed || isStandalone();
+}
+function openInstallModal() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const inst = !!deferredInstall;
+  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card install-card" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>📲 홈 화면에 앱처럼 추가</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      ${isStandalone() ? `<p class="mc-sub" style="margin-top:0">이미 홈 화면 앱처럼 실행 중이에요. 🎉</p>` : `<p class="mc-sub" style="margin-top:0">홈 화면 아이콘으로 열면 주소창 없이 전체 화면으로 실행돼요.</p>`}
+      ${inst ? `<button class="btn btn-primary full big" data-mact="install-now">📲 지금 홈 화면에 추가하기</button>` : ''}
+      <div class="inst-steps">
+        <div class="inst-step"><b>${isIOS ? '아이폰 (Safari)' : isAndroid ? '안드로이드 (Chrome)' : '휴대폰 브라우저'}</b>
+          <ol>
+            ${isIOS
+              ? '<li>Safari 하단의 공유 버튼(□↑)을 눌러요</li><li>아래로 내려 <b>홈 화면에 추가</b>를 누르면 끝!</li>'
+              : '<li>오른쪽 위 <b>⋮</b> 메뉴를 눌러요</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르면 끝!</li>'}
+          </ol>
+        </div>
+        <p class="bk-note">카카오톡 안에서 열렸다면 화면 위의 <b>⋮</b> → <b>다른 브라우저로 열기</b>(Chrome/Safari) 후 추가해 주세요.</p>
+      </div>
+      <div class="btn-row" style="margin-top:14px"><button class="btn btn-ghost full" data-mact="close">닫기</button></div>
+    </div></div>`);
+}
+async function doInstall() {
+  if (!deferredInstall) { toast('아래 안내대로 홈 화면에 추가해 주세요'); return; }
+  try {
+    deferredInstall.prompt();
+    const choice = await deferredInstall.userChoice;
+    deferredInstall = null;
+    closeModal();
+    if (choice && choice.outcome === 'accepted') toast('홈 화면에 추가했어요 🎉'); else toast('설치를 취소했어요 · 나중에 메뉴에서 다시 추가할 수 있어요');
+  } catch (e) { closeModal(); }
+}
+
+/* ── 10-4. 전체 차량 현황판 (1~10호차 한눈에 · 탭해서 전환) ── */
+function allCarRowHtml(c) {
+  const ph = carPhase(c);
+  const stop = c.currentStop ? stopById(c.currentStop) : null;
+  const pax = carLoadPax(c);
+  let stTxt = '대기 중';
+  if (ph === 'driving') {
+    if (dirOf(c) === 'toHome') stTxt = (stop ? stop.name : '거점') + '로 이동 중';
+    else stTxt = (c.tripFrom && stopById(c.tripFrom) ? stopById(c.tripFrom).name + ' 출발 ' : '') + '대운동장 이동 중';
+  } else if (ph === 'enroute') {
+    stTxt = dirOf(c) === 'toHome' ? '대운동장 승차장으로 이동 중' : (stop ? stop.name + ' 거점으로 이동 중' : '거점으로 이동 중');
+  } else if (ph === 'assigned') {
+    stTxt = '배차 완료 · 거점 출발 대기 중' + (stop ? ' (' + stop.name + ')' : '');
+  }
+  const cur = c.id === state.carId;
+  return `<button class="allcar-row st-${esc(ph)} ${cur ? 'cur' : ''}" data-mact="allcar-go" data-id="${esc(c.id)}" aria-label="${esc(c.label)} ${esc(stTxt)}${cur ? ' · 지금 보는 중' : ' · 전환'}">
+      <div class="ac-main">
+        <div class="ac-lead"><span class="ac-no">${esc(c.label)}</span>${c.model ? `<span class="ac-model">· ${esc(c.model)}</span>` : ''}${c.plate ? `<span class="plate-badge">${esc(c.plate)}</span>` : ''}${pax ? `<span class="ac-pax">(${pax}명)</span>` : ''}</div>
+        <div class="ac-st">${esc(stTxt)}</div>
+      </div>
+      <div class="ac-side">${cur ? '<span class="ac-cur">지금 보는 중</span>' : '<span class="ac-go">전환 ›</span>'}</div>
+    </button>`;
+}
+function openAllCarsModal() {
+  state.allCarsOpen = true;
+  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card allcars-card" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>🚐 전체 차량 현황</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <p class="mc-sub" style="margin-top:0">1~${state.cars.length}호차 상태를 한눈에 보고, 한 번 탭하면 그 호차로 바로 전환해요.</p>
+      <div class="pick-list allcars-list" id="allCarsList">${state.cars.map(allCarRowHtml).join('')}</div>
+      <div class="btn-row" style="margin-top:14px"><button class="btn btn-ghost full" data-mact="close">닫기</button></div>
+    </div></div>`);
+}
+function refreshAllCarsModal() {
+  const list = document.getElementById('allCarsList');
+  if (!list) { state.allCarsOpen = false; return; }
+  list.innerHTML = state.cars.map(allCarRowHtml).join('');
+}
+
 /* ── 11. 이벤트 바인딩 ───────────────────────────── */
 sheet.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
@@ -3675,9 +4054,10 @@ sheet.addEventListener('click', e => {
     case 'a-selectall': state.deselected = new Set(); render(); break;
     case 'a-wminus': state.walkin = Math.max(0, state.walkin - 1); render(); break;
     case 'a-wplus': state.walkin = Math.min(state.car.seats, state.walkin + 1); render(); break;
+    case 'a-enroute': goEnroute(); break;
     case 'a-depart': depart(); break;
     case 'a-arrive': arrive(); break;
-    case 'a-pickstop': state.pickDir = state.car.status === 'boarding' ? dirOf(state.car) : (state.pickDir || 'toCampus'); openStopPicker(); break;
+    case 'a-pickstop': state.pickDir = isPreStop(state.car) ? dirOf(state.car) : (state.pickDir || 'toCampus'); openStopPicker(); break;
     case 'a-end': openEndModal(); break;
     case 'a-stoptime': toggleStopTime(el.dataset.stop, el.dataset.slot); break;
     case 'a-stoptime-all': setStopTimes(el.dataset.stop, el.dataset.val, el.dataset.dir); break;
@@ -3724,8 +4104,10 @@ sheet.addEventListener('click', e => {
       break;
     }
     case 'a-carchip': selectCar(el.dataset.id); break;
+    case 'a-allboard': openAllCarsModal(); break;
     case 'a-caradd': openCarModal(null); break;
     case 'a-gps': toggleGps(); break;
+    case 'a-wake': toggleWake(); break;
     case 'a-photo-view': openCarPhotoModal(state.car && state.car.id); break;
     case 'a-photo-del': {
       const cid = state.car && state.car.id; const cc = carById(cid); if (!cc) break;
@@ -3769,6 +4151,18 @@ sheet.addEventListener('change', e => {
       setCarPhoto(targetId, dataUrl);
     });
   });
+})();
+// 차량 미니 팝업 닫기
+(function bindCarPop() {
+  const el = document.getElementById('carPop');
+  if (!el) return;
+  el.addEventListener('click', e => { if (e.target.closest('[data-act="car-pop-close"]')) hideCarPopup(); });
+})();
+// 첫 방문 설치 안내 배너
+(function bindInstallHint() {
+  const b = document.getElementById('installHintBtn'), x = document.getElementById('installHintX');
+  if (b) b.addEventListener('click', () => openInstallModal());
+  if (x) x.addEventListener('click', () => { try { localStorage.setItem(INSTALL_KEY, '1'); } catch (e) {} updateInstallHint(); toast('설치 안내를 닫았어요 · 메뉴에서 다시 열 수 있어요'); });
 })();
 // 알림 배너 닫기
 (function bindAlertClose() {
@@ -3885,6 +4279,16 @@ modalRoot.addEventListener('click', e => {
     confirmModal({ title: `${c.label} 차량을 삭제할까요?`, body: `이 차량에 배차된 번호는 <b>대기</b>로 돌아가고, 차량이 목록에서 빠져요.`, confirmText: '삭제', cancelText: '취소', danger: true, onConfirm: () => deleteCar(c.id) });
     return;
   }
+  if (act === 'm-allcars') { openAllCarsModal(); return; }
+  if (act === 'allcar-go') {
+    const c = carById(el.dataset.id); if (!c) return;
+    if (state.driverCarNo && carNoOf(c) !== state.driverCarNo) { toast(`기사님 링크에서는 자기 호차(${state.driverCarNo}호차)만 열 수 있어요`); return; }
+    closeModal();
+    selectCar(c.id);
+    return;
+  }
+  if (act === 'm-install') { openInstallModal(); return; }
+  if (act === 'install-now') { doInstall(); return; }
   if (act === 'm-info') { openInfo(); return; }
   if (act === 'm-reset') {
     confirmModal({ title: '전체 초기화할까요?', body: '예약·번호·차량·시간 설정이 모두 처음 상태(<b>대기 0명</b>)로 돌아가요.', confirmText: '초기화', cancelText: '취소', danger: true, onConfirm: resetSeed });
@@ -3910,14 +4314,15 @@ modalRoot.addEventListener('click', e => {
       c.lastUpdate = Date.now();
       if (stopVal !== null && c.status !== 'driving') {
         if (stopVal) {
-          if (c.status !== 'boarding' || c.currentStop !== stopVal) {
+          if (!isPreStop(c) || c.currentStop !== stopVal) {
             state.bookings.forEach(b => { if (b.status === 'assigned' && b.carId === c.id) { b.status = 'waiting'; b.carId = null; } });
-            c.status = 'boarding'; c.currentStop = stopVal; c.tripPax = 0; c.lastUpdate = Date.now();
+            c.status = 'assigned'; c.currentStop = stopVal; c.tripPax = 0; c.lastUpdate = Date.now();
+            delete carTrips[c.id];
             carPosMap[c.id] = { ...carTargetKm(c) };
             assignWaitingToCar(c, stopVal);
             state.deselected = new Set(); state.walkin = 0;
           }
-        } else if (c.status === 'boarding') {
+        } else if (isPreStop(c)) {
           state.bookings.forEach(b => { if (b.status === 'assigned' && b.carId === c.id) { b.status = 'waiting'; b.carId = null; } });
           c.status = 'idle'; c.currentStop = null; c.lastUpdate = Date.now();
           state.deselected = new Set(); state.walkin = 0;
@@ -3933,7 +4338,7 @@ modalRoot.addEventListener('click', e => {
       if (plateVal) nc.plate = plateVal;
       state.cars.push(nc); state.carId = nc.id; state.deselected = new Set(); state.walkin = 0;
       DataAdapter.saveSelectedCar(nc.id);
-      if (stopVal) { nc.status = 'boarding'; nc.currentStop = stopVal; assignWaitingToCar(nc, stopVal); }
+      if (stopVal) { nc.status = 'assigned'; nc.currentStop = stopVal; assignWaitingToCar(nc, stopVal); }
       syncCarPositions();
       saveCar(); saveBookings(); closeModal(); render();
       focusPoint(carAnchorKm(nc), 6.0, 0.52);
@@ -4023,6 +4428,9 @@ function boot() {
     if (cp >= 1 && cp <= 10) state.driverCarNo = cp;
   } catch (e) {}
   try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
+  try { wakeWanted = localStorage.getItem(WAKE_KEY) === '1'; } catch (e) {}
+  // 서비스 워커(홈 화면 앱 설치 조건) 등록 — 실패해도 앱 동작에는 영향 없음
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 
   const d = DataAdapter.load();
   applySnapshot(d);
@@ -4046,6 +4454,8 @@ function boot() {
   setInterval(updateGpsStatusText, 10000);
   setInterval(tickCarTrips, 500);
   render();
+  updateInstallHint();
+  if (wakeWanted) setTimeout(() => { acquireWakeLock(true); }, 300);
   requestAnimationFrame(() => fitAll(false));
   initRealtime();
   if (state.driverCarNo) setTimeout(() => toast(`기사님 화면 · ${state.driverCarNo}호차 링크로 접속했어요`, 2600), 400);
