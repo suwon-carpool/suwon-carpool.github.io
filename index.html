@@ -1624,7 +1624,10 @@ function detectAlerts(prevRaw, raw) {
       const q = curQ[freshQ[0]];
       const more = freshQ.length > 1 ? ` 외 ${freshQ.length - 1}건` : '';
       const who = `${q.name || '이름 없음'} · ${q.pax || 1}명`;
-      if (q.type === 'pickup') alertUser(`🙋 현위치 탑승 요청이 왔어요! (${who}${q.nearestStopName ? ' · ' + q.nearestStopName + (q.nearestDistKm != null ? ' ' + nrFmtDist(Number(q.nearestDistKm)) : '') : ''})${more}`, { kind: 'new' });
+      if (q.type === 'pickup') {
+        alertUser(`🙋 현위치 탑승 요청이 왔어요! (${who}${q.nearestStopName ? ' · ' + q.nearestStopName + (q.nearestDistKm != null ? ' ' + nrFmtDist(Number(q.nearestDistKm)) : '') : ''})${more}`, { kind: 'new' });
+        if (q.lat != null && q.lng != null) { try { focusPoint(kmOf(Number(q.lat), Number(q.lng)), 2.4, 0.5); } catch (e) {} }
+      }
       else if (q.type === 'new_stop') alertUser(`🔔 [${inqLabel(q)}] 새 거점 요청이 왔어요! (${who})${more}`, { kind: 'new' });
       else alertUser(`🔔 [${inqLabel(q)}] 탑승 문의가 왔어요! (${who})${more}`, { kind: 'new' });
     }
