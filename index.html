@@ -827,6 +827,34 @@ body{background:#E7EEF7;}
 .modal-back.center .modal-card{border-radius:22px;}
 .bk-sum,.inq-meta{background:#F8FAFC;}
 .chat-msg.me .cm-b{background:linear-gradient(135deg,#2563EB,#1D4ED8); border-color:#2563EB;}
+/* ── 운행 중 추가 픽업(경유 합승 배차) ─────────────── */
+.extrapick{margin-top:9px; padding:9px 10px 8px; border-radius:14px; border:1.5px solid #BFDBFE; background:#EFF6FF;}
+.extrapick.is-full{border-color:#A7F3D0; background:#ECFDF5;}
+.extrapick .ep-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.extrapick .ep-title{font-size:13.5px; font-weight:900; color:#1D4ED8; letter-spacing:-.2px; min-width:0;}
+.extrapick.is-full .ep-title{color:#047857;}
+.extrapick .ep-left{flex:none; font-size:11.5px; font-weight:900; color:#fff; background:#2563EB; border-radius:999px; padding:3px 8px; white-space:nowrap;}
+.extrapick .ep-left.is-full{background:#10B981;}
+.extrapick .ep-hint{font-size:11.5px; font-weight:700; color:#1E40AF; margin-top:4px; line-height:1.4;}
+.extrapick .ep-empty{margin-top:6px; font-size:12.5px; font-weight:800; color:#475569;}
+.extrapick .ep-empty.is-full{color:#047857; font-weight:900;}
+.extrapick .ep-list{display:flex; flex-direction:column; gap:6px; margin-top:7px;}
+.extrapick .ep-added{display:flex; flex-direction:column; gap:4px; margin-top:6px;}
+.extrapick .ep-added-chip{display:flex; align-items:center; gap:5px; flex-wrap:wrap; padding:5px 8px; border-radius:9px; background:#fff; border:1.5px solid #A7F3D0; font-size:11.5px; font-weight:800; color:#065F46;}
+.extrapick .ep-added-chip b{font-weight:900;}
+.extrapick .ep-undo{flex:none; margin-left:auto; height:26px; padding:0 8px; border-radius:8px; border:1.5px solid #CBD5E1; background:#F8FAFC; font-family:inherit; font-size:11px; font-weight:900; color:#475569; cursor:pointer;}
+.ep-row{display:flex; align-items:center; gap:7px; width:100%; min-height:48px; padding:7px 9px; border-radius:12px; border:1.5px solid #BFDBFE; background:#fff; text-align:left; font-family:inherit; cursor:pointer; color:inherit; box-shadow:0 2px 6px rgba(37,99,235,.08);}
+.ep-row:active{background:#DBEAFE;}
+.ep-row .ep-no{flex:none; font-size:12px; font-weight:900; color:#fff; background:#1D4ED8; border-radius:8px; padding:3px 6px; white-space:nowrap;}
+.ep-row .ep-where{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; text-align:left;}
+.ep-row .ep-where b{font-size:12.5px; font-weight:900; color:#0F172A; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ep-row .ep-where small{font-size:10.5px; font-weight:700; color:#64748B; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ep-row .ep-pax{flex:none; font-size:12px; font-weight:900; color:#1D4ED8; white-space:nowrap;}
+.ep-row .ep-go{flex:none; font-size:10.5px; font-weight:900; color:#fff; background:linear-gradient(135deg,#2563EB,#1D4ED8); border-radius:999px; padding:5px 8px; white-space:nowrap;}
+.ep-row.ep-car-row .ep-go{background:linear-gradient(135deg,#059669,#10B981);}
+.ep-row.ep-car-row .ep-no{background:#059669; min-width:42px; text-align:center;}
+.dist-card .dcars.run{color:#059669;}
+
 </style>
 </head>
 <body>
@@ -1354,7 +1382,7 @@ function detectAlerts(prevRaw, raw) {
     const pb = prevB[id], cb = curB[id];
     if (id && cb) {
       if ((!pb || pb.status !== 'assigned') && cb.status === 'assigned') alertUser(`🚗 배차 완료! ${cb.no}번 · ${carNameOf(cb.carId)}에 타세요`, { kind: 'chime' });
-      if ((!pb || pb.status !== 'riding') && cb.status === 'riding') alertUser(`🚐 ${cb.no}번 · 기사님이 출발했어요!`, { kind: 'chime' });
+      if ((!pb || pb.status !== 'riding') && cb.status === 'riding') alertUser(cb.extraPickup ? `🚗 배차 완료! ${cb.no}번 · ${carNameOf(cb.carId)}에 타세요` : `🚐 ${cb.no}번 · 기사님이 출발했어요!`, { kind: 'chime' });
       if ((!pb || pb.status !== 'done') && cb.status === 'done') alertUser(`🏁 ${cb.no}번 · 목적지에 도착했어요`, { kind: 'arrive' });
       const prevNote = (((prevRaw || {}).notes || {}).car || {})[cb.carId];
       const curNote = ((raw.notes || {}).car || {})[cb.carId];
@@ -1413,8 +1441,10 @@ function detectArrival() {
   if (state.mode === 'admin') return;
   const b = myBooking();
   if (!b || !b.carId) return;
-  if (b.status !== 'assigned' && b.status !== 'waiting') return;
+  const isExtra = b.status === 'riding' && b.extraPickup;   // 운행 중 경유 추가 픽업 — 내 승차지에 거의 도착했을 때 알림
+  if (b.status !== 'assigned' && b.status !== 'waiting' && !isExtra) return;
   const c = carById(b.carId); if (!c || !hasGpsFix(c)) return;
+  if (isExtra && carPhase(c) !== 'driving') return;
   const s = stopById(b.stopId); if (!s) return;
   const dist = haversineKm(c.lat, c.lng, s.lat, s.lng);
   if (dist <= 0.45 && !arrivalAlerted[b.id]) { arrivalAlerted[b.id] = true; alertUser(`📍 ${b.no}번 · ${c.label}가 ${s.name}에 거의 도착했어요`, { kind: 'arrive' }); }
@@ -1609,6 +1639,34 @@ const isPreStop = c => !!(c && PRE_STOP_STATES[c.status]);
 const carPhase = c => !c ? 'idle' : (c.status === 'boarding' ? 'enroute' : c.status);
 const carsAtStop = (id, dir) => state.cars.filter(c => isPreStop(c) && c.currentStop === id && (!dir || dirOf(c) === dir));
 const carAssignedPax = (car, stopId) => state.bookings.filter(b => b.stopId === stopId && b.status === 'assigned' && b.carId === car.id && dirOf(b) === dirOf(car)).reduce((s, b) => s + b.pax, 0);
+/* ── 운행 중 추가 픽업(경유 합승 배차) ──
+   차량이 거점으로 이동 중(enroute)이거나 운행 중(driving)일 때도 빈자리가 남아 있으면
+   다른 거점·세부역에서 대기 중인 번호를 같은 차에 한 팀씩 합류시킬 수 있다. (합류한 예약은 status='riding' + extraPickup=true) */
+const carExtraPax = car => car ? state.bookings.filter(b => b.carId === car.id && b.status === 'riding' && b.extraPickup).reduce((s, b) => s + b.pax, 0) : 0;
+const carExtraLeft = car => car ? Math.max(0, (parseInt(car.seats, 10) || 0) - carLoadPax(car)) : 0;
+function canExtraPickup(car) {
+  if (!car) return false;
+  const ph = carPhase(car);
+  if (ph !== 'enroute' && ph !== 'driving') return false;        // 배차 완료(assigned) 전에는 일반 배차로 처리
+  if (ph === 'driving' && dirOf(car) === 'toHome') return false; // 귀가행은 벨칸토를 떠난 뒤 추가 승차 불가
+  return true;
+}
+function extraPickWaiting(car, stopId) {
+  if (!car) return [];
+  const dir = dirOf(car);
+  return state.bookings.filter(b => {
+    if (b.status !== 'waiting' || dirOf(b) !== dir) return false;
+    if (stopId && b.stopId !== stopId) return false;
+    if (dir === 'toHome' && b.stopId !== car.currentStop) return false; // 귀가행은 같은 목적지 거점만
+    return true;
+  }).sort((a, b) => a.no - b.no);
+}
+function extraPickCandidates(car, stopId) {
+  if (!canExtraPickup(car)) return [];
+  const left = carExtraLeft(car);
+  if (left <= 0) return [];
+  return extraPickWaiting(car, stopId).filter(b => b.pax <= left);
+}
 function assignWaitingToCar(car, stopId) {
   let used = 0;
   const dir = dirOf(car);
@@ -2091,7 +2149,7 @@ function hotBitsFor(b) {
   if (!b || b.status !== 'assigned' || !car) return [];
   if (carPhase(car) !== 'enroute') return [];   // 배차 완료·출발 대기 단계에서는 ETA/도착 임박 표시 없음
   const e = calcEta(car, etaDestFor('pickup', car, b.stopId), car.id + ':pickup');
-  const left = car.seats - carAssignedPax(car, b.stopId);
+  const left = car.seats - carAssignedPax(car, b.stopId) - carExtraPax(car);
   const bits = [];
   if (e.arrived) bits.push({ cls: 'fire', t: '🔥 지금 거점에 도착했어요' });
   else if (e.min <= 5) bits.push({ cls: 'fire', t: `🔥 곧 도착 · ${e.min}분 전` });
@@ -2291,7 +2349,7 @@ function sheetMiniText() {
   const b = myBooking();
   if (b) {
     const bcar = b.carId ? carById(b.carId) : null;
-    const st = b.status === 'assigned' ? (bcar && carPhase(bcar) === 'assigned' ? '배차 완료 · 출발 대기' : '지금 타세요') : b.status === 'riding' ? '운행 중' : b.status === 'done' ? '운행 완료' : '배차 대기 중';
+    const st = b.status === 'assigned' ? (bcar && carPhase(bcar) === 'assigned' ? '배차 완료 · 출발 대기' : '지금 타세요') : b.status === 'riding' ? (b.extraPickup ? '지금 타세요 · 운행 중' : '운행 중') : b.status === 'done' ? '운행 완료' : '배차 대기 중';
     return `${b.no}번 번호표 · ${st} · ${stopById(b.stopId).name}`;
   }
   return `예약하기 · ${stopById(state.pStop).name} ${state.pDir === 'toHome' ? '귀가' : '학교행'}`;
@@ -2462,10 +2520,18 @@ function passengerStatus(b) {
     carLine = cn;
     carSub = car ? `좌석 ${car.seats}석` : '';
   } else if (b.status === 'riding') {
-    title = '탑승 완료 · 운행 중';
-    sub = `${cn} 기사와 함께 ${isHome ? stop.name + '로' : '벨칸토으로'} 이동 중이에요.`;
-    carLine = cn;
-    carSub = isHome ? `${stop.name} 귀가행 운행 중` : '벨칸토까지 운행 중';
+    if (b.extraPickup) {
+      // 운행 중인 차량에 경유 추가 픽업으로 합류한 번호표
+      title = '지금 타세요 · 운행 중';
+      sub = `${cn} 기사에게 ${b.no}번이라고 말해 주세요. ${stop.name}${b.subStop ? ' · ' + b.subStop : ''}에서 승차해요.`;
+      carLine = cn;
+      carSub = isHome ? `${stop.name}까지 경유 픽업 운행 중` : '경유 추가 픽업 · 벨칸토까지 운행 중';
+    } else {
+      title = '탑승 완료 · 운행 중';
+      sub = `${cn} 기사와 함께 ${isHome ? stop.name + '로' : '벨칸토으로'} 이동 중이에요.`;
+      carLine = cn;
+      carSub = isHome ? `${stop.name} 귀가행 운행 중` : '벨칸토까지 운행 중';
+    }
   } else if (b.status === 'done') {
     title = '운행 완료';
     sub = isHome ? `${stop.name}에 도착했어요. 편히 귀가하세요.` : '벨칸토에 도착했어요. 이용해 주셔서 감사해요.';
@@ -2492,7 +2558,7 @@ function passengerStatus(b) {
   const carSeatLine = (car && (b.status === 'assigned' || b.status === 'riding'))
     ? `<div class="car-seatline">${seatSlotsHtml(car, carLoadPax(car), { cls: 'sm' })}<span>${carLoadPax(car)}/${car.seats}석 탑승</span>${(carLoadPax(car) >= car.seats && carLoadPax(car) > 0) ? '<span class="seat-legend is-full">만석</span>' : ''}</div>`
     : '';
-  const paxPhoto = (b.status === 'assigned' && car && car.photo)
+  const paxPhoto = ((b.status === 'assigned' || (b.status === 'riding' && b.extraPickup)) && car && car.photo)
     ? `<button class="pax-carphoto" data-act="p-photo-view" aria-label="${esc(car.name)} 차량 사진 크게 보기">
         <img src="${esc(car.photo)}" alt="${esc(car.name)} 차량 사진">
         <div class="pcp-info">
@@ -2560,7 +2626,7 @@ function carStatusText(c) {
 }
 function carLoadPax(c) {
   if (c.status === 'driving') return c.tripPax || 0;
-  if (isPreStop(c)) return carAssignedPax(c, c.currentStop) + (c.id === state.carId ? state.walkin : 0);
+  if (isPreStop(c)) return carAssignedPax(c, c.currentStop) + (c.id === state.carId ? state.walkin : 0) + carExtraPax(c);
   return 0;
 }
 // 좌석 채움 인디케이터: 좌석 수(기본 4석)만큼 칸을 만들고, 탑승 인원만큼 앞에서부터 한 칸씩 채운다
@@ -2612,6 +2678,42 @@ function gpsShort(c) {
   if (!c.gpsSharing) return '위치 공유 꺼짐';
   return c.gpsUpdatedAt ? `${gpsAgo(c.gpsUpdatedAt)} 갱신` : '위치 확인 중…';
 }
+// 차량 카드 안 '➕ 추가 픽업하기' 영역 — 운행 중(enroute·driving) 빈자리가 남으면 지금 대기 중인 번호를 한 팀씩 바로 태운다
+function extraPickupBlock(c) {
+  if (!c) return '';
+  const ph = carPhase(c);
+  if (ph !== 'enroute' && ph !== 'driving') return '';
+  if (ph === 'driving' && dirOf(c) === 'toHome') return '';
+  const seats = Math.max(1, parseInt(c.seats, 10) || 4);
+  const pax = carLoadPax(c);
+  const left = Math.max(0, seats - pax);
+  const isHome = dirOf(c) === 'toHome';
+  const added = state.bookings.filter(b => b.carId === c.id && b.status === 'riding' && b.extraPickup).sort((a, b) => a.no - b.no);
+  const allWait = extraPickWaiting(c);
+  const cands = left > 0 ? allWait.filter(b => b.pax <= left) : [];
+  const addedHtml = added.length ? `<div class="ep-added">${added.map(b => `<span class="ep-added-chip" data-added="${esc(b.id)}"><b>✅ ${b.no}번</b> ${esc(stopLabelOf(b.stopId, b.subStop))} · ${b.pax}명${ph === 'enroute' ? `<button class="ep-undo" data-act="a-extrapick-undo" data-id="${esc(b.id)}" aria-label="${b.no}번 추가 픽업 빼기">빼기</button>` : ''}</span>`).join('')}</div>` : '';
+  let body;
+  if (left <= 0) {
+    body = `<div class="ep-empty is-full" data-ep-full>🚐 만석 (${pax}/${seats}석) · 추가 픽업 마감</div>`;
+  } else if (cands.length) {
+    body = `<div class="ep-hint">${ph === 'driving' ? '운행 중' : '거점으로 이동 중'} · 빈자리 ${left}석 — 지금 대기 중인 번호를 이 차에 바로 태울 수 있어요</div>
+      <div class="ep-list">${cands.map(b => `<button class="ep-row" data-act="a-extrapick" data-id="${esc(b.id)}" data-car="${esc(c.id)}" aria-label="${b.no}번 ${esc(stopLabelOf(b.stopId, b.subStop))} ${b.pax}명 추가 픽업하기">
+          <span class="ep-no">${b.no}번</span>
+          <span class="ep-where"><b>${esc(stopLabelOf(b.stopId, b.subStop))}</b><small>${esc(b.timeSlot || '')}${b.name ? ' · ' + esc(b.name) : ''}</small></span>
+          <span class="ep-pax">${b.pax}명</span>
+          <span class="ep-go">+ 추가 픽업하기</span>
+        </button>`).join('')}</div>`;
+  } else if (allWait.length) {
+    body = `<div class="ep-empty">대기 ${allWait.length}팀이 있지만 남은 ${left}석보다 인원이 많아요</div>`;
+  } else {
+    body = `<div class="ep-empty">지금은 추가로 태울 ${isHome ? '귀가행 ' : ''}대기 번호가 없어요</div>`;
+  }
+  return `<div class="extrapick ${left <= 0 ? 'is-full' : ''}" data-extrapick data-car="${esc(c.id)}" data-left="${left}">
+      <div class="ep-head"><span class="ep-title">➕ ${isHome ? '귀가행 ' : ''}추가 픽업하기</span><span class="ep-left${left <= 0 ? ' is-full' : ''}" data-ep-left data-left="${left}">${left > 0 ? `${left}석 남음` : '만석'}</span></div>
+      ${addedHtml}
+      ${body}
+    </div>`;
+}
 function carCard() {
   const c = state.car; if (!c) return '';
   const pax = carLoadPax(c);
@@ -2646,6 +2748,7 @@ function carCard() {
         <div class="carcard-status">${esc(statusLine)}</div>
         ${plate ? `<span class="plate-badge" aria-label="차량번호 ${esc(plate)}">${esc(plate)}</span>` : ''}
       </div>
+      ${extraPickupBlock(c)}
       ${photoHtml}
       <div class="carcard-gps ${on ? 'on' : ''}">
         <span class="gps-lbl">📍 GPS 공유 <b>${on ? 'ON' : 'OFF'}</b><span class="gps-ago" id="gpsStatus">${esc(gpsShort(c))}</span></span>
@@ -2824,7 +2927,8 @@ function adminPreDepart(phase) {
   const sel = list.filter(b => !state.deselected.has(b.id));
   const selPax = sel.reduce((s, b) => s + b.pax, 0);
   const selCount = sel.length;
-  const total = selPax + state.walkin;
+  const extraPax = enr ? carExtraPax(car) : 0;   // 거점으로 이동 중 미리 합류시킨 추가 픽업 인원
+  const total = selPax + state.walkin + extraPax;
   const over = total - car.seats;
   const allSel = sel.length === list.length;
   const chips = list.map(b => {
@@ -2857,7 +2961,7 @@ function adminPreDepart(phase) {
         : `<div class="preroute-notice" data-state="assigned"><span>🚗</span><div><b>배차 완료 · 거점 출발 대기 중</b><small>거점으로 출발을 누르면 거점까지 남은 시간과 지도 경로선이 표시돼요.</small></div></div>`}
       ${hoursToggle(stop.id, dirOf(car))}
       <div class="chips-head">
-        <div class="ch-title">탑승자 ${selCount}팀 · ${selPax}명${state.walkin ? ` + 현장 ${state.walkin}명` : ''}</div>
+        <div class="ch-title">탑승자 ${selCount}팀 · ${selPax}명${extraPax ? ` + 추가 픽업 ${extraPax}명` : ''}${state.walkin ? ` + 현장 ${state.walkin}명` : ''}</div>
         ${list.length && !allSel ? `<button class="link-btn" data-act="a-selectall">전체 선택</button>` : ''}
       </div>
       ${list.length
@@ -2899,7 +3003,7 @@ function adminDriving() {
           <div>
             <div class="flow-cap">${isHome ? '🏠 귀가행 목적지' : '🏫 학교행 목적지'}</div>
             <div class="flow-name">${esc(place)}</div>
-            <div class="flow-detail">${esc(fromTxt)}${fromTxt ? ' · ' : ''}${car.tripPax || 0}명 탑승${car.tripWalkin ? ` (현장 ${car.tripWalkin}명 포함)` : ''}</div>
+            <div class="flow-detail">${esc(fromTxt)}${fromTxt ? ' · ' : ''}${car.tripPax || 0}명 탑승${car.tripWalkin ? ` (현장 ${car.tripWalkin}명 포함)` : ''}${carExtraPax(car) ? ` · 경유 추가 픽업 ${carExtraPax(car)}명 포함` : ''}</div>
           </div>
         </div>
       </div>
@@ -2929,6 +3033,8 @@ function adminIdle() {
   let pick = null;
   if (state.idlePick && state.idlePick.dir === dir) pick = STOPS.find(s => s.id === state.idlePick.id) || null;
   if (!pick && hot.length) pick = hot[0].s;
+  // 운행 중(enroute·driving)이면서 빈자리가 남은 다른 차량 — 고른 거점 대기 번호를 바로 합류시킬 수 있는 선택지
+  const runPick = pick ? state.cars.filter(c => c.id !== car.id && canExtraPickup(c) && extraPickCandidates(c, pick.id).length > 0) : [];
   const hStopId = pick ? pick.id : (stopById(state.stModalStop || '') ? state.stModalStop : ((STOPS[0] || {}).id || 'suwon'));
   const rowHtml = (r, sm) => {
     const sel = !!pick && pick.id === r.s.id;
@@ -2952,6 +3058,21 @@ function adminIdle() {
       <div class="idle-list">${hot.length ? hot.map(r => rowHtml(r, false)).join('') : `<div class="chips-empty" style="margin-top:0">지금은 ${isHome ? '귀가행' : '학교행'} 대기 중인 번호가 없어요</div>`}</div>
       ${zero.length ? `<button class="zero-toggle" data-act="a-zerotoggle" aria-expanded="${zeroOpen}">대기 없는 거점 ${zero.length}곳 ${zeroOpen ? '접기' : '보기'}<span class="chev ${zeroOpen ? 'up' : ''}">${ICON.chevDown}</span></button>
         ${zeroOpen ? `<div class="idle-list zero">${zero.map(r => rowHtml(r, true)).join('')}</div>` : ''}` : ''}
+      ${runPick.length ? `<div class="extrapick idle-extra" data-idle-extra>
+        <div class="ep-head"><span class="ep-title">➕ 먼저 가는 차에 태우기</span><span class="ep-left">${esc(pick.name)} ${pickPax}명 대기</span></div>
+        <div class="ep-hint">운행 중인데 빈자리가 남은 차에 이 거점 대기 번호를 바로 합류시킬 수 있어요</div>
+        <div class="ep-list">${runPick.map(c => {
+          const cs = extraPickCandidates(c, pick.id);
+          const b0 = cs[0];
+          const left = carExtraLeft(c);
+          const stTxt = carPhase(c) === 'driving' ? '운행 중' : '거점 이동 중';
+          return `<button class="ep-row ep-car-row" data-act="a-extrapick" data-id="${esc(b0.id)}" data-car="${esc(c.id)}" aria-label="${esc(c.label)} ${stTxt} ${left}석 남음 · ${b0.no}번 ${b0.pax}명 추가 태우기">
+              <span class="ep-no">${esc(c.label)}</span>
+              <span class="ep-where"><b>${stTxt} (${left}석 남음)</b><small>${b0.no}번 · ${esc(stopLabelOf(b0.stopId, b0.subStop))} · ${b0.pax}명${cs.length > 1 ? ` 외 ${cs.length - 1}팀` : ''}</small></span>
+              <span class="ep-go">+ 추가 태우기</span>
+            </button>`;
+        }).join('')}</div>
+      </div>` : ''}
       ${hoursToggle(hStopId, dir)}
     </div>
     <div class="sheet-foot admin-foot">
@@ -2966,6 +3087,7 @@ function districtSection() {
     const st = stopStats(s.id);
     const stS = stopStats(s.id, 'toCampus'), stH = stopStats(s.id, 'toHome');
     const here = carsAtStop(s.id);
+    const runHere = state.cars.filter(c => canExtraPickup(c) && extraPickCandidates(c, s.id).length > 0);
     const cur = here.some(c => c.id === state.carId);
     const parts = [];
     if (stS.pax) parts.push(`🏫 ${stS.pax}명`);
@@ -2975,6 +3097,7 @@ function districtSection() {
       <div class="dmeta">${st.pax ? `${st.teams}팀 · ${st.pax}명 대기` : '대기 없음'}</div>
       <div class="dnums">${parts.length ? parts.join(' · ') : '—'}</div>
       ${here.length ? `<div class="dcars">${here.map(c => esc(c.label) + (dirOf(c) === 'toHome' ? ' 귀가' : '')).join(' · ')} 배차됨</div>` : ''}
+      ${runHere.length ? `<div class="dcars run">➕ ${runHere.map(c => esc(c.label) + ' ' + (carPhase(c) === 'driving' ? '운행 중' : '거점 이동 중') + ' (' + carExtraLeft(c) + '석 남음)').join(' · ')}</div>` : ''}
     </button>`;
   }).join('');
   return `<div class="dist">
@@ -3539,8 +3662,8 @@ function selectStop(id, dir) {
   const d = dir || dirOf(car);
   if (car.status === 'driving') { toast('운행 중에는 거점을 바꿀 수 없어요'); return; }
   if (isPreStop(car) && car.currentStop === id && dirOf(car) === d) { focusStop(id); return; }
-  // 이 차량의 이전 거점 배차(미탑승) 예약만 대기로 되돌리고, 새 거점·방향 대기 번호를 좌석 수만큼 배차한다
-  state.bookings.forEach(b => { if (b.status === 'assigned' && b.carId === car.id) { b.status = 'waiting'; b.carId = null; } });
+  // 이 차량의 이전 거점 배차(미탑승) 예약과 미리 합류시킨 추가 픽업만 대기로 되돌리고, 새 거점·방향 대기 번호를 좌석 수만큼 배차한다
+  state.bookings.forEach(b => { if (b.carId === car.id && (b.status === 'assigned' || (b.status === 'riding' && b.extraPickup))) { b.status = 'waiting'; b.carId = null; delete b.extraPickup; delete b.extraAt; } });
   car.status = 'assigned'; car.dir = d; car.currentStop = id; car.lastUpdate = Date.now();
   delete carTrips[car.id];
   assignWaitingToCar(car, id);
@@ -3585,7 +3708,8 @@ function depart() {
   const list = stopAssigned(stopId, car.id, dir);
   const going = list.filter(b => !state.deselected.has(b.id));
   const selPax = going.reduce((s, b) => s + b.pax, 0);
-  const total = selPax + state.walkin;
+  const extraPax = carExtraPax(car);   // 거점으로 이동 중 미리 합류시킨 추가 픽업 인원
+  const total = selPax + state.walkin + extraPax;
   if (total <= 0 || total > car.seats) return;
   const goingIds = new Set(going.map(b => b.id));
   state.bookings.forEach(b => {
@@ -3603,6 +3727,41 @@ function depart() {
   render();
   fitPoints([stopKm(stopId), CAMPUS_KM], 54);
   startCarMove(car);
+}
+
+// 운행 중(enroute·driving) 빈자리 차량에 대기 번호 1팀을 경유 추가 픽업으로 합류시킨다
+function addExtraPickup(bookingId, carId) {
+  const b = state.bookings.find(x => x.id === bookingId);
+  const c = carId ? carById(carId) : state.car;
+  if (!b || !c) return;
+  const ph = carPhase(c);
+  if (ph !== 'enroute' && ph !== 'driving') { toast('거점으로 이동 중이거나 운행 중인 차량에만 추가 픽업할 수 있어요'); return; }
+  if (ph === 'driving' && dirOf(c) === 'toHome') { toast('귀가행은 벨칸토를 출발한 뒤 추가 승차할 수 없어요'); return; }
+  if (b.status !== 'waiting') { toast('이미 배차된 번호예요'); return; }
+  if (dirOf(b) !== dirOf(c)) { toast('방향이 다른 번호는 태울 수 없어요'); return; }
+  if (dirOf(c) === 'toHome' && b.stopId !== c.currentStop) { toast('귀가행은 같은 목적지 거점 번호만 태울 수 있어요'); return; }
+  const left = carExtraLeft(c);
+  if (left <= 0) { toast(`${c.label}는 이미 만석이에요 (${carLoadPax(c)}/${c.seats}석)`); return; }
+  if (b.pax > left) { toast(`남은 ${left}석보다 인원이 많아요 (${b.pax}명)`); return; }
+  b.status = 'riding'; b.carId = c.id; b.extraPickup = true; b.extraAt = Date.now();
+  if (c.status === 'driving') c.tripPax = (c.tripPax || 0) + b.pax;   // 운행 중이면 탑승 인원에 바로 합산 (enroute 는 carExtraPax 로 계산)
+  c.lastUpdate = Date.now();
+  saveBookings(); saveCar();
+  render();
+  const now = carLoadPax(c);
+  toast(`➕ ${b.no}번(${stopLabelOf(b.stopId, b.subStop)} · ${b.pax}명)을 ${c.label}에 추가 픽업 · ${now}/${c.seats}석${now >= c.seats ? ' 만석' : ''}`);
+}
+// 거점으로 이동 중(enroute)일 때 미리 합류시킨 추가 픽업을 대기로 되돌린다 (출발한 뒤에는 불가)
+function removeExtraPickup(bookingId) {
+  const b = state.bookings.find(x => x.id === bookingId);
+  if (!b || !b.extraPickup) return;
+  const c = b.carId ? carById(b.carId) : null;
+  if (!c || carPhase(c) !== 'enroute') { toast('출발한 뒤에는 추가 픽업을 뺄 수 없어요'); return; }
+  b.status = 'waiting'; b.carId = null; delete b.extraPickup; delete b.extraAt;
+  c.lastUpdate = Date.now();
+  saveBookings(); saveCar();
+  render();
+  toast(`${b.no}번 추가 픽업을 뺐어요 · ${stopLabelOf(b.stopId, b.subStop)} 대기로 돌아갔어요`);
 }
 
 function pickNextStop() {
@@ -4006,7 +4165,7 @@ function openCarModal(carId) {
 }
 function deleteCar(id) {
   const c = carById(id); if (!c) return;
-  state.bookings.forEach(b => { if (b.carId === id && (b.status === 'assigned' || b.status === 'riding')) { b.status = 'waiting'; b.carId = null; } });
+  state.bookings.forEach(b => { if (b.carId === id && (b.status === 'assigned' || b.status === 'riding')) { b.status = 'waiting'; b.carId = null; delete b.extraPickup; delete b.extraAt; } });
   state.cars = state.cars.filter(x => x.id !== id);
   if (state.carId === id) { state.carId = state.cars[0].id; state.deselected = new Set(); state.walkin = 0; DataAdapter.saveSelectedCar(state.carId); }
   delete carPosMap[id]; delete carTrips[id];
@@ -4033,6 +4192,7 @@ function openInfo() {
         <li><b>바텀시트</b> — 손잡이(—)를 아래로 드래그하거나 탭하면 접혀서 지도가 넓게 보여요. 오른쪽 버튼으로 접힘 ↔ 기본 ↔ 확장.</li>
         <li><b>다중 차량</b> — 1호차~10호차를 따로 배차·운행하고, 메뉴 → 차량 관리에서 추가·수정·삭제할 수 있어요(좌석 1~12석).</li>
         <li><b>배차 → 거점으로 출발 → 출발하기</b> — <b>배차하기</b>를 누르면 차량이 <b>배차 완료 · 거점 출발 대기 중</b>이 되고(이때는 ETA·경로선 없음), <b>🚗 거점으로 출발</b>을 누르면 그때부터 <b>거점까지 남은 시간(ETA)</b>과 지도 위 <b>차량 → 거점 실제 도로 예상 경로선</b>이 그려져요. 탑승자를 태우고 <b>출발하기</b>를 누르면 지도 경로선이 <b>차량 → 벨칸토</b>(귀가행은 <b>벨칸토 → 거점</b>)으로 바뀌고 목적지 ETA가 표시돼요. 도착 완료 후 실적이 누적돼요.</li>
+        <li><b>운행 중 추가 픽업(합승)</b> — 차량이 <b>거점으로 이동 중</b>이거나 <b>운행 중</b>인데 빈자리가 남아 있으면 차량 카드의 <b>➕ 추가 픽업하기</b>에서 다른 거점·세부역 대기 번호를 바로 태울 수 있어요. 관리자 대기 화면에서 거점을 고르면 <b>➕ 먼저 가는 차에 태우기</b>로 빈자리 남은 운행 중 차량(예: 1호차 · 운행 중 (1석 남음))에 바로 합류시키고, 만석(4/4석)이 되면 자동으로 마감돼요.</li>
         <li><b>전체 차량 현황</b> — 관리자 차량 칩 줄의 <b>🚐 전체 현황</b>(또는 메뉴 → 전체 차량 현황)을 누르면 1~10호차 상태·인원·번호판을 한눈에 보고, 한 번 탭하면 그 호차로 전환돼요.</li>
         <li><b>지금 근처 오는 차</b> — 탑승자 화면에서 지도 위 차량 아이콘을 탭하면 <b>호차 · 차량명 · 번호판 · 어디로 가는 중 · 남은 시간 · 남은 좌석</b>이 미니 카드로 떠요.</li>
         <li><b>화면 켜짐 유지(Wake Lock)</b> — 기사·관리자 차량 카드의 <b>🔆 화면 켜짐 유지</b> 스위치를 켜면 운전 중 화면이 꺼지지 않아요(지원 브라우저에서). 메뉴 → <b>📲 홈 화면에 앱처럼 추가</b>로 홈 화면 아이콘(전체 화면 실행)으로도 쓸 수 있어요.</li>
@@ -4267,6 +4427,8 @@ sheet.addEventListener('click', e => {
     case 'a-enroute': goEnroute(); break;
     case 'a-depart': depart(); break;
     case 'a-arrive': arrive(); break;
+    case 'a-extrapick': addExtraPickup(el.dataset.id, el.dataset.car || null); break;
+    case 'a-extrapick-undo': removeExtraPickup(el.dataset.id); break;
     case 'a-pickstop': state.pickDir = isPreStop(state.car) ? dirOf(state.car) : (state.pickDir || 'toCampus'); openStopPicker(); break;
     case 'a-end': openEndModal(); break;
     case 'a-stoptime': toggleStopTime(el.dataset.stop, el.dataset.slot); break;
@@ -4525,7 +4687,7 @@ modalRoot.addEventListener('click', e => {
       if (stopVal !== null && c.status !== 'driving') {
         if (stopVal) {
           if (!isPreStop(c) || c.currentStop !== stopVal) {
-            state.bookings.forEach(b => { if (b.status === 'assigned' && b.carId === c.id) { b.status = 'waiting'; b.carId = null; } });
+            state.bookings.forEach(b => { if (b.carId === c.id && (b.status === 'assigned' || (b.status === 'riding' && b.extraPickup))) { b.status = 'waiting'; b.carId = null; delete b.extraPickup; delete b.extraAt; } });
             c.status = 'assigned'; c.currentStop = stopVal; c.tripPax = 0; c.lastUpdate = Date.now();
             delete carTrips[c.id];
             carPosMap[c.id] = { ...carTargetKm(c) };
@@ -4533,7 +4695,7 @@ modalRoot.addEventListener('click', e => {
             state.deselected = new Set(); state.walkin = 0;
           }
         } else if (isPreStop(c)) {
-          state.bookings.forEach(b => { if (b.status === 'assigned' && b.carId === c.id) { b.status = 'waiting'; b.carId = null; } });
+          state.bookings.forEach(b => { if (b.carId === c.id && (b.status === 'assigned' || (b.status === 'riding' && b.extraPickup))) { b.status = 'waiting'; b.carId = null; delete b.extraPickup; delete b.extraAt; } });
           c.status = 'idle'; c.currentStop = null; c.lastUpdate = Date.now();
           state.deselected = new Set(); state.walkin = 0;
         }
