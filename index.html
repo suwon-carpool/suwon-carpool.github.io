@@ -968,6 +968,60 @@ body{background:#E7EEF7;}
 .ps-wait-subs{margin-top:8px; padding:8px 10px; border-radius:12px; background:#F8FAFC; border:1.5px solid #E2E8F0; display:flex; flex-direction:column; gap:5px; align-items:flex-start;}
 .ps-ws-lbl{font-size:11px; font-weight:900; color:#475569;}
 .ps-ws-none{font-size:11px; font-weight:700; color:#94A3B8;}
+
+/* ── 15. 현위치 탑승 요청하기 · 어디까지 와주세요 (2026-12-26) ── */
+.nowreq-btn{display:flex; align-items:center; gap:10px; width:100%; margin-top:10px; padding:11px 13px; border-radius:16px; border:1.5px solid #FCD34D; background:linear-gradient(135deg,#FFFBEB,#FEF3C7); text-align:left; cursor:pointer; box-shadow:0 4px 14px rgba(217,119,6,.16); font-family:inherit;}
+.nowreq-btn:active{transform:scale(.99);}
+.nowreq-btn .nr-ic{flex:none; width:40px; height:40px; border-radius:13px; background:#F59E0B; color:#fff; display:grid; place-items:center; font-size:20px; box-shadow:0 3px 8px rgba(217,119,6,.35);}
+.nowreq-btn .nr-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px;}
+.nowreq-btn .nr-tx b{font-size:15.5px; font-weight:900; color:#92400E; letter-spacing:-.3px;}
+.nowreq-btn .nr-tx small{font-size:11.5px; font-weight:700; color:#B45309; line-height:1.3;}
+.nowreq-btn .nr-go{flex:none; font-size:22px; font-weight:900; color:#D97706; line-height:1;}
+.nr-status{display:flex; flex-direction:column; gap:1px; padding:10px 12px; border-radius:13px; background:#EFF6FF; border:1.5px solid #BFDBFE; font-size:14px; font-weight:900; color:#1D4ED8; line-height:1.3;}
+.nr-status small{font-size:11.5px; font-weight:700; opacity:.85;}
+.nr-status.ok{background:#ECFDF5; border-color:#A7F3D0; color:#047857;}
+.nr-status.err{background:#FEF2F2; border-color:#FECACA; color:#B91C1C;}
+.nr-map{height:136px; margin-top:8px; border-radius:13px; overflow:hidden; border:1.5px solid #E2E8F0; background:#EAF1FA; position:relative;}
+.nr-map .leaflet-tile-pane{filter:saturate(.42) brightness(1.06) contrast(.9);}
+.nr-loc{margin-top:7px; font-size:13px; font-weight:800; color:#374151; line-height:1.4;}
+.nr-loc b{color:#1D4ED8;}
+.nr-hint{font-size:11.5px; font-weight:700; color:#8A9199; margin-top:4px; line-height:1.4;}
+.nr-retry{margin-top:8px; height:40px; width:100%; border-radius:11px; border:1.5px solid #FCD34D; background:#FFFBEB; color:#92400E; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;}
+.nr-row{display:flex; gap:8px; align-items:flex-start;}
+.nr-row .field{flex:1 1 0; min-width:0;}
+.pin.nr-pin .pin-in{transform:translate(-50%,-50%);}
+.pin.nr-pin .pin-in .nr-bub{display:inline-block; background:#F59E0B; color:#fff; font-size:11px; font-weight:900; padding:3px 7px; border-radius:8px; box-shadow:0 2px 6px rgba(15,23,42,.3); white-space:nowrap;}
+.pin.nr-pin.near .pin-in .nr-bub{background:#2563EB;}
+.pin.pax.pickup{z-index:10;}
+.pin.pax.pickup .pax-ic{background:#D97706; animation:pickupPulse 1.5s ease-in-out infinite;}
+.pin.pax.pickup .pax-tag{background:#B45309; font-size:11.5px; font-weight:900;}
+.pin.pax.pickup.mine .pax-ic{background:#2563EB; animation:none; box-shadow:0 0 0 2px #fff, 0 4px 10px rgba(37,99,235,.4);}
+.pin.pax.pickup.mine .pax-tag{background:#1D4ED8;}
+@keyframes pickupPulse{0%,100%{box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(245,158,11,.35), 0 4px 10px rgba(120,53,15,.4);} 50%{box-shadow:0 0 0 2px #fff, 0 0 0 11px rgba(245,158,11,.10), 0 4px 10px rgba(120,53,15,.4);}}
+.inq-row.pickup-row{border-color:#FCD34D; background:#FFFBEB;}
+.inq-row.pickup-row .inq-row-top b{color:#92400E;}
+.inq-row.pickup-row .inq-who{color:#B45309;}
+.iq-loc{font-size:12px; font-weight:800; color:#92400E; margin-top:4px; line-height:1.4; word-break:break-word;}
+.iq-last{margin-top:6px; font-size:12.5px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:9px; padding:6px 8px; line-height:1.35; word-break:break-word;}
+.inq-row-btns + .inq-row-btns{margin-top:6px;}
+.inq-row.pickup-row .inq-row-btns{flex-wrap:wrap;}
+.inq-row.pickup-row .inq-row-btns .inq-btn{flex:1 1 calc(50% - 3px); padding:0 8px;}
+.inq-row.pickup-row .inq-row-btns .inq-btn.no{flex:1 1 100%;}
+.inq-btn.go{background:var(--green); border-color:var(--green); color:#fff;}
+.pickup-state{margin-top:8px; padding:9px 11px; border-radius:12px; font-size:13.5px; font-weight:900; line-height:1.35; background:#FEF3C7; color:#92400E; border:1.5px solid #FCD34D;}
+.pickup-state small{display:block; font-size:11.5px; font-weight:700; color:#B45309; margin-top:2px;}
+.pickup-state.ok{background:#ECFDF5; color:#047857; border-color:#A7F3D0;}
+.pickup-admin-msg{margin-top:8px; padding:11px 12px; border-radius:13px; background:linear-gradient(135deg,#1D4ED8,#2563EB); color:#fff; box-shadow:0 4px 12px rgba(29,78,216,.25);}
+.pickup-admin-msg .pam-lbl{display:block; font-size:11.5px; font-weight:800; opacity:.9; margin-bottom:2px;}
+.pickup-admin-msg b{font-size:16.5px; font-weight:900; line-height:1.35; letter-spacing:-.2px; word-break:break-word; display:block;}
+.pickup-quick-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.pq-chip{border:1.5px solid #BFDBFE; background:#EFF6FF; color:#1D4ED8; border-radius:999px; padding:7px 11px; font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;}
+.pq-chip:active{background:#DBEAFE;}
+.pchips{display:flex; flex-direction:column; gap:6px; margin:8px 0 2px;}
+.pchip{width:100%; text-align:left; border:1.5px solid #FCD34D; background:#FFFBEB; color:#92400E; border-radius:11px; padding:9px 11px; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;}
+.pchip:active{background:#FEF3C7;}
+.inq-badge.pickup{background:#FEF3C7; color:#92400E;}
+.inq-card.st-pickup{border-color:#FCD34D; background:#FFFBEB;}
 </style>
 </head>
 <body>
@@ -1151,6 +1205,7 @@ function applyCustomStops(rawCustom) {
     if (lat === 0 && lng === 0) return;
     const ex = STOPS.find(s => s.id === id);
     const obj = { id, name: cs.name || '새 거점', baseName: cs.name || '새 거점', detail: cs.detail || '탑승자 요청 거점', defaultDetail: cs.detail || '탑승자 요청 거점', lat, lng, custom: true };
+    if (cs.pickup) obj.pickup = true;
     obj.km = kmOf(lat, lng);
     if (ex) Object.assign(ex, obj); else STOPS.push(obj);
   });
@@ -1436,6 +1491,7 @@ function applyRemote(raw) {
     const ids = state.myInquiryIds.filter(id => pend[id] || state.inquiries.some(q => q.id === id));
     if (ids.length !== state.myInquiryIds.length) { state.myInquiryIds = ids; DataAdapter.saveMyInquiryIds(ids); }
   }
+  syncMyPickupBooking();
   ensurePassengerSlot();
   syncCarPositions();
   // GPS 를 공유하지 않는 차량: 다른 기기(기사·관리자)에서 상태가 바뀌면 이 기기의 위치 시뮬레이션도 맞춰
@@ -1521,6 +1577,7 @@ function alertUser(text, opts = {}) {
 const carNameOf = id => { const c = carById(id); return c ? c.name : '배차 차량'; };
 function inqLabel(q) {
   if (!q) return '';
+  if (q.type === 'pickup') return `현위치 픽업 · ${q.name || '탑승자'}`;
   const nm = q.stopName || (q.stopId && stopById(q.stopId) ? stopById(q.stopId).name : '거점');
   return q.slot ? `${nm} ${q.slot}` : nm;
 }
@@ -1567,7 +1624,8 @@ function detectAlerts(prevRaw, raw) {
       const q = curQ[freshQ[0]];
       const more = freshQ.length > 1 ? ` 외 ${freshQ.length - 1}건` : '';
       const who = `${q.name || '이름 없음'} · ${q.pax || 1}명`;
-      if (q.type === 'new_stop') alertUser(`🔔 [${inqLabel(q)}] 새 거점 요청이 왔어요! (${who})${more}`, { kind: 'new' });
+      if (q.type === 'pickup') alertUser(`🙋 현위치 탑승 요청이 왔어요! (${who}${q.nearestStopName ? ' · ' + q.nearestStopName + (q.nearestDistKm != null ? ' ' + nrFmtDist(Number(q.nearestDistKm)) : '') : ''})${more}`, { kind: 'new' });
+      else if (q.type === 'new_stop') alertUser(`🔔 [${inqLabel(q)}] 새 거점 요청이 왔어요! (${who})${more}`, { kind: 'new' });
       else alertUser(`🔔 [${inqLabel(q)}] 탑승 문의가 왔어요! (${who})${more}`, { kind: 'new' });
     }
     Object.keys(curQ).forEach(id => {
@@ -1584,7 +1642,8 @@ function detectAlerts(prevRaw, raw) {
     state.myInquiryIds.forEach(id => {
       const pq = prevQ[id], cq = curQ[id]; if (!cq) return;
       if (pq && pq.status === 'pending' && cq.status === 'approved') {
-        if (cq.type === 'new_stop') alertUser(`🎉 [${inqLabel(cq)}] 거점이 열렸어요! 지금 예약해 주세요`, { kind: 'chime' });
+        if (cq.type === 'pickup') alertUser(`🚗 현위치 픽업 배차 완료! ${cq.no != null ? cq.no + '번 · ' : ''}${carNameOf(cq.carId)}`, { kind: 'chime' });
+        else if (cq.type === 'new_stop') alertUser(`🎉 [${inqLabel(cq)}] 거점이 열렸어요! 지금 예약해 주세요`, { kind: 'chime' });
         else alertUser(`🎉 [${inqLabel(cq)}] 탑승 가능으로 열렸어요! 지금 예약해 주세요`, { kind: 'chime' });
       } else if (pq && pq.status === 'pending' && cq.status === 'rejected') {
         alertUser(`죄송하지만 [${inqLabel(cq)}] 배차가 어렵습니다`, { kind: 'arrive' });
@@ -1593,7 +1652,8 @@ function detectAlerts(prevRaw, raw) {
       const fresh = Object.keys(cChat).filter(k => !pChat[k] && cChat[k] && cChat[k].sender === 'admin');
       if (fresh.length) {
         const m = cChat[fresh[fresh.length - 1]];
-        alertUser(`💬 [${inqLabel(cq)}] 관리자: ${m.text || ''}`, { kind: 'chime' });
+        if (cq.type === 'pickup') alertUser(`💬 관리자 안내: ${m.text || ''}`, { kind: 'chime' });
+        else alertUser(`💬 [${inqLabel(cq)}] 관리자: ${m.text || ''}`, { kind: 'chime' });
       }
     });
   }
@@ -1918,7 +1978,7 @@ function subGroupsOf(bookings) {
     const key = b.stopId + '|' + (sub || '');
     let g = map.get(key);
     if (!g) {
-      g = { key, stopId: b.stopId, stopName: stop ? stop.name : '', sub, name: sub || ((stop ? stop.name : '?') + '(대표)'), pax: 0, teams: 0, nos: [], ids: [], pos: subStopPos(b.stopId, sub), dir: dirOf(b) };
+      g = { key, stopId: b.stopId, stopName: stop ? stop.name : '', sub, name: sub || (stop && stop.pickup ? stop.name : ((stop ? stop.name : '?') + '(대표)')), pax: 0, teams: 0, nos: [], ids: [], pos: subStopPos(b.stopId, sub), dir: dirOf(b) };
       map.set(key, g);
     }
     g.pax += (b.pax || 0); g.teams++; g.nos.push(b.no); g.ids.push(b.id);
@@ -1992,7 +2052,7 @@ function pickSeqCompact(ord) {
   if (!steps.length) return '';
   const sameStop = steps.every(s => s.stopId === steps[0].stopId);
   const body = steps.map(s => sameStop ? `${s.name}(${s.pax})` : `${s.stopName}·${s.name}(${s.pax})`).join(' → ');
-  return sameStop ? `${steps[0].stopName} · ${body}` : body;
+  return sameStop && steps[0].stopName !== steps[0].name ? `${steps[0].stopName} · ${body}` : body;
 }
 function fmtKm(d) { return d == null ? '' : (d < 10 ? d.toFixed(1) : Math.round(d)) + 'km'; }
 function togglePickupCheck(key, carId) {
@@ -2755,6 +2815,7 @@ function renderPins() {
       L.marker([lat, lng], { icon: pinIcon(html), zIndexOffset: 450, interactive: false, keyboard: false }).addTo(pinLayer);
     });
     state.inquiries.forEach(q => {
+      if (q.type === 'pickup') return;   // 현위치 탑승 요청은 아래 전용 핀으로 표시
       if (q.status === 'cancelled') return;
       if (!q.gps || q.gps.lat == null || q.gps.lng == null) return;
       const lat = Number(q.gps.lat), lng = Number(q.gps.lng);
@@ -2762,6 +2823,29 @@ function renderPins() {
       const html = `<div class="pin pax"><div class="pin-in"><span class="pax-ic">🙋</span><span class="pax-tag">${esc(q.name || '문의')} · 문의</span></div></div>`;
       L.marker([lat, lng], { icon: pinIcon(html), zIndexOffset: 440, interactive: false, keyboard: false }).addTo(pinLayer);
     });
+    // 현위치 탑승 요청 핀 — 정확한 요청 좌표에 (🙋 현위치 요청 · N명)
+    state.inquiries.forEach(q => {
+      if (q.type !== 'pickup' || q.status !== 'pending') return;
+      const pos = pickupLatLng(q); if (!pos) return;
+      const html = `<div class="pin pax pickup" data-pickup-pin="${esc(q.id)}"><div class="pin-in"><span class="pax-ic">🙋</span><span class="pax-tag">현위치 요청 · ${q.pax || 1}명${q.name ? ' · ' + esc(q.name) : ''}</span></div></div>`;
+      L.marker([pos.lat, pos.lng], { icon: pinIcon(html), zIndexOffset: 560, interactive: false, keyboard: false }).addTo(pinLayer);
+    });
+  } else {
+    // 탑승자 지도: 내 현위치 요청(대기 중) · 배차된 내 픽업 위치
+    state.myInquiryIds.forEach(id => {
+      const q = state.inquiries.find(x => x.id === id);
+      if (!q || q.type !== 'pickup' || q.status !== 'pending') return;
+      const pos = pickupLatLng(q); if (!pos) return;
+      const html = `<div class="pin pax pickup mine" data-my-pickup-pin="pending"><div class="pin-in"><span class="pax-ic">📍</span><span class="pax-tag">내 현위치 요청</span></div></div>`;
+      L.marker([pos.lat, pos.lng], { icon: pinIcon(html), zIndexOffset: 520, interactive: false, keyboard: false }).addTo(pinLayer);
+    });
+    if (mb && mb.pickupReq && mb.status !== 'done' && mb.status !== 'cancelled') {
+      const plat = Number(mb.lat), plng = Number(mb.lng);
+      if (isFinite(plat) && isFinite(plng)) {
+        const html = `<div class="pin pax pickup mine" data-my-pickup-pin="booking"><div class="pin-in"><span class="pax-ic">📍</span><span class="pax-tag">${mb.no}번 내 픽업 위치</span></div></div>`;
+        L.marker([plat, plng], { icon: pinIcon(html), zIndexOffset: 520, interactive: false, keyboard: false }).addTo(pinLayer);
+      }
+    }
   }
   updateCarMarkers();
   updateRouteLine();
@@ -2826,7 +2910,20 @@ function screenKey() {
   const b = myBooking();
   return b ? 'p2:' + b.id + ':' + b.status : 'p1';
 }
+// 현위치 탑승 요청이 배차되면 그 번호표로 내 화면 전환 (차량·번호표·ETA) — 로컬·원격 공통
+function syncMyPickupBooking() {
+  if (state.mode === 'admin' || state.myId || state._bookPending) return;
+  if (!state.myInquiryIds || !state.myInquiryIds.length) return;
+  state.myInquiryIds.forEach(id => {
+    const q = state.inquiries.find(x => x.id === id);
+    if (q && q.type === 'pickup' && q.status === 'approved' && q.bookingId) {
+      const b = state.bookings.find(x => x.id === q.bookingId);
+      if (b && b.status !== 'cancelled') { state.myId = b.id; DataAdapter.saveMyBookingId(b.id); }
+    }
+  });
+}
 function render() {
+  syncMyPickupBooking();
   const key = screenKey();
   const prevKey = state._key;
   const sc = sheet.querySelector('.sheet-scroll');
@@ -2994,6 +3091,7 @@ function passengerBooking() {
       </div>
       <h1 class="p-title" style="margin-top:14px">${isHome ? '어디로 가실까요?' : '어디서 탈까요?'}</h1>
       <p class="p-sub">${isHome ? '수원대학교 벨칸토에서 출발해요. 갈 곳과 시간을 고르세요.' : '거점과 시간을 고르고 번호표를 받으세요.'}</p>
+      <button class="nowreq-btn" data-act="p-nowreq" aria-label="현위치 탑승 요청하기"><span class="nr-ic">📍</span><span class="nr-tx"><b>현위치 탑승 요청하기</b><small>거점 밖에 있어도 OK · GPS 원터치</small></span><span class="nr-go">›</span></button>
       <div class="stop-list" style="margin-top:12px">${rows}</div>
       <button class="add-stop-btn" data-act="p-newstop">➕ 찾는 거점이 없나요? 추가 거점 요청</button>
       ${contactBtnHtml()}
@@ -3413,11 +3511,36 @@ function inqLastPreview(q) {
   const last = msgs[msgs.length - 1];
   return last ? `${last.sender === 'admin' ? '관리자' : (q.name || '탑승자')}: ${last.text || ''}` : '';
 }
+function pickupAdminQuickHtml(q) {
+  const chips = ['가까운 거점 출구 앞까지 와주세요', '큰길 건너편으로 와주세요', '5분 내로 도착하니 잠시만 기다려주세요'];
+  return `<div class="pchips" data-pickup-quick>${chips.map(t => `<button class="pchip" data-mact="pickup-quick" data-id="${esc(q.id)}" data-v="${esc(t)}">💬 ${esc(t)}</button>`).join('')}</div>
+      <p class="bk-note" style="margin-top:0">칩을 누르면 바로 전송돼요 · 아래에 직접 입력해도 돼요</p>`;
+}
+function pickupCardHtml(q) {
+  const locTxt = q.nearestStopName ? `가장 가까운 거점: ${q.nearestStopName}${q.nearestDistKm != null ? ' · 약 ' + nrFmtDist(Number(q.nearestDistKm)) : ''}` : (q.lat != null && q.lng != null ? '좌표 확인됨' : '좌표 없음 (설명만)');
+  const lastAdmin = pickupLastAdminMsg(q);
+  return `<div class="inq-row pickup-row" data-inq="${esc(q.id)}" data-pickup-req>
+      <div class="inq-row-top"><b>🙋 현위치 요청</b><span class="inq-who">${esc(q.name || '이름 없음')} · ${q.pax || 1}명 · ${esc(q.slot || '')}</span></div>
+      <div class="iq-loc">📍 ${esc(locTxt)}${q.note ? ' · “' + esc(q.note) + '”' : ''}</div>
+      ${lastAdmin ? `<div class="iq-last">💬 관리자: ${esc(lastAdmin.text || '')}</div>` : ''}
+      <div class="inq-row-btns">
+        <button class="inq-btn chat" data-act="a-inq-chat" data-id="${esc(q.id)}">💬 어디까지 와주세요 보내기</button>
+      </div>
+      <div class="inq-row-btns">
+        <button class="inq-btn go" data-act="a-pickup-dispatch" data-id="${esc(q.id)}">🚗 가장 가까운 차 배차</button>
+        <button class="inq-btn chat" data-act="a-pickup-extra" data-id="${esc(q.id)}">➕ 운행 중 차에 추가 픽업</button>
+        <button class="inq-btn no" data-act="a-inq-reject" data-id="${esc(q.id)}">❌ 불가</button>
+      </div>
+    </div>`;
+}
 function inqStrip() {
   const all = state.inquiries.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   if (!all.length) return '';
   const pend = all.filter(q => q.status === 'pending');
-  const cards = pend.slice(0, 3).map(q => {
+  const pendPickup = pend.filter(q => q.type === 'pickup');
+  const pendOther = pend.filter(q => q.type !== 'pickup');
+  const pickCards = pendPickup.map(pickupCardHtml).join('');
+  const cards = pendOther.slice(0, 3).map(q => {
     const isNew = q.type === 'new_stop';
     const prev = inqLastPreview(q);
     return `<div class="inq-row" data-inq="${esc(q.id)}">
@@ -3432,7 +3555,7 @@ function inqStrip() {
   }).join('');
   return `<div class="inq-strip">
       <div class="inq-strip-head"><span>🙋 탑승 문의 ${pend.length ? `<b>${pend.length}건 대기</b>` : '내역'}</span><button class="link-btn" data-act="a-inqlist">전체 보기 (${all.length})</button></div>
-      ${cards}
+      ${pickCards}${cards}
     </div>`;
 }
 // 배차 완료(assigned: 출발 대기, ETA·경로선 없음) / 거점으로 출발(enroute: ETA·경로선 표시)
@@ -3467,8 +3590,8 @@ function adminPreDepart(phase) {
       ${driverBanner()}
       ${adminSummaryBar()}
       ${lastTripBanner()}
-      ${carCard()}
       ${inqStrip()}
+      ${carCard()}
       <div class="flow">
         <div class="flow-stoprow">
           <div>
@@ -3525,8 +3648,8 @@ function adminDriving() {
       ${driverBanner()}
       ${adminSummaryBar()}
       ${lastTripBanner()}
-      ${carCard()}
       ${inqStrip()}
+      ${carCard()}
       <div class="flow">
         <div class="flow-stoprow">
           <div>
@@ -3581,8 +3704,8 @@ function adminIdle() {
       ${driverBanner()}
       ${adminSummaryBar()}
       ${lastTripBanner()}
-      ${carCard()}
       ${inqStrip()}
+      ${carCard()}
       <div class="idle-dir" role="tablist" aria-label="방향 선택">
         <button class="dirseg-b ${!isHome ? 'on' : ''}" data-act="a-idletab" data-dir="toCampus" role="tab" aria-selected="${!isHome}"><b>🏫 학교행</b><span>${cTotal ? cTotal + '명 대기' : '대기 없음'}</span></button>
         <button class="dirseg-b ${isHome ? 'on' : ''}" data-act="a-idletab" data-dir="toHome" role="tab" aria-selected="${isHome}"><b>🏠 귀가행</b><span>${hTotal ? hTotal + '명 대기' : '대기 없음'}</span></button>
@@ -3734,7 +3857,33 @@ function myInquiryCards() {
   if (!list.length) return '';
   return `<div class="inq-sec">${list.map(passengerInqCard).join('')}</div>`;
 }
+function passengerPickupCard(q) {
+  const st = q.status || 'pending';
+  const stTxt = st === 'approved' ? '배차 완료' : st === 'rejected' ? '배차 불가' : st === 'cancelled' ? '취소됨' : '접수됨';
+  const lastAdmin = pickupLastAdminMsg(q);
+  const quick = ['네, 지금 이동할게요', '거기서 기다릴게요', '조금 늦어요'];
+  return `<div class="inq-card st-pickup st-${st}" data-inq="${esc(q.id)}" data-pickup-card>
+      <div class="inq-head">
+        <span class="inq-title">📍 현위치 탑승 요청</span>
+        <span class="inq-badge ${st === 'approved' ? 'approved' : st === 'rejected' ? 'rejected' : 'pickup'}">${stTxt}</span>
+      </div>
+      <div class="inq-sub">${esc(q.name || '이름 없음')} · ${q.pax || 1}명 · ${esc(q.slot || '')} · ${timeShort(q.createdAt)} 접수</div>
+      <div class="inq-sub">📍 ${esc(pickupLocText(q))}</div>
+      ${st === 'pending' ? `<div class="pickup-state" data-pickup-state>🙋 요청 접수됨 · 기사님 확인 중<small>기사님이 배차하면 차량·번호표·남은 시간이 여기에 바로 표시돼요</small></div>` : ''}
+      ${st === 'rejected' ? `<div class="inq-res no">죄송하지만 현위치 픽업 배차가 어렵습니다</div>` : ''}
+      ${st === 'approved' ? `<div class="pickup-state ok" data-pickup-state>🚗 배차 완료${q.no != null ? ' · ' + q.no + '번' : ''} · ${esc(carNameOf(q.carId))}</div>` : ''}
+      ${lastAdmin ? `<div class="pickup-admin-msg" data-admin-msg><span class="pam-lbl">💬 관리자 안내</span><b>${esc(lastAdmin.text || '')}</b></div>` : ''}
+      <div class="chat-msgs sm">${inqChatMsgsHtml(q, 'passenger')}</div>
+      ${st !== 'cancelled' ? `<div class="pickup-quick-chips">${quick.map(t => `<button class="pq-chip" data-act="p-inq-quick" data-id="${esc(q.id)}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="carnote-row chat-row">
+        <input id="inqInput-${esc(q.id)}" maxlength="120" placeholder="관리자에게 답장…" autocomplete="off">
+        <button class="mini-btn" data-act="p-inq-send" data-id="${esc(q.id)}">전송</button>
+      </div>` : ''}
+      ${st === 'rejected' || st === 'cancelled' ? `<button class="link-btn inq-close" data-act="p-inq-dismiss" data-id="${esc(q.id)}">요청 닫기</button>` : ''}
+    </div>`;
+}
 function passengerInqCard(q) {
+  if (q.type === 'pickup') return passengerPickupCard(q);
   const label = inqLabel(q);
   const isNew = q.type === 'new_stop';
   const st = q.status || 'pending';
@@ -3844,6 +3993,154 @@ async function submitNewStopRequest() {
   closeModal();
   toast(`[${name} ${slot}] 거점 요청을 보냈어요 · 답변이 오면 알려드려요`);
 }
+
+/* ── 📍 현위치 탑승 요청하기 (2026-12-26) ───────────────────── */
+let nrMini = null;          // 요청 모달 안 미니 지도
+let nrMiniLayers = null;    // 미니 지도 마커·선
+let nrDraft = { lat: null, lng: null, src: null, busy: false, nearest: null };
+function nrFmtDist(km) { if (km == null || !isFinite(km)) return ''; return km < 1 ? Math.round(km * 1000) + 'm' : km.toFixed(1) + 'km'; }
+function placeOfStop(s) {
+  if (!s) return '';
+  const d = String(s.detail || '');
+  let p = d.indexOf('·') >= 0 ? d.slice(d.indexOf('·') + 1) : d;
+  p = p.replace(/\s*\d+번\s*출구.*$/, '').replace(/\s*앞.*$/, '').trim();
+  return p || s.name;
+}
+function nearestPickupPoint(lat, lng) {
+  let best = null;
+  STOPS.forEach(s => {
+    if (isStopHidden(s.id)) return;
+    const d0 = haversineKm(lat, lng, s.lat, s.lng);
+    if (!best || d0 < best.dist) best = { lat: s.lat, lng: s.lng, dist: d0, stopId: s.id, stopName: s.name, sub: null, label: `${s.name}(${placeOfStop(s)})` };
+    const m = SUB_STOP_POS[s.id] || {};
+    Object.keys(m).forEach(nm => {
+      if (!subStopOn(s.id, nm)) return;
+      const p = m[nm]; const d1 = haversineKm(lat, lng, p[0], p[1]);
+      if (d1 < best.dist) best = { lat: p[0], lng: p[1], dist: d1, stopId: s.id, stopName: s.name, sub: nm, label: `${s.name}(${nm})` };
+    });
+  });
+  return best;
+}
+function nrCleanupMini() {
+  try { if (nrMini) nrMini.remove(); } catch (e) {}
+  nrMini = null; nrMiniLayers = null;
+}
+function nrSetStatus(cls, html) {
+  const el = document.getElementById('nrStatus');
+  if (el) { el.className = 'nr-status ' + (cls || ''); el.innerHTML = html; }
+}
+function nrUpdateMini(lat, lng) {
+  if (!nrMini) return;
+  const near = nrDraft.nearest;
+  if (nrMiniLayers) Object.keys(nrMiniLayers).forEach(k => { try { nrMini.removeLayer(nrMiniLayers[k]); } catch (e) {} });
+  nrMiniLayers = {};
+  const meHtml = `<div class="pin nr-pin"><span class="pin-in"><span class="nr-bub">📍 내 위치</span></span></div>`;
+  nrMiniLayers.me = L.marker([lat, lng], { icon: pinIcon(meHtml), interactive: false, keyboard: false }).addTo(nrMini);
+  if (near) {
+    const nearHtml = `<div class="pin nr-pin near"><span class="pin-in"><span class="nr-bub">🚏 ${esc(near.label)}</span></span></div>`;
+    nrMiniLayers.near = L.marker([near.lat, near.lng], { icon: pinIcon(nearHtml), interactive: false, keyboard: false }).addTo(nrMini);
+    nrMiniLayers.line = L.polyline([[lat, lng], [near.lat, near.lng]], { color: '#2563EB', weight: 2, dashArray: '5 6', opacity: .8 }).addTo(nrMini);
+    nrMini.fitBounds(L.latLngBounds([[lat, lng], [near.lat, near.lng]]), { padding: [30, 30] });
+  } else {
+    nrMini.setView([lat, lng], 14);
+  }
+  const locEl = document.getElementById('nrLoc');
+  if (locEl) locEl.innerHTML = near
+    ? `가장 가까운 거점: <b>${esc(near.label)}</b> · 약 ${nrFmtDist(near.dist)}`
+    : '가까운 거점을 찾지 못했어요 · 지도를 탭해 위치를 확인해 주세요';
+}
+function nrApplyCoords(lat, lng, src) {
+  lat = Number(lat); lng = Number(lng);
+  if (!isFinite(lat) || !isFinite(lng)) return;
+  nrDraft.lat = lat; nrDraft.lng = lng; nrDraft.src = src || 'map';
+  nrDraft.nearest = nearestPickupPoint(lat, lng);
+  const retry = document.getElementById('nrRetry'); if (retry) retry.hidden = true;
+  if (nrDraft.src === 'gps') nrSetStatus('ok', '✅ 현위치 확인됨<small>다르면 지도를 탭해 위치를 바꿀 수 있어요</small>');
+  else nrSetStatus('ok', '✅ 지도에서 위치를 확인했어요<small>다르면 지도를 다시 탭해 바꿀 수 있어요</small>');
+  nrUpdateMini(lat, lng);
+  const hint = document.getElementById('nrHint');
+  if (hint) hint.textContent = '지도를 탭하면 요청 위치를 바꿀 수 있어요.';
+  const errEl = document.getElementById('nrErr'); if (errEl) errEl.hidden = true;
+}
+function nrGpsFailed(msg) {
+  if (nrDraft.lat != null) return;
+  nrSetStatus('err', `⚠️ ${esc(msg)}<small>아래 지도를 탭해 위치를 찍거나, 출발지 설명을 적어 보내요</small>`);
+  const retry = document.getElementById('nrRetry'); if (retry) retry.hidden = false;
+  if (nrMini) nrMini.setView([CAMPUS.lat, CAMPUS.lng], 11);
+  const locEl = document.getElementById('nrLoc'); if (locEl) locEl.textContent = '지도를 탭해 현재 계신 곳을 찍어 주세요 (예: 수원대 후문 편의점 앞)';
+}
+function nrRequestGps() {
+  if (!navigator.geolocation) { nrGpsFailed('이 기기에서는 GPS를 쓸 수 없어요'); return; }
+  nrDraft.busy = true;
+  nrSetStatus('', '📡 현재 위치 잡는 중...<small>위치 권한을 허용해 주세요</small>');
+  navigator.geolocation.getCurrentPosition(
+    pos => { nrDraft.busy = false; nrApplyCoords(pos.coords.latitude, pos.coords.longitude, 'gps'); },
+    err => { nrDraft.busy = false; nrGpsFailed(err && err.code === 1 ? '위치 권한이 거부됐어요' : '현재 위치를 확인하지 못했어요'); },
+    { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+  );
+}
+function openPickupRequestModal() {
+  if (myBooking()) { toast('이미 번호표가 있어요 · 번호표를 취소한 뒤 요청해 주세요'); return; }
+  const pend = myInquiryList().find(q => q.type === 'pickup' && q.status === 'pending');
+  if (pend) { toast('이미 현위치 탑승 요청을 보냈어요 · 기사님 확인을 기다려요'); return; }
+  const isHome = state.pDir === 'toHome';
+  const slots = slotsForDir(state.pDir);
+  const curSlot = slots.includes(state.timeSlot) ? state.timeSlot : slots[0];
+  const slotOpts = slots.map(t => `<option value="${esc(t)}" ${t === curSlot ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  nrDraft = { lat: null, lng: null, src: null, busy: false, nearest: null };
+  openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card nowreq-card" role="dialog" aria-modal="true">
+      <div class="mc-head"><h3>📍 현위치 탑승 요청하기</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
+      <p class="mc-sub" style="margin-top:0">지금 계신 곳으로 기사님이 픽업해 드려요 · ${isHome ? '🏠 귀가행' : '🏫 학교행'}. 위치를 잡으면 가장 가까운 거점과 거리를 알려드려요.</p>
+      <div class="nr-status" id="nrStatus">📡 현재 위치 잡는 중...<small>위치 권한을 허용해 주세요</small></div>
+      <div class="nr-map" id="nrMap"></div>
+      <div class="nr-loc" id="nrLoc">📍 가장 가까운 거점을 찾는 중…</div>
+      <p class="nr-hint" id="nrHint">지도를 탭하면 요청 위치를 직접 찍을 수 있어요.</p>
+      <button class="nr-retry" id="nrRetry" data-mact="nr-retry" hidden>🔄 위치 다시 잡기</button>
+      <label class="field" style="margin-top:12px"><span>출발지 설명 <em>(선택)</em></span><input id="nrNote" maxlength="80" placeholder="예: 수원대 후문 편의점 앞" autocomplete="off"></label>
+      <div class="nr-row">
+        <label class="field"><span>이름 <em>(선택)</em></span><input id="nrName" maxlength="12" placeholder="예: 김지수" autocomplete="off"></label>
+        <label class="field"><span>인원</span><select id="nrPax" class="field-select"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></label>
+      </div>
+      <label class="field"><span>희망 시간대</span><select id="nrSlot" class="field-select">${slotOpts}</select></label>
+      <div class="bk-err" id="nrErr" hidden></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-ghost" data-mact="close">취소</button>
+        <button class="btn btn-primary grow" data-mact="nr-send">📍 현위치로 탑승 요청 보내기</button>
+      </div>
+    </div></div>`);
+  // 미니 지도 초기화 — GPS 응답 전이라도 지도 탭 폴백을 준비한다
+  try {
+    const el = document.getElementById('nrMap');
+    if (el && typeof L !== 'undefined') {
+      nrMini = L.map(el, { zoomControl: false, attributionControl: false, dragging: true, touchZoom: true, scrollWheelZoom: false, doubleClickZoom: false, minZoom: 8, maxZoom: 17 });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, minZoom: 6 }).addTo(nrMini);
+      nrMini.setView([CAMPUS.lat, CAMPUS.lng], 11);
+      nrMini.on('click', e => { nrDraft.nearest = null; nrApplyCoords(e.latlng.lat, e.latlng.lng, 'map'); });
+      setTimeout(() => { try { nrMini.invalidateSize(); } catch (e) {} }, 120);
+    }
+  } catch (e) { nrMini = null; }
+  nrRequestGps();
+}
+function submitPickupRequest() {
+  const errEl = $('#nrErr');
+  const showErr = m => { if (errEl) { errEl.hidden = false; errEl.textContent = m; } };
+  const name = (($('#nrName') || {}).value || '').trim();
+  const pax = Math.max(1, Math.min(4, parseInt(($('#nrPax') || {}).value || '1', 10) || 1));
+  const slot = (($('#nrSlot') || {}).value || state.timeSlot || '');
+  const note = (($('#nrNote') || {}).value || '').trim();
+  if (nrDraft.busy) { showErr('현재 위치를 잡는 중이에요. 잠시만 기다려 주세요.'); return; }
+  const hasPos = nrDraft.lat != null && nrDraft.lng != null && isFinite(nrDraft.lat) && isFinite(nrDraft.lng);
+  if (!hasPos && !note) { showErr('지도를 탭해 위치를 찍거나, 출발지 설명을 입력해 주세요.'); return; }
+  const near = nrDraft.nearest;
+  createInquiry({
+    type: 'pickup', dir: state.pDir, slot, name, pax, note,
+    lat: hasPos ? nrDraft.lat : null, lng: hasPos ? nrDraft.lng : null, locSrc: hasPos ? (nrDraft.src || 'gps') : 'text',
+    nearestStopId: near ? near.stopId : null, nearestStopName: near ? near.label : null, nearestDistKm: near ? Math.round(near.dist * 10) / 10 : null
+  });
+  closeModal();
+  toast('📍 현위치 탑승 요청을 보냈어요 · 기사님 확인을 기다려요');
+  if (state.sheet === 'collapsed') setSheetState('default');
+}
 function submitTimeInquiry() {
   const stop = stopById(state.pStop);
   const slot = (($('#inqSlot') || {}).value || state.timeSlot || '');
@@ -3863,7 +4160,7 @@ function createInquiry(data) {
   try { id = fbRoot ? fbRoot.child('inquiries').push().key : newId('inq-'); } catch (e) { id = ''; }
   if (!id) id = newId('inq-');
   const q = {
-    id, type: data.type === 'new_stop' ? 'new_stop' : 'time',
+    id, type: data.type === 'new_stop' ? 'new_stop' : (data.type === 'pickup' ? 'pickup' : 'time'),
     stopId: data.stopId || null, stopName: data.stopName || '',
     dir: data.dir === 'toHome' ? 'toHome' : 'toCampus', slot: data.slot || '',
     name: String(data.name || '').trim().slice(0, 12), pax: Math.max(1, Math.min(9, Number(data.pax) || 1)),
@@ -3873,8 +4170,14 @@ function createInquiry(data) {
     q.note = String(data.note).trim().slice(0, 120);
     q.chat = { m0: { sender: 'passenger', text: q.note, ts } };
   }
-  if (q.type === 'new_stop' && data.lat != null && data.lng != null && isFinite(Number(data.lat)) && isFinite(Number(data.lng))) {
+  if ((q.type === 'new_stop' || q.type === 'pickup') && data.lat != null && data.lng != null && isFinite(Number(data.lat)) && isFinite(Number(data.lng))) {
     q.lat = Number(data.lat); q.lng = Number(data.lng);
+  }
+  if (q.type === 'pickup') {
+    if (data.locSrc) q.locSrc = String(data.locSrc).slice(0, 8);
+    if (data.nearestStopId) q.nearestStopId = String(data.nearestStopId).slice(0, 24);
+    if (data.nearestStopName) q.nearestStopName = String(data.nearestStopName).slice(0, 30);
+    if (data.nearestDistKm != null && isFinite(Number(data.nearestDistKm))) q.nearestDistKm = Number(data.nearestDistKm);
   }
   state._pendingInq = state._pendingInq || {};
   state._pendingInq[id] = q;
@@ -3972,6 +4275,124 @@ async function createStopFromInquiry(q) {
     toast(`[${name}] 거점을 열었어요${src === 'fallback' ? ' · 위치는 지도에서 확인해 주세요' : src === 'geocode' ? ' · 지도 위치 자동 확인' : ' · 탑승자 위치 사용'}`);
   } finally { _apprBusy = false; }
 }
+
+/* ── 현위치 탑승 요청: 가장 가까운 차 배차 · 운행 중 차 추가 픽업 · 어디까지 와주세요 ── */
+function pickupLastAdminMsg(q) {
+  const chat = (q && q.chat) || {};
+  const msgs = Object.keys(chat).map(k => chat[k]).filter(m => m && m.sender === 'admin').sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  return msgs.length ? msgs[msgs.length - 1] : null;
+}
+function pickupLocText(q) {
+  const parts = [];
+  if (q.nearestStopName) parts.push(`가장 가까운 거점 ${q.nearestStopName}${q.nearestDistKm != null ? ' · 약 ' + nrFmtDist(Number(q.nearestDistKm)) : ''}`);
+  if (q.lat != null && q.lng != null) parts.push(q.locSrc === 'map' ? '지도에서 찍은 위치' : 'GPS 확인');
+  else parts.push('출발지 설명만 있음');
+  return parts.join(' · ');
+}
+function pickupLatLng(q) {
+  if (!q || q.lat == null || q.lng == null) return null;
+  const lat = Number(q.lat), lng = Number(q.lng);
+  return (isFinite(lat) && isFinite(lng) && (lat !== 0 || lng !== 0)) ? { lat, lng } : null;
+}
+function carDistToPickupKm(c, pos) {
+  if (!c || !pos) return null;
+  let la, ln;
+  if (hasGpsFix(c)) { la = Number(c.lat); ln = Number(c.lng); }
+  else { const ll = latLngOfKm(carKm(c)); la = ll[0]; ln = ll[1]; }
+  return haversineKm(la, ln, pos.lat, pos.lng);
+}
+function pickupCarCandidates(q, mode) {
+  const pos = pickupLatLng(q);
+  const pax = Math.max(1, Number(q.pax) || 1);
+  const dir = dirOf(q);
+  return state.cars.filter(c => {
+    if (mode === 'extra') return canExtraPickup(c) && carExtraLeft(c) >= pax && dirOf(c) === dir;
+    return carPhase(c) === 'idle' && (c.seats || 0) >= pax;
+  }).map(c => ({ c, d: pos ? carDistToPickupKm(c, pos) : null }))
+    .sort((a, b) => (a.d == null ? 1e9 : a.d) - (b.d == null ? 1e9 : b.d));
+}
+let _pickupBusy = false;
+async function dispatchPickupInquiry(id, mode) {
+  const q = state.inquiries.find(x => x.id === id);
+  if (!q || q.type !== 'pickup') return;
+  if (q.status !== 'pending') { toast('이미 처리된 요청이에요'); return; }
+  if (_pickupBusy) return;
+  _pickupBusy = true;
+  try {
+    let pos = pickupLatLng(q);
+    if (!pos) {
+      const g = await geocodeStopName([q.note, q.nearestStopName].filter(Boolean).join(' ') || '수원대');
+      if (g) pos = g;
+    }
+    if (!pos) { toast('위치 좌표를 찾을 수 없어요 · 탑승자에게 어디까지 와주세요로 위치를 확인해 주세요'); return; }
+    const cands = pickupCarCandidates(q, mode);
+    if (!cands.length) { toast(mode === 'extra' ? '지금 추가 픽업할 수 있는 운행 중 차량이 없어요 (빈자리·방향 확인)' : '배차할 수 있는 대기 중 차량이 없어요'); return; }
+    const car = cands[0].c;
+    const pax = Math.max(1, Number(q.pax) || 1);
+    const dir = dirOf(q);
+    const slot = TIME_SLOTS.includes(q.slot) ? q.slot : slotsForDir(dir)[0];
+    const now = Date.now();
+    const stopId = 'pk' + now.toString(36) + Math.random().toString(36).slice(2, 4);
+    const stopName = `현위치·${q.name || '탑승자'}`.slice(0, 14);
+    const stopDetail = q.note ? String(q.note).slice(0, 40) : (q.nearestStopName ? q.nearestStopName + ' 근처' : '탑승자 현위치 픽업 지점');
+    const stopObj = { id: stopId, name: stopName, detail: stopDetail, lat: pos.lat, lng: pos.lng, dir, slot, fromInquiry: q.id, createdAt: now, pickup: true };
+    let no;
+    if (fbRoot) {
+      const res = await Promise.race([
+        fbRoot.child('meta/seq').transaction(cur => (typeof cur === 'number' ? cur : 1) + 1),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('seq-timeout')), 9000))
+      ]);
+      no = Number(res.snapshot.val()) - 1;
+    } else { no = state.seq; state.seq = no + 1; }
+    const bid = fbRoot ? fbRoot.child('bookings').push().key : ('b-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 6));
+    const b = {
+      id: bid, no, stopId, dir, timeSlot: slot, pax, name: q.name || null, phone4: null,
+      status: mode === 'extra' ? 'riding' : 'assigned', carId: car.id, createdAt: now,
+      pickupReq: q.id, lat: pos.lat, lng: pos.lng
+    };
+    if (mode === 'extra') { b.extraPickup = true; b.extraAt = now; }
+    state.customStops = Object.assign({}, state.customStops, { [stopId]: stopObj });
+    applyCustomStops(state.customStops);
+    state.stopTimes = Object.assign({}, state.stopTimes, { [stopId]: [slot] });
+    state.hiddenStops = Object.assign({}, state.hiddenStops, { [stopId]: true });
+    state.bookings.push(b);
+    if (mode === 'idle') {
+      car.status = 'assigned'; car.dir = dir; car.currentStop = stopId; car.lastUpdate = now;
+      delete carTrips[car.id];
+      carPosMap[car.id] = { ...carTargetKm(car) };
+    } else {
+      if (car.status === 'driving') car.tripPax = (car.tripPax || 0) + pax;
+      car.lastUpdate = now;
+    }
+    q.status = 'approved'; q.bookingId = bid; q.no = no; q.carId = car.id; q.resolvedAt = now; q.dispatchMode = mode;
+    const upd = {};
+    upd['customStops/' + stopId] = stopObj;
+    upd['stopTimes/' + stopId] = [slot];
+    upd['hiddenStops/' + stopId] = true;
+    upd['bookings/' + bid] = b;
+    upd['inquiries/' + q.id + '/status'] = 'approved';
+    upd['inquiries/' + q.id + '/bookingId'] = bid;
+    upd['inquiries/' + q.id + '/no'] = no;
+    upd['inquiries/' + q.id + '/carId'] = car.id;
+    upd['inquiries/' + q.id + '/resolvedAt'] = now;
+    upd['inquiries/' + q.id + '/dispatchMode'] = mode;
+    upd['cars/' + car.id + '/lastUpdate'] = now;
+    upd['cars/' + car.id + '/status'] = car.status;
+    upd['cars/' + car.id + '/dir'] = car.dir;
+    upd['cars/' + car.id + '/currentStop'] = car.currentStop;
+    if (mode === 'extra') upd['cars/' + car.id + '/tripPax'] = car.tripPax || 0;
+    if (!fbRoot) upd['meta/seq'] = state.seq;
+    fbUpdate(upd);
+    closeModal();
+    render();
+    if (mode === 'idle') { if (!fitPickupOrder(car)) focusStop(stopId); }
+    const dTxt = cands[0].d != null ? ` · ${nrFmtDist(cands[0].d)} 거리` : '';
+    toast(mode === 'extra' ? `➕ ${car.label} 운행 중 추가 픽업 · ${no}번(${pax}명)${dTxt}` : `🚗 ${car.label} 배차 완료 · ${stopName} · ${no}번(${pax}명)${dTxt}`);
+  } catch (e) {
+    console.warn('dispatchPickupInquiry failed', e);
+    toast('배차 처리에 실패했어요 · 잠시 후 다시 시도해 주세요');
+  } finally { _pickupBusy = false; }
+}
 function dismissMyInquiry(id) {
   const q = state.inquiries.find(x => x.id === id);
   if (q && q.status === 'pending') {
@@ -4008,11 +4429,17 @@ function reconfirm() {
 }
 function inqMetaHtml(q) {
   const isNew = q.type === 'new_stop';
+  const isPickup = q.type === 'pickup';
   const st = q.status || 'pending';
-  const stTxt = st === 'approved' ? (isNew ? '거점 열림' : '탑승 가능') : st === 'rejected' ? '불가' : st === 'cancelled' ? '취소됨' : '대기';
+  const stTxt = isPickup ? (st === 'approved' ? '배차 완료' : st === 'rejected' ? '불가' : st === 'cancelled' ? '취소됨' : '접수됨') : (st === 'approved' ? (isNew ? '거점 열림' : '탑승 가능') : st === 'rejected' ? '불가' : st === 'cancelled' ? '취소됨' : '대기');
   const lines = [];
-  lines.push(`<div class="iqm-line"><b>${isNew ? '➕ 새 거점 요청' : '🙋 탑승 문의'}</b> <span>${esc(inqLabel(q))} · ${dirOf(q) === 'toHome' ? '귀가행' : '학교행'}</span> <span class="inq-badge ${st}">${stTxt}</span></div>`);
-  lines.push(`<div class="iqm-line">${esc(q.name || '이름 없음')} · ${q.pax || 1}명 · ${timeShort(q.createdAt)} 접수</div>`);
+  lines.push(`<div class="iqm-line"><b>${isPickup ? '🙋 현위치 탑승 요청' : (isNew ? '➕ 새 거점 요청' : '🙋 탑승 문의')}</b> <span>${esc(inqLabel(q))} · ${dirOf(q) === 'toHome' ? '귀가행' : '학교행'}</span> <span class="inq-badge ${st}">${stTxt}</span></div>`);
+  lines.push(`<div class="iqm-line">${esc(q.name || '이름 없음')} · ${q.pax || 1}명 · ${esc(q.slot || '')} · ${timeShort(q.createdAt)} 접수</div>`);
+  if (isPickup) {
+    const hasGps = q.lat != null && q.lng != null;
+    lines.push(`<div class="iqm-line">📍 ${hasGps ? `${esc(pickupLocText(q))} (${Number(q.lat).toFixed(4)}, ${Number(q.lng).toFixed(4)})` : '좌표 없음 · 출발지 설명으로 요청됨'}${q.note ? ' · “' + esc(q.note) + '”' : ''}</div>`);
+    if (st === 'approved') lines.push(`<div class="iqm-line">🚗 ${esc(carNameOf(q.carId))}${q.no != null ? ' · ' + q.no + '번' : ''}${q.dispatchMode === 'extra' ? ' · 운행 중 추가 픽업' : ''}</div>`);
+  }
   if (isNew) {
     const hasGps = q.lat != null && q.lng != null;
     lines.push(`<div class="iqm-line">📍 ${hasGps ? `탑승자 GPS 첨부 (${Number(q.lat).toFixed(4)}, ${Number(q.lng).toFixed(4)})` : '좌표 미첨부 · 거점명으로 자동 검색'}</div>`);
@@ -4021,25 +4448,30 @@ function inqMetaHtml(q) {
 }
 function inqAdminBtnsHtml(q) {
   if (q.status === 'pending') {
+    if (q.type === 'pickup') {
+      return `<button class="btn btn-primary grow" style="flex:1 1 100%" data-mact="pickup-dispatch" data-id="${esc(q.id)}">🚗 가장 가까운 차 배차</button><button class="btn btn-ghost grow" style="flex:1 1 100%" data-mact="pickup-extra" data-id="${esc(q.id)}">➕ 운행 중 차에 추가 픽업</button><button class="btn btn-danger grow" data-mact="inq-reject" data-id="${esc(q.id)}">❌ 불가</button>`;
+    }
     const isNew = q.type === 'new_stop';
     return `<button class="btn btn-danger grow" data-mact="inq-reject" data-id="${esc(q.id)}">❌ 불가</button><button class="btn btn-primary grow" data-mact="inq-approve" data-id="${esc(q.id)}">${isNew ? '✅ 거점 열기' : '✅ 시간 열기'}</button>`;
   }
-  const txt = q.status === 'approved' ? (q.type === 'new_stop' ? '✅ 거점을 열었어요' : '✅ 탑승 가능으로 열었어요') : q.status === 'rejected' ? '❌ 불가 처리했어요' : '취소된 문의';
+  const txt = q.status === 'approved' ? (q.type === 'pickup' ? `✅ 배차 완료 · ${esc(carNameOf(q.carId))}${q.no != null ? ' · ' + q.no + '번' : ''}` : (q.type === 'new_stop' ? '✅ 거점을 열었어요' : '✅ 탑승 가능으로 열었어요')) : q.status === 'rejected' ? '❌ 불가 처리했어요' : '취소된 문의';
   return `<span class="iqm-done">${txt}</span><button class="btn btn-ghost grow" data-mact="close">닫기</button>`;
 }
 function scrollInqMsgs() { const el = document.getElementById('inqModalMsgs'); if (el) el.scrollTop = el.scrollHeight; }
 function openInqChatModal(id) {
   const q = state.inquiries.find(x => x.id === id); if (!q) return;
   const isNew = q.type === 'new_stop';
+  const isPickup = q.type === 'pickup';
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card inq-chat-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>${isNew ? '➕' : '🙋'} [${esc(inqLabel(q))}]</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <div class="inq-meta" id="inqModalMeta">${inqMetaHtml(q)}</div>
+      ${isPickup && q.status === 'pending' ? pickupAdminQuickHtml(q) : ''}
       <div class="chat-msgs" id="inqModalMsgs">${inqChatMsgsHtml(q, 'admin')}</div>
       <div class="carnote-row chat-row">
-        <input id="inqModalInput" maxlength="120" placeholder="짧은 답장을 입력하세요" autocomplete="off">
+        <input id="inqModalInput" maxlength="120" placeholder="${isPickup ? '예: 야탑역 1번 출구 앞까지 와주세요' : '짧은 답장을 입력하세요'}" autocomplete="off">
         <button class="mini-btn" data-mact="inq-chat-send" data-id="${esc(id)}">전송</button>
       </div>
-      <div class="btn-row" id="inqModalBtns">${inqAdminBtnsHtml(q)}</div>
+      <div class="btn-row" id="inqModalBtns" style="flex-wrap:wrap">${inqAdminBtnsHtml(q)}</div>
     </div></div>`);
   state.inqChatId = id;
   scrollInqMsgs();
@@ -4061,10 +4493,10 @@ function openInqListModal() {
   const rows = all.length ? all.map(q => {
     const isNew = q.type === 'new_stop';
     const st = q.status || 'pending';
-    const stTxt = st === 'approved' ? (isNew ? '거점 열림' : '탑승 가능') : st === 'rejected' ? '배차 불가' : st === 'cancelled' ? '취소됨' : '답변 대기';
+    const stTxt = q.type === 'pickup' ? (st === 'approved' ? '배차 완료' : st === 'rejected' ? '배차 불가' : st === 'cancelled' ? '취소됨' : '접수됨') : (st === 'approved' ? (isNew ? '거점 열림' : '탑승 가능') : st === 'rejected' ? '배차 불가' : st === 'cancelled' ? '취소됨' : '답변 대기');
     const prev = inqLastPreview(q);
     return `<button class="pick-row" data-mact="inq-open" data-id="${esc(q.id)}">
-        <div style="min-width:0"><div class="pr-name">${isNew ? '➕' : '🙋'} [${esc(inqLabel(q))}] <span class="inq-badge ${st}">${stTxt}</span></div>
+        <div style="min-width:0"><div class="pr-name">${isNew ? '➕' : (q.type === 'pickup' ? '📍' : '🙋')} [${esc(inqLabel(q))}] <span class="inq-badge ${st}">${stTxt}</span></div>
           <div class="pr-detail">${esc(q.name || '이름 없음')} · ${q.pax || 1}명 · ${timeShort(q.createdAt)}</div>
           ${prev ? `<div class="pr-times">💬 ${esc(prev)}</div>` : ''}</div>
         <div class="pr-side"><div class="pr-wait">💬 채팅</div></div>
@@ -4448,8 +4880,8 @@ function cancelMyBooking() {
 }
 
 /* ── 8. 모달 ─────────────────────────────────────── */
-function closeModal() { modalRoot.innerHTML = ''; state.modalCb = null; state.inqChatId = null; state.allCarsOpen = false; }
-function openModal(html) { state.inqChatId = null; modalRoot.innerHTML = html; }
+function closeModal() { nrCleanupMini(); modalRoot.innerHTML = ''; state.modalCb = null; state.inqChatId = null; state.allCarsOpen = false; }
+function openModal(html) { nrCleanupMini(); state.inqChatId = null; modalRoot.innerHTML = html; }
 function confirmModal({ title, body, confirmText, cancelText = '닫기', danger = true, onConfirm }) {
   state.modalCb = onConfirm;
   openModal(`<div class="modal-back center" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
@@ -4726,6 +5158,7 @@ function openInfo() {
         <li><b>차량 사진·차량번호</b> — 기사·관리자 차량 카드에서 <b>📷 차량 사진 등록/변경</b>(휴대폰 카메라·앨범, 640px·JPEG로 자동 압축)과 <b>🔢 차량번호</b>를 넣을 수 있어요. 배차된 탑승자 번호표에 <b>🚗 이 차량에 타세요</b> 사진과 번호판 배지가 바로 보이고, 탭하면 크게 볼 수 있어요.</li>
         <li><b>세부 경유역</b> — 거점마다 인근 동선 역(예: 성남 → 가천대역·태평역·모란역·야탑역)을 예약 모달에서 고를 수 있어요. <b>⏰ 운영 시간 설정</b> 패널의 <b>📍 경유 세부역 ON/OFF</b>로 켜둔 역만 탑승자에게 보여요.</li>
         <li><b>거점 집결지 안내</b> — 거점 선택·번호표에 <b>📍 집결지 한 줄 안내</b>가 선명하게 보여요. 메뉴 → <b>거점 · 세부역 관리</b>에서 거점 이름·집결지 문구를 고치고, 거점을 <b>숨기기 OFF</b>(탑승자 화면·지도에서 숨김)하거나 추가 거점을 <b>완전 삭제</b>할 수 있어요. 메뉴 → <b>비상 오픈채팅/연락처 설정</b>에 URL·연락처를 넣으면 탑승자 화면에 <b>💬 못 찾겠어요 / 오픈채팅</b> 버튼이 떠요.</li>
+        <li><b>📍 현위치 탑승 요청 · 어디까지 와주세요</b> — 탑승자 화면 <b>📍 현위치 탑승 요청하기</b>를 누르면 GPS로 내 위치를 잡아 <b>가장 가까운 거점 · 거리</b>와 함께 요청돼요(권한 거부 시 지도를 탭하거나 출발지 설명 입력). 관리자 지도에 <b>🙋 현위치 요청 · N명</b> 핀이 뜨고, 요청 카드에서 <b>🚗 가장 가까운 차 배차</b> · <b>➕ 운행 중 차에 추가 픽업</b> · <b>💬 어디까지 와주세요 보내기</b>(빠른 칩·직접 입력 1:1 채팅)로 응답해요. 탑승자 화면에 <b>관리자 안내</b>가 크게 뜨고 바로 답장할 수 있어요.</li>
         <li><b>시간대 문의 · 짧은 채팅 · 추가 거점 요청</b> — 닫힌 시간대를 누르면 <b>탑승 가능 문의</b>를 보내고 관리자가 <b>✅ 시간 열기 / ❌ 불가</b>로 답해요. 문의 카드에서 <b>1:1 짧은 채팅</b>도 실시간으로 오가요. <b>➕ 추가 거점 요청</b>은 관리자가 <b>✅ 거점 열기</b>를 누르면 지도·거점 목록에 바로 추가돼요.</li>
         <li><b>탑승 재확인 · GPS 공유</b> — 배차된 탑승자 번호표의 <b>🙋 지금 타러 가요!</b>를 누르면 기사 명단에 <b>✅ 타러옴</b> 배지가 붙어요. 번호표·문의 카드의 <b>📍 내 위치(GPS) 공유</b>를 켜면 기사님 지도에 보라색 탑승자 핀이 실시간으로 보여요.</li>
         <li><b>소소한 강조</b> — 차량이 5분 이하로 가까우면 <b>🔥 곧 도착 · N분 전</b>, 좌석이 1석 남으면 <b>⚡ 마감 임박 (1석 남음)</b> 배지가 떠요. 메뉴 → <b>운행 실적 요약</b>에서 도착 완료마다 누적된 운행 횟수·수송 인원을 볼 수 있어요.</li>
@@ -5003,6 +5436,10 @@ sheet.addEventListener('click', e => {
     case 'p-inquire': openTimeInquiryModal(el.dataset.slot); break;
     case 'p-inquire-other': openTimeInquiryModal(null); break;
     case 'p-newstop': openNewStopModal(); break;
+    case 'p-nowreq': openPickupRequestModal(); break;
+    case 'p-inq-quick': sendInqMessage(el.dataset.id, 'passenger', el.dataset.v || ''); break;
+    case 'a-pickup-dispatch': dispatchPickupInquiry(el.dataset.id, 'idle'); break;
+    case 'a-pickup-extra': dispatchPickupInquiry(el.dataset.id, 'extra'); break;
     case 'p-inq-send': {
       const id = el.dataset.id; const inp = document.getElementById('inqInput-' + id);
       sendInqMessage(id, 'passenger', inp ? inp.value : '');
@@ -5125,6 +5562,11 @@ modalRoot.addEventListener('click', e => {
   if (act === 'contact-copy') { copyContact(el.dataset.v); return; }
   if (act === 'inq-send') { submitTimeInquiry(); return; }
   if (act === 'ns-send') { submitNewStopRequest(); return; }
+  if (act === 'nr-send') { submitPickupRequest(); return; }
+  if (act === 'nr-retry') { nrRequestGps(); return; }
+  if (act === 'pickup-quick') { sendInqMessage(el.dataset.id, 'admin', el.dataset.v || ''); toast('안내 메시지를 보냈어요'); return; }
+  if (act === 'pickup-dispatch') { dispatchPickupInquiry(el.dataset.id, 'idle'); return; }
+  if (act === 'pickup-extra') { dispatchPickupInquiry(el.dataset.id, 'extra'); return; }
   if (act === 'inq-chat-send') {
     const id = el.dataset.id; const inp = document.getElementById('inqModalInput');
     const txt = inp ? inp.value : '';
