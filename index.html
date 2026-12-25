@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3EFE5">
+<meta name="theme-color" content="#EFF4FB">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,16 +15,18 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
 :root{
-  --green:#146C43; --green-d:#0F5132; --green-soft:#E8F3ED; --green-line:#BBDCC8;
-  --amber:#926C15; --amber-d:#85581F; --amber-soft:#FBF3DF;
-  --char:#1E293B; --ink:#111827; --muted:#5B6472; --faint:#8A9199;
-  --line:#E9E7E1; --bg:#F5F3EE; --sheet:#FFFFFF; --chip:#F1F2F4;
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-soft:#EFF6FF; --blue-line:#BFDBFE;
+  --mint:#10B981; --mint-d:#059669; --mint-soft:#ECFDF5; --mint-line:#A7F3D0;
+  --green:#2563EB; --green-d:#1D4ED8; --green-soft:#EFF6FF; --green-line:#BFDBFE;
+  --amber:#10B981; --amber-d:#059669; --amber-soft:#ECFDF5;
+  --char:#1E293B; --ink:#0F172A; --muted:#5B6472; --faint:#8A9199;
+  --line:#E2E8F0; --bg:#F8FAFC; --sheet:#FFFFFF; --chip:#F1F5F9;
   --danger:#C0392B; --danger-soft:#FDECEA;
   --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0; height:100%;}
-body{font-family:var(--sans); color:var(--ink); background:#D9DFD6; overflow:hidden; -webkit-font-smoothing:antialiased;}
+body{font-family:var(--sans); color:var(--ink); background:#E7EEF7; overflow:hidden; -webkit-font-smoothing:antialiased;}
 button{font-family:inherit; color:inherit;}
 button:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
 h1,h2,h3,p{margin:0;}
@@ -34,8 +36,8 @@ h1,h2,h3,p{margin:0;}
 #app{position:fixed; inset:0; margin:0 auto; max-width:480px; background:var(--bg); overflow:hidden; box-shadow:0 0 44px rgba(15,23,42,.2);}
 
 /* ── 지도 (Leaflet + OSM 실지도) ─────────────────── */
-#map{position:absolute; inset:0; z-index:0; background:#EEF0EA;}
-.leaflet-container{font-family:var(--sans); background:#EEF0EA;}
+#map{position:absolute; inset:0; z-index:0; background:#EAF1FA;}
+.leaflet-container{font-family:var(--sans); background:#EAF1FA;}
 /* 지도 타일을 새하얗고 부드러운 파스텔 톤으로 (도로·건물 디테일 톤다운, 초록 핀 가독성↑) */
 .leaflet-tile-pane{filter:saturate(.38) brightness(1.08) contrast(.86) sepia(.12);}
 .cp-div-icon{background:none; border:0;}
@@ -45,14 +47,14 @@ h1,h2,h3,p{margin:0;}
 .pin .bub{position:relative; display:inline-flex; align-items:center; gap:5px; background:var(--green); color:#fff; font-size:13px; font-weight:800; padding:6px 10px; min-height:30px; border-radius:9px; box-shadow:0 2px 8px rgba(15,23,42,.28); letter-spacing:-.1px;}
 .pin .bub::after{content:""; position:absolute; left:50%; bottom:-4px; width:9px; height:9px; transform:translateX(-50%) rotate(45deg); background:inherit; border-radius:1.5px;}
 .pin.stop.sel{z-index:6;}
-.pin.stop.sel .bub{background:var(--green-d); box-shadow:0 0 0 3px rgba(15,81,50,.22), 0 5px 14px rgba(15,23,42,.32); font-size:13.5px; padding:7px 12px;}
+.pin.stop.sel .bub{background:var(--green-d); box-shadow:0 0 0 3px rgba(29,78,216,.22), 0 5px 14px rgba(15,23,42,.32); font-size:13.5px; padding:7px 12px;}
 .pin.stop.sel .bub::before{content:""; position:absolute; left:50%; bottom:-13px; width:6px; height:6px; border-radius:50%; background:var(--green-d); transform:translateX(-50%); box-shadow:0 0 0 2px #fff;}
-.pin .cnt{display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#926C15; color:#fff; font-size:11px; font-weight:800; line-height:1;}
+.pin .cnt{display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#10B981; color:#fff; font-size:11px; font-weight:800; line-height:1;}
 .pin.car .pin-in{transform:translate(-50%,-50%);}
 .pin.car{z-index:8;}
 .pin.car .car-ic{width:38px; height:38px; border-radius:12px; background:#fff; color:var(--char); display:grid; place-items:center; box-shadow:0 4px 12px rgba(15,23,42,.3), 0 0 0 1.5px rgba(30,41,59,.14);}
 .pin.car .car-tag{margin-top:3px; background:var(--char); color:#fff; font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:5px; letter-spacing:.1px; box-shadow:0 2px 5px rgba(15,23,42,.25);}
-.pin.car.moving .car-ic{box-shadow:0 0 0 3px rgba(146,108,21,.4), 0 4px 12px rgba(15,23,42,.3);}
+.pin.car.moving .car-ic{box-shadow:0 0 0 3px rgba(16,185,129,.4), 0 4px 12px rgba(15,23,42,.3);}
 .pin.dest .pin-in{transform:translate(-50%,-50%);}
 .pin.dest .dest-ic{width:30px; height:30px; border-radius:10px; background:var(--green-d); color:#fff; display:grid; place-items:center; box-shadow:0 3px 9px rgba(15,23,42,.25), 0 0 0 2px #fff;}
 .pin.dest .dest-tag{margin-top:3px; background:rgba(255,255,255,.95); color:var(--green-d); font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:6px; box-shadow:0 1px 4px rgba(15,23,42,.16);}
@@ -80,11 +82,11 @@ h1,h2,h3,p{margin:0;}
 /* ── 지도 플로팅 버튼 ─────────────────────────────── */
 #mapBtns{position:absolute; right:12px; bottom:calc(var(--sheetH, 320px) + 14px); z-index:15; display:flex; flex-direction:column; align-items:flex-end; gap:8px; transition:bottom .16s ease;}
 .float-btn{display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 12px; border:0; border-radius:12px; background:#fff; color:#374151; font-size:12.5px; font-weight:800; box-shadow:0 3px 12px rgba(15,23,42,.18); cursor:pointer; white-space:nowrap;}
-.float-btn:active{transform:scale(.97); background:#F6F6F3;}
+.float-btn:active{transform:scale(.97); background:#F1F5F9;}
 #zoombox{position:absolute; left:12px; bottom:calc(var(--sheetH, 320px) + 14px); z-index:15; display:flex; flex-direction:column; background:#fff; border-radius:12px; box-shadow:0 3px 12px rgba(15,23,42,.18); overflow:hidden; transition:bottom .16s ease;}
 #zoombox button{width:40px; height:40px; border:0; background:transparent; font-size:20px; font-weight:700; color:#374151; cursor:pointer; line-height:1;}
 #zoombox button + button{border-top:1px solid var(--line);}
-#zoombox button:active{background:#F1F1EE;}
+#zoombox button:active{background:#F1F5F9;}
 
 /* ── 바텀시트 공통 ─────────────────────────────── */
 #sheet{position:absolute; left:0; right:0; bottom:0; z-index:20; background:var(--sheet); border-radius:22px 22px 0 0; box-shadow:0 -10px 32px rgba(15,23,42,.18); display:flex; flex-direction:column; max-height:72dvh; overflow:hidden; transition:height .2s ease, max-height .2s ease;}
@@ -93,11 +95,11 @@ h1,h2,h3,p{margin:0;}
 #sheet.expanded{max-height:none; height:88dvh;}
 #sheetGrip{flex:none; position:relative; display:flex; flex-direction:column; align-items:center; padding:8px 46px 4px; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none;}
 #sheetGrip:active{cursor:grabbing;}
-#sheetGrip .grip-pill{display:block; width:40px; height:5px; border-radius:3px; background:#C9C6BE;}
+#sheetGrip .grip-pill{display:block; width:40px; height:5px; border-radius:3px; background:#94A3B8;}
 #sheetGrip .sheet-mini{display:none; max-width:100%; font-size:12.5px; font-weight:800; color:var(--char); padding:6px 2px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.2px;}
 #sheet.collapsed #sheetGrip .sheet-mini{display:block;}
 #sheet.collapsed .sheet-content{display:none;}
-#sheetToggle{position:absolute; right:12px; top:4px; width:34px; height:34px; border:0; border-radius:50%; background:#F1F1EE; color:var(--char); display:grid; place-items:center; cursor:pointer; padding:0;}
+#sheetToggle{position:absolute; right:12px; top:4px; width:34px; height:34px; border:0; border-radius:50%; background:#F1F5F9; color:var(--char); display:grid; place-items:center; cursor:pointer; padding:0;}
 #sheetToggle svg{transition:transform .2s ease;}
 #sheet.expanded #sheetToggle svg{transform:rotate(180deg);}
 #sheet.collapsed #sheetToggle svg{transform:rotate(180deg);}
@@ -107,21 +109,21 @@ h1,h2,h3,p{margin:0;}
 
 .badge{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800; padding:4px 9px; border-radius:7px; letter-spacing:.2px; flex:none; line-height:1.25;}
 .badge.run{background:var(--green); color:#fff;}
-.badge.board{background:linear-gradient(135deg,#96701A,#7E5417); color:#fff;}
-.badge.idle{background:#ECEAE4; color:#4B5563;}
+.badge.board{background:linear-gradient(135deg,#10B981,#059669); color:#fff;}
+.badge.idle{background:#E2E8F0; color:#4B5563;}
 
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; height:52px; padding:0 18px; border:0; border-radius:14px; font-size:16px; font-weight:800; cursor:pointer; transition:transform .08s ease, background .15s ease; letter-spacing:-.2px;}
 .btn:active{transform:scale(.98);}
-.btn-primary{background:var(--green); color:#fff; box-shadow:0 5px 14px rgba(20,108,67,.26);}
+.btn-primary{background:var(--green); color:#fff; box-shadow:0 5px 14px rgba(37,99,235,.26);}
 .btn-primary:active{background:var(--green-d);}
-.btn-primary:disabled{background:#CBD8D1; color:#F3F7F5; box-shadow:none; cursor:not-allowed; transform:none;}
-.btn-ghost{background:#F1F1EE; color:#374151;}
-.btn-ghost:active{background:#E7E6E1;}
+.btn-primary:disabled{background:#CBD5E1; color:#EFF6FF; box-shadow:none; cursor:not-allowed; transform:none;}
+.btn-ghost{background:#F1F5F9; color:#374151;}
+.btn-ghost:active{background:#E2E8F0;}
 .btn-danger{background:var(--danger); color:#fff;}
 
-.stepper{display:flex; align-items:center; border:1.5px solid #E2E0DA; border-radius:14px; background:#fff; height:52px; padding:0 4px; flex:none;}
+.stepper{display:flex; align-items:center; border:1.5px solid #CBD5E1; border-radius:14px; background:#fff; height:52px; padding:0 4px; flex:none;}
 .stepper button{width:42px; height:44px; border:0; background:transparent; font-size:22px; font-weight:700; color:#374151; cursor:pointer; border-radius:10px; line-height:1;}
-.stepper button:active{background:#F1F1EE;}
+.stepper button:active{background:#F1F5F9;}
 .stepper button:disabled{color:#C9CDD2; cursor:not-allowed;}
 .stepper .st-val{min-width:46px; text-align:center; font-size:15.5px; font-weight:800; letter-spacing:-.2px;}
 .stepper.sm{height:42px; border-radius:12px;}
@@ -137,8 +139,8 @@ h1,h2,h3,p{margin:0;}
 .sec-label .live::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--green); display:inline-block;}
 .stop-list{display:flex; flex-direction:column; gap:6px;}
 .stop-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; border:1.5px solid transparent; background:#fff; border-radius:13px; padding:11px 12px; min-height:58px; cursor:pointer; transition:background .12s, border-color .12s;}
-.stop-row:active{background:#F6F6F2;}
-.stop-row.sel{background:#EDF6F1; border-color:#BFDDCB;}
+.stop-row:active{background:#F1F5F9;}
+.stop-row.sel{background:#EFF6FF; border-color:#BFDBFE;}
 .sr-name{font-size:16px; font-weight:800; letter-spacing:-.2px;}
 .stop-row.sel .sr-name{color:var(--green-d);}
 .sr-detail{font-size:12.5px; color:var(--muted); margin-top:2px;}
@@ -171,8 +173,8 @@ h1,h2,h3,p{margin:0;}
 .a-title-row{display:flex; align-items:center; gap:8px;}
 .a-title{font-size:19px; font-weight:900; letter-spacing:-.4px;}
 .a-sub{font-size:13px; color:var(--muted); margin-top:5px;}
-.stop-card{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; background:#F7F6F2; border:1.5px solid #ECE9E2; border-radius:15px; padding:11px 14px; margin-top:12px; cursor:pointer; transition:background .12s;}
-.stop-card:active{background:#F1EFE9;}
+.stop-card{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:15px; padding:11px 14px; margin-top:12px; cursor:pointer; transition:background .12s;}
+.stop-card:active{background:#E8EEF7;}
 .sc-cap{font-size:11px; color:var(--faint); font-weight:700; margin-bottom:2px;}
 .sc-name{font-size:17px; font-weight:900; letter-spacing:-.3px;}
 .sc-name.muted-name{color:#4B5563; font-size:15.5px;}
@@ -184,13 +186,13 @@ h1,h2,h3,p{margin:0;}
 .chips{display:flex; flex-wrap:wrap; gap:8px;}
 .chip{display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 13px; border-radius:12px; border:1.5px solid transparent; font-size:14px; font-weight:700; cursor:pointer; transition:background .12s, border-color .12s, color .12s;}
 .chip .c-no{font-weight:900; letter-spacing:-.2px;}
-.chip.on{background:#E9F4EE; border-color:var(--green); color:var(--green-d);}
+.chip.on{background:#DBEAFE; border-color:var(--green); color:var(--green-d);}
 .chip.on .c-ic{color:var(--green);}
 .chip.off{background:var(--chip); color:#9AA1AC;}
 .chip.off .c-no, .chip.off .c-pax{text-decoration:line-through;}
 .chip:active{transform:scale(.97);}
 .hint{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45;}
-.chips-empty{margin-top:2px; padding:14px; border:1.5px dashed #DDDAD2; border-radius:13px; font-size:13px; color:var(--muted); line-height:1.5; text-align:center; background:#FAF9F6;}
+.chips-empty{margin-top:2px; padding:14px; border:1.5px dashed #CBD5E1; border-radius:13px; font-size:13px; color:var(--muted); line-height:1.5; text-align:center; background:#F8FAFC;}
 .walkin-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;}
 .wl-label{font-size:14px; font-weight:800; letter-spacing:-.2px;}
 .warn{margin-top:10px; padding:9px 12px; border-radius:11px; background:#FDF3E1; color:#7A5310; font-size:12.5px; font-weight:700; line-height:1.4;}
@@ -203,22 +205,22 @@ h1,h2,h3,p{margin:0;}
 .links .sep{color:#C9CDD2;}
 .divider{height:1px; background:var(--line); margin:14px 0 4px;}
 
-.drive-card{display:flex; align-items:center; gap:12px; margin-top:12px; background:var(--amber-soft); border:1.5px solid #EFE1BE; border-radius:15px; padding:12px 14px;}
-.dc-ic{width:40px; height:40px; border-radius:12px; background:#fff; color:var(--amber-d); display:grid; place-items:center; flex:none; box-shadow:0 2px 6px rgba(146,108,21,.15);}
-.dc-t{font-size:15px; font-weight:900; color:#6B4E12; letter-spacing:-.2px;}
-.dc-s{font-size:12.5px; color:#7A5B17; margin-top:2px;}
+.drive-card{display:flex; align-items:center; gap:12px; margin-top:12px; background:var(--amber-soft); border:1.5px solid #A7F3D0; border-radius:15px; padding:12px 14px;}
+.dc-ic{width:40px; height:40px; border-radius:12px; background:#fff; color:var(--amber-d); display:grid; place-items:center; flex:none; box-shadow:0 2px 6px rgba(16,185,129,.15);}
+.dc-t{font-size:15px; font-weight:900; color:#065F46; letter-spacing:-.2px;}
+.dc-s{font-size:12.5px; color:#047857; margin-top:2px;}
 
 .dist{margin-top:4px;}
-.dist-head{display:flex; align-items:center; gap:8px; width:100%; border:1.5px solid #ECE9E2; background:#F7F6F2; border-radius:13px; padding:0 13px; cursor:pointer; min-height:46px;}
-.dist-head:active{background:#F1EFE9;}
+.dist-head{display:flex; align-items:center; gap:8px; width:100%; border:1.5px solid #E2E8F0; background:#F8FAFC; border-radius:13px; padding:0 13px; cursor:pointer; min-height:46px;}
+.dist-head:active{background:#E8EEF7;}
 .dh-t{font-size:13.5px; font-weight:900; letter-spacing:-.2px; flex:1; text-align:left;}
 .dh-m{font-size:12px; color:var(--muted); font-weight:700; text-align:right; flex:none;}
 .chev{display:inline-flex; color:var(--muted); transition:transform .18s ease;}
 .chev.up{transform:rotate(180deg);}
 .dist-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding-bottom:4px;}
-.dist-card{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; border:1.5px solid #ECE9E2; background:#FBFAF8; border-radius:13px; padding:10px 11px; cursor:pointer; min-height:74px; transition:border-color .12s, background .12s;}
-.dist-card:active{background:#F4F2EC;}
-.dist-card.cur{border-color:var(--green); background:#EDF6F1;}
+.dist-card{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; border:1.5px solid #E2E8F0; background:#F8FAFC; border-radius:13px; padding:10px 11px; cursor:pointer; min-height:74px; transition:border-color .12s, background .12s;}
+.dist-card:active{background:#EFF3F8;}
+.dist-card.cur{border-color:var(--green); background:#EFF6FF;}
 .dc-top{display:flex; align-items:center; gap:5px; width:100%;}
 .dname{font-size:14.5px; font-weight:900; letter-spacing:-.2px;}
 .dist-card.cur .dname{color:var(--green-d);}
@@ -232,34 +234,34 @@ h1,h2,h3,p{margin:0;}
 .modal-back.center{align-items:center; padding:20px;}
 .modal-card{width:100%; max-width:480px; background:#fff; border-radius:22px 22px 0 0; padding:14px 18px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.22); animation:up .2s ease; max-height:84%; overflow-y:auto;}
 .modal-back.center .modal-card{border-radius:20px; padding:20px; max-width:340px; animation:pop .18s ease;}
-.modal-grab{width:36px; height:4px; border-radius:2px; background:#D9D7D1; margin:0 auto 10px;}
+.modal-grab{width:36px; height:4px; border-radius:2px; background:#CBD5E1; margin:0 auto 10px;}
 .mc-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
 .mc-head h3{font-size:18px; font-weight:900; letter-spacing:-.3px;}
-.mc-head .x{width:36px; height:36px; border-radius:50%; border:0; background:#F1F1EE; display:grid; place-items:center; cursor:pointer; color:#374151;}
+.mc-head .x{width:36px; height:36px; border-radius:50%; border:0; background:#F1F5F9; display:grid; place-items:center; cursor:pointer; color:#374151;}
 .mc-t{font-size:18px; font-weight:900; letter-spacing:-.3px;}
 .mc-b{font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:8px;}
 .modal-card .btn-row{margin-top:16px;}
-.bk-sum{background:#F7F6F2; border-radius:13px; padding:4px 14px; margin-bottom:12px;}
+.bk-sum{background:#F8FAFC; border-radius:13px; padding:4px 14px; margin-bottom:12px;}
 .bk-row{display:flex; align-items:center; gap:8px; padding:10px 0; font-size:13px;}
-.bk-row + .bk-row{border-top:1px solid #ECE9E2;}
+.bk-row + .bk-row{border-top:1px solid #E2E8F0;}
 .bk-row span{color:var(--muted); width:40px; flex:none; font-weight:700;}
 .bk-row b{font-size:14.5px; font-weight:800;}
 .bk-row em{font-style:normal; color:var(--muted); font-size:12.5px; margin-left:auto; text-align:right;}
 .field{display:block; margin-top:10px;}
 .field span{display:block; font-size:12.5px; font-weight:700; color:#374151; margin-bottom:5px;}
 .field em{font-style:normal; color:var(--faint); font-weight:600;}
-.field input{width:100%; height:48px; border-radius:12px; border:1.5px solid #E2E0DA; background:#FBFAF8; padding:0 13px; font-family:inherit; font-size:16px; color:var(--ink);}
+.field input{width:100%; height:48px; border-radius:12px; border:1.5px solid #CBD5E1; background:#F8FAFC; padding:0 13px; font-family:inherit; font-size:16px; color:var(--ink);}
 .field input:focus{outline:none; border-color:var(--green); background:#fff;}
 .bk-note{font-size:12px; color:var(--faint); margin-top:10px; line-height:1.45;}
 .bk-err{margin-top:8px; font-size:12.5px; font-weight:700; color:var(--danger); background:var(--danger-soft); padding:8px 11px; border-radius:9px;}
-.menu-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; border:0; border-radius:13px; background:#FBFAF8; padding:14px 14px; margin-top:8px; cursor:pointer; text-align:left; font-size:15px; font-weight:800; min-height:52px; border:1.5px solid #ECE9E2;}
-.menu-row:active{background:#F1EFE9;}
+.menu-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; border:0; border-radius:13px; background:#F8FAFC; padding:14px 14px; margin-top:8px; cursor:pointer; text-align:left; font-size:15px; font-weight:800; min-height:52px; border:1.5px solid #E2E8F0;}
+.menu-row:active{background:#E8EEF7;}
 .menu-row span{font-size:12px; color:var(--muted); font-weight:600; text-align:right;}
 .menu-row.danger{color:var(--danger);}
 .pick-list{display:flex; flex-direction:column; gap:6px; margin-top:4px;}
-.pick-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; border:1.5px solid #ECE9E2; background:#fff; border-radius:13px; padding:11px 13px; cursor:pointer; min-height:58px;}
-.pick-row:active{background:#F6F6F2;}
-.pick-row.cur{border-color:var(--green); background:#EDF6F1;}
+.pick-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; border:1.5px solid #E2E8F0; background:#fff; border-radius:13px; padding:11px 13px; cursor:pointer; min-height:58px;}
+.pick-row:active{background:#F1F5F9;}
+.pick-row.cur{border-color:var(--green); background:#EFF6FF;}
 .pr-name{font-size:15.5px; font-weight:800;}
 .pr-detail{font-size:12.5px; color:var(--muted); margin-top:2px;}
 .pr-side{text-align:right; flex:none;}
@@ -275,27 +277,27 @@ h1,h2,h3,p{margin:0;}
 /* ── 차량 칩(1줄 가로 스크롤) · 선택 차량 카드 ─────── */
 .carstrip{display:flex; gap:7px; overflow-x:auto; padding:2px 18px 8px; margin:0 -18px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
 .carstrip::-webkit-scrollbar{display:none;}
-.carchip{flex:none; display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 12px; border-radius:999px; border:1.5px solid #E4E1DA; background:#fff; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; letter-spacing:-.2px; cursor:pointer;}
+.carchip{flex:none; display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 12px; border-radius:999px; border:1.5px solid #E2E8F0; background:#fff; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; letter-spacing:-.2px; cursor:pointer;}
 .carchip:active{transform:scale(.97);}
-.carchip.sel{border-color:var(--green); background:#EDF6F1; color:var(--green-d); box-shadow:0 2px 8px rgba(20,108,67,.14);}
+.carchip.sel{border-color:var(--green); background:#EFF6FF; color:var(--green-d); box-shadow:0 2px 8px rgba(37,99,235,.14);}
 .cc-dot{width:8px; height:8px; border-radius:50%; background:#9AA1AC; flex:none;}
 .carchip.st-boarding .cc-dot{background:#D79A12;}
-.carchip.st-driving .cc-dot{background:#146C43;}
+.carchip.st-driving .cc-dot{background:#2563EB;}
 .cc-l{font-size:13.5px; font-weight:800; letter-spacing:-.2px;}
 .carchip.add{padding:0 13px; border-style:dashed; color:var(--green); font-size:18px; font-weight:800;}
-.carcard{border:1.5px solid #E9E7E1; background:#FBFAF7; border-radius:16px; padding:11px 14px 9px;}
+.carcard{border:1.5px solid #E2E8F0; background:#F8FAFC; border-radius:16px; padding:11px 14px 9px;}
 .carcard-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
 .carcard-name{font-size:17.5px; font-weight:900; letter-spacing:-.35px; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .carcard-seats{flex:none; font-size:13px; font-weight:800; color:var(--muted);}
 .carcard-seats b{color:var(--green-d); font-size:15.5px; font-weight:900;}
 .carcard-status{font-size:13px; font-weight:700; color:var(--muted); margin-top:3px;}
-.carcard-gps{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; padding-top:8px; border-top:1px solid #ECE9E2;}
+.carcard-gps{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; padding-top:8px; border-top:1px solid #E2E8F0;}
 .gps-lbl{font-size:13px; font-weight:800; color:#374151; display:flex; align-items:center; gap:5px; min-width:0; white-space:nowrap;}
 .gps-lbl b{font-size:12px; font-weight:900; color:var(--faint);}
 .carcard-gps.on .gps-lbl b{color:var(--green);}
 .gps-ago{font-size:12px; color:var(--muted); font-weight:700; overflow:hidden; text-overflow:ellipsis;}
 .dcars{font-size:11px; color:var(--green-d); font-weight:800; margin-top:2px;}
-.field select{width:100%; height:48px; border-radius:12px; border:1.5px solid #E2E0DA; background:#FBFAF8; padding:0 13px; font-family:inherit; font-size:16px; color:var(--ink);}
+.field select{width:100%; height:48px; border-radius:12px; border:1.5px solid #CBD5E1; background:#F8FAFC; padding:0 13px; font-family:inherit; font-size:16px; color:var(--ink);}
 .car-row{cursor:default; align-items:center;}
 .car-row-btns{display:flex; gap:10px; flex:none;}
 .link-btn.danger{color:var(--danger);}
@@ -303,10 +305,10 @@ h1,h2,h3,p{margin:0;}
 .pin.car.selcar .car-tag{background:var(--green-d);}
 
 /* ── ETA(남은 시간·예상 도착) 박스 ─────────────────── */
-.eta-box{margin-top:12px; border-radius:16px; padding:12px 15px 13px; background:linear-gradient(135deg,#0F5132,#146C43); color:#fff; box-shadow:0 6px 16px rgba(15,81,50,.22);}
-.eta-box.amber{background:linear-gradient(135deg,#7E5417,#926C15); box-shadow:0 6px 16px rgba(126,84,23,.22);}
-.eta-box.arrived{background:#EDF6F1; color:var(--green-d); border:1.5px solid #BBDCC8; box-shadow:none;}
-.eta-box.arrived.amber{background:var(--amber-soft); color:#6B4E12; border-color:#EFE1BE;}
+.eta-box{margin-top:12px; border-radius:16px; padding:12px 15px 13px; background:linear-gradient(135deg,#1D4ED8,#2563EB); color:#fff; box-shadow:0 6px 16px rgba(29,78,216,.22);}
+.eta-box.amber{background:linear-gradient(135deg,#059669,#10B981); box-shadow:0 6px 16px rgba(5,150,105,.22);}
+.eta-box.arrived{background:#EFF6FF; color:var(--green-d); border:1.5px solid #BFDBFE; box-shadow:none;}
+.eta-box.arrived.amber{background:var(--amber-soft); color:#065F46; border-color:#A7F3D0;}
 .eta-lbl{font-size:12px; font-weight:800; opacity:.85; letter-spacing:.1px;}
 .eta-main{font-size:24px; font-weight:900; letter-spacing:-.5px; margin-top:4px; line-height:1.2;}
 .eta-main.sm{font-size:18.5px; letter-spacing:-.35px;}
@@ -319,7 +321,7 @@ h1,h2,h3,p{margin:0;}
 .flow-name{font-size:22px; font-weight:900; letter-spacing:-.5px; line-height:1.2;}
 .flow-detail{font-size:12.5px; color:var(--muted); margin-top:2px;}
 .btn.big{height:56px; font-size:17.5px;}
-.idle-box{margin-top:12px; border-radius:16px; background:#F7F6F2; border:1.5px dashed #DDDAD2; padding:18px 14px; text-align:center;}
+.idle-box{margin-top:12px; border-radius:16px; background:#F8FAFC; border:1.5px dashed #CBD5E1; padding:18px 14px; text-align:center;}
 .idle-t{font-size:17px; font-weight:900; letter-spacing:-.3px; color:#374151;}
 .idle-s{font-size:12.5px; color:var(--muted); margin-top:5px; line-height:1.45;}
 
@@ -328,15 +330,15 @@ h1,h2,h3,p{margin:0;}
 .time-lbl{font-size:13px; font-weight:800; color:#374151; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between;}
 .time-lbl em{font-style:normal; font-size:11.5px; font-weight:700; color:var(--faint);}
 .time-chips{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;}
-.time-chip{height:44px; border-radius:12px; border:1.5px solid #E4E1DA; background:#fff; font-family:inherit; font-size:14.5px; font-weight:800; color:#374151; cursor:pointer; letter-spacing:-.2px; line-height:1.15; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.time-chip{height:44px; border-radius:12px; border:1.5px solid #E2E8F0; background:#fff; font-family:inherit; font-size:14.5px; font-weight:800; color:#374151; cursor:pointer; letter-spacing:-.2px; line-height:1.15; display:flex; flex-direction:column; align-items:center; justify-content:center;}
 .time-chip:active{transform:scale(.97);}
-.time-chip.sel{border-color:var(--green); background:#EDF6F1; color:var(--green-d); box-shadow:0 2px 8px rgba(20,108,67,.14);}
+.time-chip.sel{border-color:var(--green); background:#EFF6FF; color:var(--green-d); box-shadow:0 2px 8px rgba(37,99,235,.14);}
 .time-chip.sm{height:40px; font-size:13.5px; border-radius:11px;}
-.time-chip.off{background:#F1F1EE; border-color:#E7E5DF; color:#9AA1AC;}
-.time-chip:disabled{background:#F1F1EE; color:#B0B5BC; border-color:#E7E5DF; cursor:not-allowed;}
+.time-chip.off{background:#F1F5F9; border-color:#E2E8F0; color:#9AA1AC;}
+.time-chip:disabled{background:#F1F5F9; color:#B0B5BC; border-color:#E2E8F0; cursor:not-allowed;}
 .time-chip .tc-off{display:block; font-size:9.5px; font-weight:800; letter-spacing:0; margin-top:1px;}
 .time-none{margin-top:2px; padding:11px 12px; border-radius:11px; background:#FDECEA; color:var(--danger); font-size:13px; font-weight:800; text-align:center;}
-.slot-tag{display:inline-flex; align-items:center; height:19px; padding:0 6px; border-radius:6px; background:rgba(146,108,21,.14); color:var(--amber-d); font-size:11px; font-weight:900; letter-spacing:-.1px;}
+.slot-tag{display:inline-flex; align-items:center; height:19px; padding:0 6px; border-radius:6px; background:rgba(16,185,129,.14); color:var(--amber-d); font-size:11px; font-weight:900; letter-spacing:-.1px;}
 .flow-times{margin-top:12px;}
 .ft-lbl{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;}
 .ft-t{font-size:12.5px; font-weight:800; color:#374151;}
@@ -347,15 +349,15 @@ h1,h2,h3,p{margin:0;}
 .pf-time .time-chips{gap:5px;}
 .pf-time .time-chip{height:37px; font-size:13.5px; border-radius:10px;}
 .dirseg{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:12px;}
-.dirseg-b{border:1.5px solid #E4E1DA; background:#fff; border-radius:13px; padding:9px 10px; text-align:left; cursor:pointer; font-family:inherit; color:#374151; display:flex; flex-direction:column; gap:2px;}
+.dirseg-b{border:1.5px solid #E2E8F0; background:#fff; border-radius:13px; padding:9px 10px; text-align:left; cursor:pointer; font-family:inherit; color:#374151; display:flex; flex-direction:column; gap:2px;}
 .dirseg-b:active{transform:scale(.98);}
 .dirseg-b b{font-size:14.5px; font-weight:900; letter-spacing:-.2px;}
 .dirseg-b span{font-size:10.5px; font-weight:700; color:var(--faint);}
-.dirseg-b.on{border-color:var(--green); background:#EDF6F1; color:var(--green-d);}
-.dirseg-b.on span{color:#3F7A5C;}
+.dirseg-b.on{border-color:var(--green); background:#EFF6FF; color:var(--green-d);}
+.dirseg-b.on span{color:#1D4ED8;}
 .st-section{margin-top:14px;}
 .st-list{display:flex; flex-direction:column; gap:6px;}
-.st-row{border:1.5px solid #ECE9E2; border-radius:12px; padding:8px 10px;}
+.st-row{border:1.5px solid #E2E8F0; border-radius:12px; padding:8px 10px;}
 .st-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;}
 .st-name{font-size:14px; font-weight:900; letter-spacing:-.2px;}
 .st-chips{display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;}
@@ -384,7 +386,7 @@ h1,h2,h3,p{margin:0;}
 .rt-pill{display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,.96); border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:800; color:#4B5563; box-shadow:0 2px 8px rgba(15,23,42,.16); white-space:nowrap; flex:none;}
 .rt-pill i{width:8px; height:8px; border-radius:50%; background:#9CA3AF; display:block; flex:none;}
 .rt-pill.on{color:var(--green-d);}
-.rt-pill.on i{background:#16A34A; box-shadow:0 0 0 3px rgba(22,163,74,.18);}
+.rt-pill.on i{background:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,.18);}
 .rt-pill.wait i{background:#D97706; animation:blink 1s infinite;}
 @keyframes blink{50%{opacity:.35}}
 #noticeBar{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:6px; background:#B42318; color:#fff; border-radius:12px; padding:8px 12px; font-size:12.5px; font-weight:800; box-shadow:0 4px 14px rgba(180,35,24,.35); white-space:nowrap; overflow:hidden;}
@@ -397,41 +399,41 @@ h1,h2,h3,p{margin:0;}
 #bellBtn{width:38px; height:38px; border-radius:50%; border:0; background:#fff; box-shadow:0 3px 12px rgba(15,23,42,.16); display:grid; place-items:center; cursor:pointer; color:var(--char); font-size:17px; padding:0; line-height:1;}
 #bellBtn.off{color:#9AA1AC; opacity:.75;}
 .notice-edit{display:flex; gap:8px; margin-top:10px;}
-.notice-edit input{flex:1; min-width:0; height:48px; border-radius:12px; border:1.5px solid #E2E0DA; background:#FBFAF8; padding:0 13px; font-family:inherit; font-size:15px; color:var(--ink);}
+.notice-edit input{flex:1; min-width:0; height:48px; border-radius:12px; border:1.5px solid #CBD5E1; background:#F8FAFC; padding:0 13px; font-family:inherit; font-size:15px; color:var(--ink);}
 .notice-edit input:focus{outline:none; border-color:var(--green); background:#fff;}
 /* 기사님 화면 배너 · 1줄 쪽지 */
-.driver-banner{display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,#0F5132,#146C43); color:#fff; border-radius:14px; padding:10px 14px; margin-bottom:10px; box-shadow:0 4px 12px rgba(15,81,50,.22);}
+.driver-banner{display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,#1D4ED8,#2563EB); color:#fff; border-radius:14px; padding:10px 14px; margin-bottom:10px; box-shadow:0 4px 12px rgba(29,78,216,.22);}
 .driver-banner b{font-size:15px; font-weight:900; letter-spacing:-.2px; white-space:nowrap;}
 .driver-banner span{font-size:12px; opacity:.9; font-weight:700; margin-left:auto; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.carnote{margin-top:8px; padding-top:8px; border-top:1px solid #ECE9E2;}
+.carnote{margin-top:8px; padding-top:8px; border-top:1px solid #E2E8F0;}
 .carnote-lbl{font-size:12px; font-weight:800; color:#374151; margin-bottom:5px;}
 .carnote-lbl span{font-weight:600; color:var(--faint); font-size:11px;}
 .carnote-row{display:flex; gap:6px; align-items:center;}
-.carnote-row input{flex:1 1 auto; min-width:0; height:40px; border-radius:10px; border:1.5px solid #E2E0DA; background:#fff; padding:0 10px; font-family:inherit; font-size:13.5px; color:var(--ink);}
+.carnote-row input{flex:1 1 auto; min-width:0; height:40px; border-radius:10px; border:1.5px solid #CBD5E1; background:#fff; padding:0 10px; font-family:inherit; font-size:13.5px; color:var(--ink);}
 .carnote-row input:focus{outline:none; border-color:var(--green);}
 .mini-btn{flex:none; height:40px; padding:0 12px; border:0; border-radius:10px; background:var(--green); color:#fff; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;}
 .mini-btn:active{background:var(--green-d);}
-.notebox{margin-top:12px; border-radius:14px; background:#F7F6F2; border:1.5px solid #ECE9E2; padding:11px 13px;}
-.notebox.carnote-view{background:#EDF6F1; border-color:#BFDDCB;}
+.notebox{margin-top:12px; border-radius:14px; background:#F8FAFC; border:1.5px solid #E2E8F0; padding:11px 13px;}
+.notebox.carnote-view{background:#EFF6FF; border-color:#BFDBFE;}
 .notebox .nb-t{font-size:12px; font-weight:800; color:#374151; margin-bottom:3px;}
 .notebox.carnote-view .nb-v{font-size:14.5px; font-weight:800; color:var(--green-d); line-height:1.4; word-break:break-word;}
 .notebox .nb-cur{font-size:12px; color:var(--muted); margin-top:5px; word-break:break-word; font-weight:700;}
 .chip-notes{margin-top:8px; display:flex; flex-direction:column; gap:5px;}
-.chip-note{font-size:12.5px; font-weight:700; color:#374151; background:#F7F6F2; border-radius:9px; padding:7px 10px; line-height:1.4; word-break:break-word;}
+.chip-note{font-size:12.5px; font-weight:700; color:#374151; background:#F8FAFC; border-radius:9px; padding:7px 10px; line-height:1.4; word-break:break-word;}
 .chip-note b{color:var(--green-d); font-weight:900; margin-right:5px;}
 /* 관리자 PIN */
 .pin-dots{display:flex; justify-content:center; gap:14px; margin:14px 0 6px;}
-.pin-dots i{width:16px; height:16px; border-radius:50%; background:#E7E5DF; display:block; transition:background .12s, transform .12s;}
+.pin-dots i{width:16px; height:16px; border-radius:50%; background:#E2E8F0; display:block; transition:background .12s, transform .12s;}
 .pin-dots i.on{background:var(--green); transform:scale(1.1);}
 .pin-err{text-align:center; font-size:12.5px; font-weight:800; color:var(--danger); margin-top:4px;}
 .pin-pad{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px;}
-.pin-key{height:54px; border-radius:13px; border:1.5px solid #E7E5DF; background:#FBFAF8; font-family:inherit; font-size:20px; font-weight:900; color:var(--ink); cursor:pointer;}
-.pin-key:active{background:#EDF6F1; border-color:var(--green);}
+.pin-key{height:54px; border-radius:13px; border:1.5px solid #E2E8F0; background:#F8FAFC; font-family:inherit; font-size:20px; font-weight:900; color:var(--ink); cursor:pointer;}
+.pin-key:active{background:#EFF6FF; border-color:var(--green);}
 .pin-key.wide{font-size:14px; font-weight:800; color:var(--muted);}
 
 /* ── 운영 시간 접기 토글 (관리자 단순화) ─────────────── */
-.hours-toggle{display:flex; align-items:center; gap:8px; width:100%; min-height:42px; padding:0 12px; margin-top:10px; border-radius:12px; border:1.5px solid #E9E7E1; background:#FBFAF8; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; cursor:pointer; text-align:left;}
-.hours-toggle:active{background:#F1EFE9;}
+.hours-toggle{display:flex; align-items:center; gap:8px; width:100%; min-height:42px; padding:0 12px; margin-top:10px; border-radius:12px; border:1.5px solid #E2E8F0; background:#F8FAFC; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; cursor:pointer; text-align:left;}
+.hours-toggle:active{background:#E8EEF7;}
 .hours-toggle .ht-sum{margin-left:auto; font-size:11.5px; font-weight:900; color:var(--green-d); background:var(--green-soft); border:1px solid var(--green-line); padding:3px 8px; border-radius:999px; white-space:nowrap;}
 .hours-toggle .chev{flex:none;}
 .hours-panel{margin-top:6px;}
@@ -449,12 +451,12 @@ h1,h2,h3,p{margin:0;}
 .idle-dir{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:10px;}
 .idle-dir .dirseg-b{padding:8px 10px;}
 .idle-list{display:flex; flex-direction:column; gap:6px; margin-top:8px;}
-.idle-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; border:1.5px solid #ECE9E2; background:#fff; border-radius:13px; padding:10px 12px; min-height:54px; cursor:pointer; font-family:inherit; color:inherit;}
-.idle-row:active{background:#F6F6F2;}
-.idle-row.has{background:#F1FAF5; border-color:#CFE6D8;}
-.idle-row.sel{border-color:var(--green); background:#E4F2EA; box-shadow:0 0 0 2px rgba(20,108,67,.13);}
+.idle-row{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; border:1.5px solid #E2E8F0; background:#fff; border-radius:13px; padding:10px 12px; min-height:54px; cursor:pointer; font-family:inherit; color:inherit;}
+.idle-row:active{background:#F1F5F9;}
+.idle-row.has{background:#EFF6FF; border-color:#BFDBFE;}
+.idle-row.sel{border-color:var(--green); background:#DBEAFE; box-shadow:0 0 0 2px rgba(37,99,235,.13);}
 .idle-row.sel .ir-name{color:var(--green-d);}
-.idle-row.sm{min-height:40px; padding:7px 12px; background:#FBFAF8;}
+.idle-row.sm{min-height:40px; padding:7px 12px; background:#F8FAFC;}
 .ir-name{font-size:16px; font-weight:900; letter-spacing:-.2px;}
 .idle-row.sm .ir-name{font-size:13.5px; font-weight:800;}
 .ir-detail{font-size:12px; color:var(--muted); margin-top:1px;}
@@ -463,32 +465,32 @@ h1,h2,h3,p{margin:0;}
 .idle-row.sm .ir-wait{font-size:12.5px;}
 .ir-wait.none{color:var(--faint); font-weight:700; font-size:12.5px;}
 .ir-cars{font-size:11px; color:var(--green-d); font-weight:800; margin-top:1px;}
-.zero-toggle{display:flex; align-items:center; gap:6px; width:100%; margin-top:8px; padding:8px 12px; border:0; border-radius:11px; background:#F7F6F2; font-family:inherit; font-size:12.5px; font-weight:800; color:#4B5563; cursor:pointer;}
+.zero-toggle{display:flex; align-items:center; gap:6px; width:100%; margin-top:8px; padding:8px 12px; border:0; border-radius:11px; background:#F8FAFC; font-family:inherit; font-size:12.5px; font-weight:800; color:#4B5563; cursor:pointer;}
 .zero-toggle .chev{margin-left:auto;}
 
 /* ── 문의 · 짧은 채팅 ─────────────────────────────── */
 .inq-strip{margin-top:10px;}
 .inq-strip-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; font-size:12.5px; font-weight:800; color:#374151;}
 .inq-strip-head b{color:var(--amber-d);}
-.inq-row{border:1.5px solid #F0DDB4; background:#FFFAEC; border-radius:13px; padding:9px 11px; margin-top:6px;}
+.inq-row{border:1.5px solid #BFDBFE; background:#EFF6FF; border-radius:13px; padding:9px 11px; margin-top:6px;}
 .inq-row-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-.inq-row-top b{font-size:13.5px; font-weight:900; color:#6B4E12; letter-spacing:-.2px;}
-.inq-who{font-size:12px; font-weight:700; color:#7A5B17;}
-.inq-row-note{font-size:12px; color:#6B4E12; margin-top:3px; line-height:1.4; word-break:break-word; opacity:.92;}
+.inq-row-top b{font-size:13.5px; font-weight:900; color:#065F46; letter-spacing:-.2px;}
+.inq-who{font-size:12px; font-weight:700; color:#047857;}
+.inq-row-note{font-size:12px; color:#065F46; margin-top:3px; line-height:1.4; word-break:break-word; opacity:.92;}
 .inq-row-btns{display:flex; gap:6px; margin-top:7px;}
-.inq-btn{flex:1 1 0; min-height:36px; border-radius:10px; border:1.5px solid #E7D5AE; background:#fff; font-family:inherit; font-size:12.5px; font-weight:800; color:#5B420F; cursor:pointer; padding:0 6px; white-space:nowrap;}
+.inq-btn{flex:1 1 0; min-height:36px; border-radius:10px; border:1.5px solid #BFDBFE; background:#fff; font-family:inherit; font-size:12.5px; font-weight:800; color:#1E40AF; cursor:pointer; padding:0 6px; white-space:nowrap;}
 .inq-btn.ok{background:var(--green); border-color:var(--green); color:#fff;}
 .inq-btn.no{background:#fff; border-color:#F0C9C2; color:var(--danger);}
-.inq-btn.chat{background:#EEF2FF; border-color:#C7D2FE; color:#3730A3;}
+.inq-btn.chat{background:#EFF6FF; border-color:#BFDBFE; color:#1E40AF;}
 .inq-btn:active{transform:scale(.98);}
 .inq-sec{margin-top:10px; display:flex; flex-direction:column; gap:8px;}
-.inq-card{border:1.5px solid #E4E1DA; background:#FBFAF8; border-radius:14px; padding:10px 12px;}
-.inq-card.st-pending{border-color:#F0DDB4; background:#FFFAEC;}
-.inq-card.st-approved{border-color:var(--green-line); background:#F1FAF5;}
+.inq-card{border:1.5px solid #E2E8F0; background:#F8FAFC; border-radius:14px; padding:10px 12px;}
+.inq-card.st-pending{border-color:#BFDBFE; background:#EFF6FF;}
+.inq-card.st-approved{border-color:var(--green-line); background:#EFF6FF;}
 .inq-card.st-rejected{border-color:#EBD3CE; background:#FDF4F2;}
 .inq-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
 .inq-title{font-size:13.5px; font-weight:900; letter-spacing:-.2px; color:var(--ink);}
-.inq-badge{flex:none; font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:999px; background:#F1F1EE; color:#5B6472;}
+.inq-badge{flex:none; font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:999px; background:#F1F5F9; color:#5B6472;}
 .inq-badge.pending{background:#FBF0D6; color:#7A5310;}
 .inq-badge.approved{background:var(--green-soft); color:var(--green-d);}
 .inq-badge.rejected{background:var(--danger-soft); color:var(--danger);}
@@ -505,21 +507,21 @@ h1,h2,h3,p{margin:0;}
 .chat-msg{display:flex; flex-direction:column; max-width:84%;}
 .chat-msg.them{align-self:flex-start; align-items:flex-start;}
 .chat-msg.me{align-self:flex-end; align-items:flex-end;}
-.chat-msg .cm-b{font-size:12.5px; font-weight:700; line-height:1.4; padding:7px 10px; border-radius:12px; background:#fff; border:1px solid #E7E5DF; color:var(--ink); word-break:break-word; white-space:pre-wrap;}
+.chat-msg .cm-b{font-size:12.5px; font-weight:700; line-height:1.4; padding:7px 10px; border-radius:12px; background:#fff; border:1px solid #E2E8F0; color:var(--ink); word-break:break-word; white-space:pre-wrap;}
 .chat-msg.me .cm-b{background:var(--green); border-color:var(--green); color:#fff;}
 .chat-msg .cm-t{font-size:10px; color:var(--faint); font-weight:700; margin-top:2px;}
-.inq-meta{background:#F7F6F2; border-radius:12px; padding:9px 12px; font-size:12.5px; color:#374151; line-height:1.5; margin-bottom:2px;}
+.inq-meta{background:#F8FAFC; border-radius:12px; padding:9px 12px; font-size:12.5px; color:#374151; line-height:1.5; margin-bottom:2px;}
 .iqm-line{display:flex; gap:6px; flex-wrap:wrap; align-items:center;}
 .iqm-done{flex:0 0 auto; font-size:12.5px; font-weight:800; color:var(--muted); padding:0 4px;}
 .inq-chat-card .mc-head h3{font-size:16.5px;}
 .inquire-link{display:block; margin:6px auto 0; border:0; background:none; font-family:inherit; font-size:12px; font-weight:800; color:var(--amber-d); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:4px 0;}
-.add-stop-btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:46px; margin-top:10px; border-radius:13px; border:1.5px dashed #CFCBC0; background:#FBFAF8; font-family:inherit; font-size:13.5px; font-weight:800; color:#4B5563; cursor:pointer;}
-.add-stop-btn:active{background:#F1EFE9;}
+.add-stop-btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:46px; margin-top:10px; border-radius:13px; border:1.5px dashed #CBD5E1; background:#F8FAFC; font-family:inherit; font-size:13.5px; font-weight:800; color:#4B5563; cursor:pointer;}
+.add-stop-btn:active{background:#E8EEF7;}
 
 /* 집결지 안내 · 연락 버튼 */
 .stop-detail-line{display:flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800; color:var(--green-d); margin-top:3px; line-height:1.4;}
-.contact-btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:44px; margin-top:8px; border-radius:12px; border:1.5px solid #C7D2FE; background:#EEF2FF; color:#3730A3; font-family:inherit; font-size:13.5px; font-weight:900; text-decoration:none; cursor:pointer;}
-.contact-btn:active{background:#E0E7FF;}
+.contact-btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:44px; margin-top:8px; border-radius:12px; border:1.5px solid #BFDBFE; background:#EFF6FF; color:#1E40AF; font-family:inherit; font-size:13.5px; font-weight:900; text-decoration:none; cursor:pointer;}
+.contact-btn:active{background:#DBEAFE;}
 .hot-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
 .hot-badge{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:900; padding:6px 10px; border-radius:10px; line-height:1.2;}
 .hot-badge.fire{background:#FFEDD5; color:#C2410C; border:1.5px solid #FDBA74;}
@@ -529,7 +531,7 @@ h1,h2,h3,p{margin:0;}
 /* 재확인 버튼 · 배지 */
 .reconfirm-btn{height:50px; font-size:16px; margin-top:12px;}
 .reconfirm-done{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:46px; margin-top:12px; border-radius:13px; background:var(--green-soft); border:1.5px solid var(--green-line); color:var(--green-d); font-size:14.5px; font-weight:900;}
-.rc-badge{display:inline-flex; align-items:center; font-size:10.5px; font-weight:900; padding:2px 6px; border-radius:6px; background:#F1F1EE; color:#8A9199; white-space:nowrap;}
+.rc-badge{display:inline-flex; align-items:center; font-size:10.5px; font-weight:900; padding:2px 6px; border-radius:6px; background:#F1F5F9; color:#8A9199; white-space:nowrap;}
 .rc-badge.ok{background:var(--green-soft); color:var(--green-d);}
 .chip.off .rc-badge{opacity:.55;}
 
@@ -538,8 +540,8 @@ h1,h2,h3,p{margin:0;}
 .pin.pax .pin-in{transform:translate(-50%,-50%);}
 .pin.pax .pax-ic{width:30px; height:30px; border-radius:50%; background:#4F46E5; color:#fff; display:grid; place-items:center; font-size:14px; box-shadow:0 0 0 2px #fff, 0 4px 10px rgba(79,70,229,.4);}
 .pin.pax .pax-tag{margin-top:2px; background:#4F46E5; color:#fff; font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:6px; white-space:nowrap; box-shadow:0 2px 5px rgba(79,70,229,.3);}
-.gps-share-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:11px 13px; border:1.5px solid #E7E5DF; border-radius:13px; background:#FBFAF8;}
-.gps-share-row.on{border-color:var(--green-line); background:#F1FAF5;}
+.gps-share-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:11px 13px; border:1.5px solid #E2E8F0; border-radius:13px; background:#F8FAFC;}
+.gps-share-row.on{border-color:var(--green-line); background:#EFF6FF;}
 .gs-lbl{font-size:13.5px; font-weight:800; color:#374151; display:flex; flex-direction:column; gap:2px; min-width:0;}
 .gs-lbl b{font-size:11.5px; font-weight:800; color:var(--faint);}
 .gps-share-row.on .gs-lbl b{color:var(--green-d);}
@@ -547,14 +549,14 @@ h1,h2,h3,p{margin:0;}
 
 /* 운행 실적 요약 */
 .stats-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;}
-.stat-card{background:#F7F6F2; border:1.5px solid #ECE9E2; border-radius:13px; padding:11px 12px;}
+.stat-card{background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:13px; padding:11px 12px;}
 .stat-card .sc-v{font-size:24px; font-weight:900; color:var(--green-d); letter-spacing:-.5px; line-height:1.15;}
 .stat-card .sc-k{font-size:11.5px; font-weight:800; color:var(--muted); margin-top:2px;}
 .stats-sec{margin-top:12px;}
 .stats-sec h4{font-size:12.5px; font-weight:900; color:#374151; margin:0 0 5px;}
-.stat-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:9px; background:#FBFAF8; border:1px solid #ECE9E2; font-size:12.5px; font-weight:700; margin-top:4px;}
+.stat-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:9px; background:#F8FAFC; border:1px solid #E2E8F0; font-size:12.5px; font-weight:700; margin-top:4px;}
 .stat-row b{font-weight:900; color:var(--ink);}
-.bk-select{height:40px; min-width:150px; border-radius:10px; border:1.5px solid #E2E0DA; background:#fff; font-family:inherit; font-size:14px; font-weight:800; padding:0 8px; color:var(--ink);}
+.bk-select{height:40px; min-width:150px; border-radius:10px; border:1.5px solid #CBD5E1; background:#fff; font-family:inherit; font-size:14px; font-weight:800; padding:0 8px; color:var(--ink);}
 .ns-check{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; font-weight:800; color:#374151;}
 .ns-check input{width:20px; height:20px; accent-color:var(--green);}
 .bk-row select{flex:1 1 auto; min-width:0; max-width:210px;}
@@ -566,20 +568,20 @@ h1,h2,h3,p{margin:0;}
 .carcard-statusrow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px;}
 .carcard-statusrow .carcard-status{margin-top:0; min-width:0; flex:1 1 auto;}
 .carcard-statusrow .plate-badge{flex:none;}
-.carphoto-row{display:flex; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #ECE9E2;}
-.carphoto-thumb{flex:none; width:76px; height:54px; padding:0; border:0; border-radius:10px; overflow:hidden; background:#E7E5DF; cursor:pointer; box-shadow:0 2px 6px rgba(15,23,42,.16);}
+.carphoto-row{display:flex; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #E2E8F0;}
+.carphoto-thumb{flex:none; width:76px; height:54px; padding:0; border:0; border-radius:10px; overflow:hidden; background:#E2E8F0; cursor:pointer; box-shadow:0 2px 6px rgba(15,23,42,.16);}
 .carphoto-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
 .carphoto-btns{display:flex; flex-direction:column; gap:5px; flex:1 1 auto; min-width:0;}
-.photo-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #C7D2FE; background:#EEF2FF; color:#3730A3; font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; text-align:center; white-space:nowrap;}
-.photo-btn:active{background:#E0E7FF;}
-.photo-btn.ghost{background:#fff; border-color:#E2E0DA; color:#4B5563;}
-.photo-btn.ghost:active{background:#F1F1EE;}
+.photo-btn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #BFDBFE; background:#EFF6FF; color:#1E40AF; font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; text-align:center; white-space:nowrap;}
+.photo-btn:active{background:#DBEAFE;}
+.photo-btn.ghost{background:#fff; border-color:#CBD5E1; color:#4B5563;}
+.photo-btn.ghost:active{background:#F1F5F9;}
 .photo-btn.danger{color:var(--danger); border-color:#F0C9C2;}
 .photo-btn.wide{width:100%;}
 .carplate{margin-top:6px; padding-top:6px;}
-.pax-carphoto{display:flex; align-items:stretch; gap:10px; width:100%; margin-top:12px; padding:10px; border-radius:16px; border:1.5px solid var(--green-line); background:#F1FAF5; text-align:left; cursor:pointer; font-family:inherit; color:inherit; box-shadow:0 3px 10px rgba(15,81,50,.08);}
+.pax-carphoto{display:flex; align-items:stretch; gap:10px; width:100%; margin-top:12px; padding:10px; border-radius:16px; border:1.5px solid var(--green-line); background:#EFF6FF; text-align:left; cursor:pointer; font-family:inherit; color:inherit; box-shadow:0 3px 10px rgba(29,78,216,.08);}
 .pax-carphoto:active{transform:scale(.99);}
-.pax-carphoto img{width:108px; height:80px; border-radius:11px; object-fit:cover; flex:none; background:#E7E5DF; box-shadow:0 2px 8px rgba(15,23,42,.18);}
+.pax-carphoto img{width:108px; height:80px; border-radius:11px; object-fit:cover; flex:none; background:#E2E8F0; box-shadow:0 2px 8px rgba(15,23,42,.18);}
 .pcp-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:4px;}
 .pcp-t{font-size:13px; font-weight:900; color:var(--green-d); letter-spacing:-.2px;}
 .pcp-n{font-size:15px; font-weight:900; letter-spacing:-.2px; color:var(--ink); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -595,38 +597,38 @@ h1,h2,h3,p{margin:0;}
 
 /* ── 세부 경유역(subStops) 칩 ────────────────────── */
 .substop-chips{display:flex; flex-wrap:wrap; gap:6px;}
-.substop-chip{min-height:40px; padding:0 13px; border-radius:11px; border:1.5px solid #E4E1DA; background:#fff; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; cursor:pointer; letter-spacing:-.2px;}
+.substop-chip{min-height:40px; padding:0 13px; border-radius:11px; border:1.5px solid #E2E8F0; background:#fff; font-family:inherit; font-size:13.5px; font-weight:800; color:#374151; cursor:pointer; letter-spacing:-.2px;}
 .substop-chip:active{transform:scale(.97);}
-.substop-chip.on{border-color:var(--green); background:#EDF6F1; color:var(--green-d); box-shadow:0 2px 8px rgba(20,108,67,.14);}
+.substop-chip.on{border-color:var(--green); background:#EFF6FF; color:var(--green-d); box-shadow:0 2px 8px rgba(37,99,235,.14);}
 .substop-grid{grid-template-columns:repeat(3, 1fr);}
 .substop-grid .time-chip{font-size:12.5px; padding:0 4px; height:40px;}
 .substop-admin{margin-bottom:2px;}
-.chip .c-sub{font-size:11px; font-weight:900; padding:2px 5px; border-radius:5px; background:rgba(20,108,67,.12); color:var(--green-d); white-space:nowrap;}
+.chip .c-sub{font-size:11px; font-weight:900; padding:2px 5px; border-radius:5px; background:rgba(37,99,235,.12); color:var(--green-d); white-space:nowrap;}
 .chip.off .c-sub{opacity:.55;}
 .substop-field{margin-top:12px;}
 
 /* ── 거점 · 세부역 관리 모달 ─────────────────────── */
 .stop-manage-list{display:flex; flex-direction:column; gap:8px; margin-top:4px;}
-.stop-manage-card{border:1.5px solid #E9E7E1; border-radius:14px; padding:10px 12px; background:#FBFAF8;}
-.stop-manage-card.is-hidden{background:#F4F3EF; opacity:.86;}
+.stop-manage-card{border:1.5px solid #E2E8F0; border-radius:14px; padding:10px 12px; background:#F8FAFC;}
+.stop-manage-card.is-hidden{background:#F1F5F9; opacity:.86;}
 .smc-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
 .smc-title{font-size:14.5px; font-weight:900; letter-spacing:-.2px; display:flex; align-items:center; gap:5px; min-width:0;}
 .smc-state{font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; white-space:nowrap;}
 .smc-state.on{background:var(--green-soft); color:var(--green-d);}
-.smc-state.off{background:#E7E5DF; color:#5B6472;}
+.smc-state.off{background:#E2E8F0; color:#5B6472;}
 .smc-btns{display:flex; gap:5px; flex:none;}
-.mini-btn.ghost-mini{background:#fff; color:#374151; border:1.5px solid #E2E0DA;}
+.mini-btn.ghost-mini{background:#fff; color:#374151; border:1.5px solid #CBD5E1;}
 .mini-btn.danger-mini{background:#fff; color:var(--danger); border:1.5px solid #F0C9C2;}
 .smc-field{display:block; margin-top:7px;}
 .smc-field span{display:block; font-size:11px; font-weight:800; color:#6B7280; margin-bottom:3px;}
-.smc-field input{width:100%; height:40px; border-radius:10px; border:1.5px solid #E2E0DA; background:#fff; padding:0 10px; font-family:inherit; font-size:13.5px; color:var(--ink);}
+.smc-field input{width:100%; height:40px; border-radius:10px; border:1.5px solid #CBD5E1; background:#fff; padding:0 10px; font-family:inherit; font-size:13.5px; color:var(--ink);}
 .smc-field input:focus{outline:none; border-color:var(--green);}
 .smc-save{margin-top:7px; width:100%; height:38px;}
-.smc-subs{margin-top:9px; padding-top:8px; border-top:1px dashed #E2E0DA;}
+.smc-subs{margin-top:9px; padding-top:8px; border-top:1px dashed #CBD5E1;}
 .smc-sub-lbl{font-size:11.5px; font-weight:800; color:#374151; margin-bottom:5px;}
 .smc-sub-lbl span{font-weight:600; color:var(--faint); font-size:10.5px;}
 .smc-sub-list{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;}
-.sm-sub{display:inline-flex; align-items:center; gap:4px; padding:4px 4px 4px 9px; border-radius:999px; font-size:12.5px; font-weight:800; border:1.5px solid #E4E1DA; background:#fff; color:#6B7280;}
+.sm-sub{display:inline-flex; align-items:center; gap:4px; padding:4px 4px 4px 9px; border-radius:999px; font-size:12.5px; font-weight:800; border:1.5px solid #E2E8F0; background:#fff; color:#6B7280;}
 .sm-sub.on{border-color:var(--green-line); background:var(--green-soft); color:var(--green-d);}
 .sm-sub .sub-x{border:0; background:rgba(17,24,39,.08); color:#374151; width:20px; height:20px; border-radius:50%; font-size:13px; font-weight:900; line-height:1; cursor:pointer; padding:0;}
 .sm-sub .sub-x:active{background:rgba(192,57,43,.18); color:var(--danger);}
@@ -636,17 +638,17 @@ h1,h2,h3,p{margin:0;}
 /* ── 13. 추가: 화면 켜짐 유지 · 전체 현황 · 차량 팝업 · 예상 경로선 · 배차 대기 · 설치 안내 ── */
 .carchip.st-assigned .cc-dot{background:#D79A12;}
 .carchip.st-enroute .cc-dot{background:#2563EB;}
-.carchip.allboard{padding:0 12px; border-color:#BBDCC8; background:#EDF6F1; color:var(--green-d); font-weight:800;}
+.carchip.allboard{padding:0 12px; border-color:#BFDBFE; background:#EFF6FF; color:var(--green-d); font-weight:800;}
 .driver-banner .db-all{flex:none; margin-left:6px; height:30px; padding:0 10px; border:0; border-radius:999px; background:rgba(255,255,255,.2); color:#fff; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;}
 .driver-banner .db-all:active{background:rgba(255,255,255,.32);}
 .carcard-gps.wake{margin-top:6px;}
 .preroute-notice{margin-top:12px; border-radius:16px; padding:12px 15px; background:var(--green-soft); border:1.5px solid var(--green-line); color:var(--green-d); font-size:14.5px; font-weight:900; display:flex; gap:9px; align-items:flex-start; line-height:1.35;}
-.preroute-notice small{display:block; font-size:12px; font-weight:700; color:#3E6B55; margin-top:3px;}
+.preroute-notice small{display:block; font-size:12px; font-weight:700; color:#1E40AF; margin-top:3px;}
 .eta-box.pre{background:var(--green-soft); color:var(--green-d); border:1.5px solid var(--green-line); box-shadow:none; font-size:15px; font-weight:900; padding:12px 15px 13px;}
-.eta-box.pre .eta-sub{color:#3E6B55; opacity:1;}
+.eta-box.pre .eta-sub{color:#1E40AF; opacity:1;}
 #carPop{position:absolute; left:12px; right:12px; bottom:calc(var(--sheetH, 320px) + 14px); z-index:18; background:#fff; border-radius:16px; box-shadow:0 8px 26px rgba(15,23,42,.26), 0 0 0 1.5px rgba(30,41,59,.08); padding:12px 14px; display:none;}
 #carPop.show{display:block; animation:pop .16s ease;}
-#carPop .cp-close{position:absolute; right:8px; top:8px; width:28px; height:28px; border:0; border-radius:50%; background:#F1F1EE; font-size:15px; font-weight:800; cursor:pointer; color:#374151; line-height:1;}
+#carPop .cp-close{position:absolute; right:8px; top:8px; width:28px; height:28px; border:0; border-radius:50%; background:#F1F5F9; font-size:15px; font-weight:800; cursor:pointer; color:#374151; line-height:1;}
 .cp-top{display:flex; align-items:center; gap:6px; padding-right:32px; flex-wrap:wrap;}
 .cp-no{font-size:17px; font-weight:900; color:var(--green-d); letter-spacing:-.2px;}
 .cp-name{font-size:12.5px; font-weight:800; color:#4B5563;}
@@ -655,11 +657,11 @@ h1,h2,h3,p{margin:0;}
 #installHint{position:absolute; left:10px; right:10px; top:calc(84px + env(safe-area-inset-top)); z-index:29; display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.97); border:1.5px solid var(--green-line); border-radius:14px; padding:7px 8px 7px 12px; box-shadow:0 4px 14px rgba(15,23,42,.16);}
 #installHint[hidden]{display:none;}
 #installHint .ih-main{flex:1 1 auto; min-width:0; border:0; background:none; font-family:inherit; font-size:12.5px; font-weight:800; color:var(--green-d); text-align:left; cursor:pointer; padding:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-#installHint .ih-x{flex:none; width:28px; height:28px; border:0; border-radius:50%; background:#F1F1EE; color:#4B5563; font-size:15px; font-weight:800; cursor:pointer; line-height:1;}
+#installHint .ih-x{flex:none; width:28px; height:28px; border:0; border-radius:50%; background:#F1F5F9; color:#4B5563; font-size:15px; font-weight:800; cursor:pointer; line-height:1;}
 .allcars-list{display:flex; flex-direction:column; gap:7px;}
-.allcar-row{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; border:1.5px solid #ECE9E2; background:#fff; border-radius:13px; padding:10px 12px; cursor:pointer; min-height:56px;}
-.allcar-row:active{background:#F6F6F2;}
-.allcar-row.cur{border-color:var(--green); background:#EDF6F1;}
+.allcar-row{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; border:1.5px solid #E2E8F0; background:#fff; border-radius:13px; padding:10px 12px; cursor:pointer; min-height:56px;}
+.allcar-row:active{background:#F1F5F9;}
+.allcar-row.cur{border-color:var(--green); background:#EFF6FF;}
 .allcar-row .ac-main{min-width:0; flex:1 1 auto;}
 .allcar-row .ac-lead{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
 .ac-no{font-size:15px; font-weight:900; color:var(--ink);}
@@ -673,10 +675,158 @@ h1,h2,h3,p{margin:0;}
 .allcar-row .ac-side{flex:none;}
 .ac-cur{font-size:11px; font-weight:900; color:var(--green-d); background:var(--green-soft); border:1px solid var(--green-line); border-radius:999px; padding:3px 7px; white-space:nowrap;}
 .ac-go{font-size:12px; font-weight:800; color:var(--green-d); white-space:nowrap;}
-.install-card .inst-steps{margin-top:10px; background:#F7F6F2; border-radius:14px; padding:12px 14px;}
+.install-card .inst-steps{margin-top:10px; background:#F8FAFC; border-radius:14px; padding:12px 14px;}
 .inst-step b{font-size:13.5px; font-weight:900;}
 .inst-step ol{margin:6px 0 0; padding-left:18px; font-size:13.5px; line-height:1.65; font-weight:700;}
 .inst-step li{margin:2px 0;}
+
+/* ══ 시안 1: 블루·민트 플로팅 카드 리디자인 + 차량/좌석 디자인 (2026-12-25) ══ */
+body{background:#E7EEF7;}
+#app{background:var(--bg); box-shadow:0 0 44px rgba(30,64,175,.14);}
+#map,.leaflet-container{background:#EAF1FA;}
+.leaflet-tile-pane{filter:saturate(.3) brightness(1.07) contrast(.88);}
+
+/* 상단 브랜드: 화이트 알약 + S 블루→민트 그라데이션 배지 */
+.brand{padding:5px 12px 5px 6px; box-shadow:0 4px 14px rgba(30,64,175,.14);}
+.brand-ic{width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,#2563EB 0%,#3B82F6 46%,#10B981 100%); color:#fff; display:grid; place-items:center; flex:none; box-shadow:0 2px 8px rgba(37,99,235,.35);}
+.brand-s{font-size:16px; font-weight:900; letter-spacing:-.6px; line-height:1; font-family:var(--sans);}
+.modeSwitch button.on{background:var(--blue); color:#fff; box-shadow:0 2px 8px rgba(37,99,235,.3);}
+#menuBtn,#bellBtn{color:#1E293B;}
+#sheetToggle{background:#F1F5F9; color:#334155;}
+
+/* 거점 핀(블루 말풍선 + 반투명 흰색 인원 배지) · 목적지 핀(민트) */
+.pin .bub{background:var(--blue); box-shadow:0 3px 10px rgba(37,99,235,.32);}
+.pin .cnt{background:rgba(255,255,255,.25); color:#fff; min-width:20px; height:18px;}
+.pin.stop.sel .bub{background:var(--blue-d); box-shadow:0 0 0 4px rgba(37,99,235,.24), 0 6px 16px rgba(15,23,42,.3);}
+.pin.stop.sel .bub::before{background:var(--blue-d);}
+.pin.dest .dest-ic{background:linear-gradient(135deg,#34D399,#10B981); box-shadow:0 4px 12px rgba(16,185,129,.35), 0 0 0 2px #fff;}
+.pin.dest .dest-tag{color:#047857; box-shadow:0 2px 8px rgba(16,185,129,.2);}
+
+/* 지도 위 차량 핀: 화이트 스쿼클 캡슐 + 블루/슬레이트 투톤 승합차 SVG + 호차 알약 + 미니 좌석 */
+.pin.car{z-index:8;}
+.pin.car .pin-in{transform:translate(-50%,-50%); gap:0;}
+.pin.car .car-ic{position:relative; width:52px; height:46px; padding:5px 4px 4px; border-radius:14px; background:#fff; display:grid; place-items:center; box-shadow:0 6px 16px rgba(15,23,42,.22), 0 0 0 1.5px rgba(37,99,235,.16);}
+.pin.car .car-ic svg{display:block; width:40px; height:32px;}
+.pin.car .car-tag{margin-top:4px; background:#1E293B; color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; letter-spacing:.1px; box-shadow:0 3px 8px rgba(15,23,42,.28);}
+.pin.car .car-seats{margin-top:4px; display:inline-flex; padding:3px 5px; border-radius:999px; background:rgba(255,255,255,.94); box-shadow:0 2px 6px rgba(15,23,42,.18);}
+.pin.car .car-seats .seat{width:7px; height:7px; border-radius:2.5px; box-shadow:inset 0 0 0 1.2px #CBD5E1;}
+.pin.car .car-seats .seat.on{background:#2563EB; box-shadow:none;}
+.pin.car .car-seats.is-full .seat.on{background:#10B981;}
+.pin.car.selcar .car-ic{box-shadow:0 0 0 2.5px var(--blue), 0 8px 20px rgba(37,99,235,.32);}
+.pin.car.selcar .car-tag{background:var(--blue);}
+.pin.car.moving .car-ic{animation:carPulse 1.7s ease-in-out infinite;}
+.pin.car.enroute .car-ic{box-shadow:0 0 0 2px #fff, 0 0 0 5px rgba(16,185,129,.42), 0 6px 16px rgba(15,23,42,.22);}
+@keyframes carPulse{
+  0%,100%{box-shadow:0 0 0 2px #fff, 0 0 0 5px rgba(16,185,129,.5), 0 6px 16px rgba(15,23,42,.22);}
+  50%{box-shadow:0 0 0 2px #fff, 0 0 0 12px rgba(37,99,235,.06), 0 6px 16px rgba(15,23,42,.22);}
+}
+
+/* 좌석 채움 인디케이터: 한 명 탈 때마다 왼쪽부터 한 칸씩 블루(만석은 민트) */
+.seatstrip{display:inline-flex; align-items:center; gap:3px; vertical-align:middle;}
+.seatstrip .seat{display:block; width:14px; height:14px; border-radius:5px; background:#F8FAFC; box-shadow:inset 0 0 0 1.5px #E2E8F0;}
+.seatstrip .seat.on{background:linear-gradient(135deg,#3B82F6,#2563EB); box-shadow:0 2px 5px rgba(37,99,235,.32);}
+.seatstrip.is-full .seat.on{background:linear-gradient(135deg,#34D399,#10B981); box-shadow:0 2px 5px rgba(16,185,129,.36);}
+.seatstrip.sm{gap:2.5px;}
+.seatstrip.sm .seat{width:11px; height:11px; border-radius:4px;}
+.seatstrip.xs{gap:2px;}
+.seatstrip.xs .seat{width:7px; height:7px; border-radius:2.5px; box-shadow:inset 0 0 0 1.2px #CBD5E1;}
+.seatstrip.xs .seat.on{box-shadow:none;}
+.seatstrip.xs .seat.on{background:#2563EB;}
+.seatstrip.xs.is-full .seat.on{background:#10B981;}
+.seat-legend{font-size:11.5px; font-weight:800; color:var(--muted);}
+.seat-legend.is-full{color:#059669;}
+
+/* 플로팅 바텀시트 */
+#sheet{left:8px; right:8px; bottom:8px; border-radius:26px; box-shadow:0 12px 36px rgba(15,23,42,.16), 0 0 0 1px rgba(226,232,240,.9);}
+#sheetGrip{padding:9px 46px 5px;}
+#sheetGrip .grip-pill{width:42px; height:5px; background:#CBD5E1;}
+#sheetToggle{top:5px;}
+@media (max-width:374px){ .seatstrip .seat{width:12px; height:12px;} }
+
+/* 버튼·칩 */
+.btn{border-radius:16px;}
+.btn-primary{background:linear-gradient(135deg,#2563EB,#1D4ED8); box-shadow:0 6px 16px rgba(37,99,235,.28);}
+.btn-primary:active{background:linear-gradient(135deg,#1D4ED8,#1E40AF);}
+.btn-primary:disabled{background:#CBD5E1; color:#F8FAFC;}
+.btn-ghost{background:#F1F5F9; color:#334155;}
+.stop-row{border-radius:14px;}
+.stop-row.sel{background:#EFF6FF; border-color:#BFDBFE; box-shadow:0 4px 12px rgba(37,99,235,.10);}
+.chip.on,.time-chip.sel,.substop-chip.on,.carchip.sel,.pick-row.cur,.dist-card.cur{border-color:#2563EB; background:#EFF6FF; color:#1D4ED8; box-shadow:0 2px 8px rgba(37,99,235,.14);}
+.dirseg-b{border-radius:14px;}
+.dirseg-b.on{border-color:#2563EB; background:#EFF6FF; color:#1D4ED8; box-shadow:0 4px 12px rgba(37,99,235,.10);}
+.dirseg-b.on span{color:#1E40AF;}
+.carchip .seatstrip{margin-left:1px;}
+.carchip .seatstrip.xs .seat{width:6px; height:6px;}
+.carchip.sel .seatstrip .seat.on{background:#1D4ED8;}
+.carchip.sel .seatstrip.xs.is-full .seat.on{background:#059669;}
+.carchip.st-assigned .cc-dot{background:#F59E0B;}
+.carchip.st-enroute .cc-dot{background:#10B981;}
+.carchip.st-driving .cc-dot{background:#2563EB;}
+
+/* 카드류 */
+.carcard{background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:18px;}
+.carcard-top{align-items:center;}
+.carcard-seatrow{display:flex; align-items:center; gap:8px; margin-top:7px;}
+.carcard-seatrow .seat-lbl{font-size:11.5px; font-weight:800; color:var(--faint); letter-spacing:.1px;}
+.allcar-row{border-radius:14px;}
+.allcar-row.cur{border-color:#2563EB; background:#EFF6FF;}
+.allcar-row .ac-seatrow{display:flex; align-items:center; gap:6px; margin-top:5px;}
+.ac-seatrow .ac-pax{font-size:12px; font-weight:900; color:#1D4ED8;}
+.allcar-row.st-assigned .ac-st{color:#B45309;}
+.allcar-row.st-enroute .ac-st{color:#059669;}
+.allcar-row.st-driving .ac-st{color:#1D4ED8;}
+.driver-banner{background:linear-gradient(135deg,#2563EB,#1D4ED8); box-shadow:0 5px 14px rgba(37,99,235,.26); border-radius:16px;}
+.driver-banner .db-info{flex:1 1 auto; min-width:0; margin-left:auto; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.9;}
+.driver-banner .db-seat{flex:none; display:inline-flex; align-items:center; margin-left:0; opacity:1; overflow:visible;}
+.driver-banner .db-seat .seatstrip{display:inline-flex;}
+.driver-banner .seatstrip .seat{width:7px; height:7px; border-radius:2.5px; box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.6);}
+.driver-banner .seatstrip .seat.on{background:#fff;}
+.driver-banner .db-all{background:rgba(255,255,255,.22);}
+.idle-dir .dirseg-b.on{background:#EFF6FF;}
+.idle-row{border-radius:14px;}
+.idle-row.has{background:#EFF6FF; border-color:#BFDBFE;}
+.idle-row.sel{border-color:#2563EB; background:#DBEAFE; box-shadow:0 0 0 2px rgba(37,99,235,.14);}
+.idle-row.sel .ir-name{color:#1D4ED8;}
+.idle-row.sm{background:#F8FAFC;}
+.no-badge{background:linear-gradient(135deg,#1E293B,#0F172A); box-shadow:0 6px 16px rgba(15,23,42,.24);}
+.pax-carphoto{border-color:#BFDBFE; background:#EFF6FF; box-shadow:0 3px 10px rgba(37,99,235,.08);}
+.pcp-t{color:#1D4ED8;}
+.pcp-seat{display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:#1D4ED8;}
+.car-seatline{display:flex; align-items:center; gap:6px; margin-top:4px; font-size:12px; font-weight:800; color:#1D4ED8;}
+.cp-seatline{display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12.5px; font-weight:800; color:#1D4ED8;}
+.cp-full{font-size:11px; font-weight:900; color:#fff; background:#10B981; border-radius:999px; padding:2px 7px;}
+.notebox.carnote-view{background:#EFF6FF; border-color:#BFDBFE;}
+.notebox.carnote-view .nb-v{color:#1D4ED8;}
+.hours-toggle .ht-sum{color:#1D4ED8; background:#EFF6FF; border-color:#BFDBFE;}
+.rt-pill.on{color:#1D4ED8;}
+.rt-pill.on i{background:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,.2);}
+.gps-share-row.on{border-color:#BFDBFE; background:#EFF6FF;}
+.gps-share-row.on .gs-lbl b{color:#1D4ED8;}
+.inq-row{border-color:#BFDBFE; background:#EFF6FF;}
+.inq-row-top b{color:#1E40AF;}
+.inq-who{color:#1D4ED8;}
+.inq-row-note{color:#1E40AF;}
+.inq-btn{border-color:#BFDBFE; color:#1E40AF;}
+.inq-card.st-pending{border-color:#BFDBFE; background:#EFF6FF;}
+.inq-card.st-approved{border-color:#BFDBFE; background:#EFF6FF;}
+.inq-badge.approved{background:#EFF6FF; color:#1D4ED8;}
+.slot-tag{background:rgba(37,99,235,.12); color:#1D4ED8;}
+.preroute-notice{background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8;}
+.preroute-notice small{color:#1E40AF;}
+.eta-box.pre{background:#F8FAFC; color:#1D4ED8; border:1.5px solid #BFDBFE;}
+.eta-box.pre .eta-sub{color:#475569;}
+
+/* ETA 박스: 거점으로(enroute·민트) / 출발(driving·블루) */
+.eta-box{background:linear-gradient(135deg,#059669,#10B981); box-shadow:0 6px 16px rgba(16,185,129,.24);}
+.eta-box.amber{background:linear-gradient(135deg,#2563EB,#1D4ED8); box-shadow:0 6px 16px rgba(37,99,235,.26);}
+.eta-box.arrived{background:#ECFDF5; color:#065F46; border:1.5px solid #A7F3D0; box-shadow:none;}
+.eta-box.arrived.amber{background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE;}
+
+/* 모달 */
+.modal-card{border-radius:24px 24px 0 0;}
+.modal-back.center .modal-card{border-radius:22px;}
+.bk-sum,.inq-meta{background:#F8FAFC;}
+.chat-msg.me .cm-b{background:linear-gradient(135deg,#2563EB,#1D4ED8); border-color:#2563EB;}
 </style>
 </head>
 <body>
@@ -751,7 +901,18 @@ const ICON = {
   fit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   target: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>',
   carSm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11"/><rect x="3.5" y="11" width="17" height="6.5" rx="1.8"/><circle cx="7.5" cy="18" r="1.4"/><circle cx="16.5" cy="18" r="1.4"/></svg>',
-  car: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11"/><rect x="3.5" y="11" width="17" height="6.5" rx="1.8"/><circle cx="7.5" cy="18" r="1.4"/><circle cx="16.5" cy="18" r="1.4"/></svg>',
+  car: '<svg class="car-svg" width="40" height="32" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<path d="M12.2 20.5 16.8 9.7A4.6 4.6 0 0 1 21 7.2h13.2a4.6 4.6 0 0 1 4.2 2.5l4.6 10.8z" fill="#60A5FA"/>' +
+    '<path d="M15 19.6 18.1 11.7a2.1 2.1 0 0 1 1.9-1.2h4.9v9.1z" fill="#F8FAFC"/>' +
+    '<path d="M27.2 10.5h6.6a2.1 2.1 0 0 1 1.9 1.2l3 7.9H27.2z" fill="#DBEAFE"/>' +
+    '<rect x="4.5" y="19" width="47" height="13.5" rx="5.5" fill="#2563EB"/>' +
+    '<path d="M4.5 27.6h47v1.4a3.5 3.5 0 0 1-3.5 3.5H14.2a5.5 5.5 0 0 1-5.5-5.5z" fill="#1E293B"/>' +
+    '<rect x="45.5" y="21.8" width="5" height="3.8" rx="1.9" fill="#10B981"/>' +
+    '<rect x="5.2" y="21.8" width="4" height="3.8" rx="1.9" fill="#FDE68A"/>' +
+    '<circle cx="16" cy="33.4" r="5.6" fill="#0F172A"/><circle cx="16" cy="33.4" r="2.3" fill="#CBD5E1"/>' +
+    '<circle cx="40" cy="33.4" r="5.6" fill="#0F172A"/><circle cx="40" cy="33.4" r="2.3" fill="#CBD5E1"/>' +
+    '<path d="M22.5 5.6h11" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>' +
+    '</svg>',
   cap: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 4.5l9.5 5L12 14.5z"/><path d="M6.5 11.8v4.2c1.6 1.4 3.5 2.2 5.5 2.2s3.9-.8 5.5-2.2v-4.2"/></svg>',
   dots: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -759,7 +920,7 @@ const ICON = {
 };
 
 /* ── 1. 장소 데이터 (실제 위경도) ─────────────────── */
-const CAMPUS = { name: '수원대학교', sub: '대운동장', lat: 37.2092, lng: 126.9769 };
+const CAMPUS = { name: '수원대학교', sub: '벨칸토', detail: '벨칸토아트센터', lat: 37.2101, lng: 126.9751 };
 // 경위도 → km 평면 투영 (수원대 기준 동·북 방향 km)
 const kmOf = (lat, lng) => ({ x: (lng - CAMPUS.lng) * 88.5, y: (lat - CAMPUS.lat) * 110.6 });
 const CAMPUS_KM = { x: 0, y: 0 };
@@ -1706,7 +1867,7 @@ function zoomBy(f) {
 /* 핀 렌더 */
 function curCar() { return state.car; }
 function carTargetKm(car) {
-  // assigned(출발 대기) 상태에서는 아직 차가 대운동장에 있으므로 목표 지점은 대운동장이다
+  // assigned(출발 대기) 상태에서는 아직 차가 벨칸토에 있으므로 목표 지점은 벨칸토이다
   if (car && carPhase(car) === 'enroute' && car.currentStop) return dirOf(car) === 'toHome' ? CAMPUS_KM : stopKm(car.currentStop);
   if (car && car.status === 'driving' && car.currentStop) return dirOf(car) === 'toHome' ? stopKm(car.currentStop) : CAMPUS_KM;
   return CAMPUS_KM;
@@ -1759,7 +1920,7 @@ function tickCarTrips() {
   if (moved) { updateCarMarkers(); updateEtaWidgets(); }
   if (arrivedCar && state.mode === 'admin' && arrivedCar.id === state.carId) {
     const stop = stopById(arrivedCar.currentStop);
-    const at = dirOf(arrivedCar) === 'toHome' ? '수원대학교 대운동장' : (stop ? stop.name : '거점');
+    const at = dirOf(arrivedCar) === 'toHome' ? '수원대학교 벨칸토' : (stop ? stop.name : '거점');
     toast(`${arrivedCar.label} ${at} 도착 · 탑승 대기 중`);
   }
 }
@@ -1825,7 +1986,7 @@ function calcEta(car, dest, slot) {
 function etaDestFor(stage, car, stopId) {
   const isHome = dirOf(car) === 'toHome';
   const stop = stopById(stopId || car.currentStop);
-  const campus = { kind: 'campus', name: '수원대학교 대운동장', detail: '대운동장', lat: CAMPUS.lat, lng: CAMPUS.lng };
+  const campus = { kind: 'campus', name: '수원대학교 벨칸토', detail: '벨칸토아트센터', lat: CAMPUS.lat, lng: CAMPUS.lng };
   const sdest = { kind: 'stop', name: stop.name, detail: stop.detail, lat: stop.lat, lng: stop.lng };
   if (stage === 'pickup') return isHome ? campus : sdest;
   return isHome ? sdest : campus;
@@ -1840,9 +2001,9 @@ function etaInner(stage, car, stopId) {
   if (stage === 'pickup') {
     if (dest.kind === 'campus') {
       if (e.arrived) return { arrived: true, html:
-        `<div class="eta-lbl">🏫 수원대학교 대운동장</div><div class="eta-main sm">대운동장 도착 완료 · 탑승 대기 중</div><div class="eta-sub">${esc(stop.name)} 귀가행 · 대운동장에서 승차</div>` };
+        `<div class="eta-lbl">🏫 수원대학교 벨칸토</div><div class="eta-main sm">벨칸토 도착 완료 · 탑승 대기 중</div><div class="eta-sub">${esc(stop.name)} 귀가행 · 벨칸토에서 승차</div>` };
       return { arrived: false, html:
-        `<div class="eta-lbl">🏫 대운동장 승차장까지</div><div class="eta-main">대운동장까지 약 ${fmtMin(e.min)} 남음</div><div class="eta-sub">${hhmm(e.arriveAt)} 도착 예정 · 탑승 대기${road}</div>` };
+        `<div class="eta-lbl">🏫 벨칸토 승차장까지</div><div class="eta-main">벨칸토까지 약 ${fmtMin(e.min)} 남음</div><div class="eta-sub">${hhmm(e.arriveAt)} 도착 예정 · 탑승 대기${road}</div>` };
     }
     if (e.arrived) return { arrived: true, html:
       `<div class="eta-lbl">📍 거점 도착</div><div class="eta-main sm">거점 도착 완료 · 탑승 대기 중</div><div class="eta-sub">${esc(stop.name)} · ${esc(stop.detail)}</div>` };
@@ -1851,9 +2012,9 @@ function etaInner(stage, car, stopId) {
   }
   if (dest.kind === 'campus') {
     if (e.arrived) return { arrived: true, html:
-      `<div class="eta-lbl">🏫 수원대학교 대운동장</div><div class="eta-main sm">대운동장 도착 완료 · 하차 대기 중</div>` };
+      `<div class="eta-lbl">🏫 수원대학교 벨칸토</div><div class="eta-main sm">벨칸토 도착 완료 · 하차 대기 중</div>` };
     return { arrived: false, html:
-      `<div class="eta-lbl">🏫 수원대학교 대운동장</div><div class="eta-main">대운동장까지 약 ${fmtMin(e.min)}</div><div class="eta-sub">${hhmm(e.arriveAt)} 도착 예정${road}</div>` };
+      `<div class="eta-lbl">🏫 수원대학교 벨칸토</div><div class="eta-main">벨칸토까지 약 ${fmtMin(e.min)}</div><div class="eta-sub">${hhmm(e.arriveAt)} 도착 예정${road}</div>` };
   }
   if (e.arrived) return { arrived: true, html:
     `<div class="eta-lbl">🏠 ${esc(stop.name)} 귀가행</div><div class="eta-main sm">${esc(stop.name)} 도착 완료 · 하차 대기 중</div>` };
@@ -1912,7 +2073,7 @@ function updateRouteLine() {
   const pos = carLiveLatLng(car);
   const e = calcEta(car, dest, slot);        // OSRM 요청·ETA 캐시 갱신 (요청은 슬롯별 스로틀)
   if (e.arrived) return;                      // 이미 도착하면 경로선 없음
-  const color = stage === 'pickup' ? '#146C43' : '#926C15';
+  const color = stage === 'pickup' ? '#10B981' : '#2563EB';
   const start = [pos.lat, pos.lng];
   const g = osrmSlotGeo[slot];
   const solid = (g && g.coords && g.coords.length > 1 && g.destKey === routeDestKey(dest) && Date.now() - g.at < 150000) ? g.coords : null;
@@ -1954,10 +2115,14 @@ function pinIcon(html) {
   return L.divIcon({ className: 'cp-div-icon', html, iconSize: [0, 0], iconAnchor: [0, 0] });
 }
 function carPinHtml(car) {
-  const driving = car.status === 'driving';
+  const ph = carPhase(car);
+  const driving = ph === 'driving';
   const sel = car.id === state.carId;
-  return `<button class="pin car ${driving ? 'moving' : ''} ${sel ? 'selcar' : ''}" data-pin="car" data-car="${car.id}" aria-label="${esc(car.name)} 위치, ${car.seats}석">` +
-       `<span class="pin-in"><span class="car-ic">${ICON.car}</span><span class="car-tag">${esc(car.label)}${sel ? ' · 선택' : ''}${car.gpsSharing ? ' · 📍' : ''}</span></span></button>`;
+  const pax = carLoadPax(car);
+  const movingCls = driving ? 'moving' : (ph === 'enroute' ? 'enroute' : '');
+  const fullCls = (pax > 0 && pax >= (parseInt(car.seats, 10) || 4)) ? ' is-full' : '';
+  return `<button class="pin car ${movingCls} ${sel ? 'selcar' : ''}" data-pin="car" data-car="${car.id}" aria-label="${esc(car.name)} 위치, ${car.seats}석 중 ${pax}명 탑승">` +
+       `<span class="pin-in"><span class="car-ic">${ICON.car}</span><span class="car-seats${fullCls}">${seatSlotsHtml(car, pax, { cls: 'xs' })}</span><span class="car-tag">${esc(car.label)}${sel ? ' · 선택' : ''}${car.gpsSharing ? ' · 📍' : ''}</span></span></button>`;
 }
 function updateCarMarkers() {
   if (!leafletMap) return;
@@ -2002,7 +2167,7 @@ function renderPins() {
     const m = L.marker(latLngOfKm(s.km), { icon: pinIcon(html), zIndexOffset: sel ? 600 : 100, keyboard: false, riseOnHover: true }).addTo(pinLayer);
     m.on('click', e => { L.DomEvent.stopPropagation(e); onStopPinClick(s.id); });
   });
-  const destHtml = `<div class="pin dest"><div class="pin-in"><span class="dest-ic">${ICON.cap}</span><span class="dest-tag">수원대학교 대운동장</span></div></div>`;
+  const destHtml = `<div class="pin dest"><div class="pin-in"><span class="dest-ic">${ICON.cap}</span><span class="dest-tag">수원대 벨칸토</span></div></div>`;
   L.marker(latLngOfKm(CAMPUS_KM), { icon: pinIcon(destHtml), zIndexOffset: 50, interactive: false, keyboard: false }).addTo(pinLayer);
   if (state.me) {
     const meHtml = `<div class="pin me"><div class="pin-in"><span class="me-dot"></span></div></div>`;
@@ -2036,15 +2201,16 @@ function renderPins() {
 function carGoingText(c) {
   const ph = carPhase(c);
   const stop = c.currentStop ? stopById(c.currentStop) : null;
-  if (ph === 'driving') return dirOf(c) === 'toHome' ? (stop ? stop.name + '로 이동 중' : '거점으로 이동 중') : '수원대 대운동장으로 이동 중';
-  if (ph === 'enroute') return dirOf(c) === 'toHome' ? '수원대 대운동장 승차장으로 이동 중' : (stop ? stop.name + ' 거점으로 이동 중' : '거점으로 이동 중');
+  if (ph === 'driving') return dirOf(c) === 'toHome' ? (stop ? stop.name + '로 이동 중' : '거점으로 이동 중') : '수원대 벨칸토으로 이동 중';
+  if (ph === 'enroute') return dirOf(c) === 'toHome' ? '수원대 벨칸토 승차장으로 이동 중' : (stop ? stop.name + ' 거점으로 이동 중' : '거점으로 이동 중');
   if (ph === 'assigned') return (stop ? stop.name + ' 배차 완료 · 출발 대기 중' : '배차 완료 · 출발 대기 중');
-  return '대기 중 · 수원대 대운동장';
+  return '대기 중 · 수원대 벨칸토';
 }
 function carPopupHtml(c) {
   const ph = carPhase(c);
   const reg = c.name.indexOf(c.label) === 0 ? c.name.slice(c.label.length).trim() : c.name;
-  const left = Math.max(0, (c.seats || 0) - carLoadPax(c));
+  const paxNow = carLoadPax(c);
+  const left = Math.max(0, (c.seats || 0) - paxNow);
   let timeTxt = ph === 'assigned' ? '출발 대기 중' : '대기 중';
   if (ph === 'enroute' || ph === 'driving') {
     const stage = ph === 'enroute' ? 'pickup' : 'drop';
@@ -2056,7 +2222,8 @@ function carPopupHtml(c) {
   return `<button class="cp-close" data-act="car-pop-close" aria-label="차량 정보 닫기">×</button>
     <div class="cp-top"><span class="cp-no">${esc(c.label)}</span><span class="cp-name">${esc(reg || c.name)}</span>${c.plate ? `<span class="plate-badge">${esc(c.plate)}</span>` : ''}</div>
     <div class="cp-going">${icon} ${esc(carGoingText(c))}</div>
-    <div class="cp-meta"><span>⏱ ${esc(timeTxt)}</span><span>💺 ${left}석 남음</span></div>`;
+    <div class="cp-meta"><span>⏱ ${esc(timeTxt)}</span><span>💺 ${left}석 남음</span></div>
+    <div class="cp-seatline">${seatSlotsHtml(c, paxNow, { cls: 'sm' })}<span>${paxNow}/${c.seats}석 탑승</span>${left === 0 && paxNow > 0 ? '<span class="cp-full">만석</span>' : ''}</div>`;
 }
 function showCarPopup(id) {
   const c = carById(id); if (!c) return;
@@ -2118,7 +2285,7 @@ function render() {
 function sheetMiniText() {
   if (state.mode === 'admin') {
     const c = state.car; if (!c) return '관리자 화면';
-    const place = c.currentStop ? stopById(c.currentStop).name : '대운동장';
+    const place = c.currentStop ? stopById(c.currentStop).name : '벨칸토';
     return `${c.label} · ${carStatusText(c)}${c.status !== 'idle' ? ' · ' + place : ''} · ${carLoadPax(c)}/${c.seats}석`;
   }
   const b = myBooking();
@@ -2240,7 +2407,7 @@ function passengerBooking() {
       if (left === 1) hotHtml += `<div class="sr-hot" style="color:#92400E">⚡ 마감 임박 (1석 남음)</div>`;
     }
     return `<button class="stop-row ${sel ? 'sel' : ''}" data-act="p-stop" data-id="${s.id}" aria-pressed="${sel}">
-      <div class="sr-main"><div class="sr-name">${s.name}</div><div class="sr-detail">${isHome ? '대운동장 출발 목적지' : '📍 ' + esc(s.detail)}</div></div>
+      <div class="sr-main"><div class="sr-name">${s.name}</div><div class="sr-detail">${isHome ? '벨칸토 출발 목적지' : '📍 ' + esc(s.detail)}</div></div>
       <div class="sr-side"><div class="sr-wait ${st.pax ? 'has' : ''}">${st.pax ? st.pax + '명 대기' : '대기 없음'}</div><div class="sr-dist">${openCnt ? `${openCnt}개 시간대 운영` : '운영 시간 없음'}</div>${hotHtml}</div>
     </button>`;
   }).join('');
@@ -2249,11 +2416,11 @@ function passengerBooking() {
   return `<div class="sheet-scroll">
       ${myInquiryCards()}
       <div class="dirseg" role="tablist" aria-label="방향 선택">
-        <button class="dirseg-b ${!isHome ? 'on' : ''}" data-act="p-dir" data-dir="toCampus" role="tab" aria-selected="${!isHome}"><b>🏫 학교로</b><span>14시~00시 · 거점 → 대운동장</span></button>
-        <button class="dirseg-b ${isHome ? 'on' : ''}" data-act="p-dir" data-dir="toHome" role="tab" aria-selected="${isHome}"><b>🏠 귀가</b><span>01시~06시 · 대운동장 → 거점</span></button>
+        <button class="dirseg-b ${!isHome ? 'on' : ''}" data-act="p-dir" data-dir="toCampus" role="tab" aria-selected="${!isHome}"><b>🏫 학교로</b><span>14시~00시 · 거점 → 벨칸토</span></button>
+        <button class="dirseg-b ${isHome ? 'on' : ''}" data-act="p-dir" data-dir="toHome" role="tab" aria-selected="${isHome}"><b>🏠 귀가</b><span>01시~06시 · 벨칸토 → 거점</span></button>
       </div>
       <h1 class="p-title" style="margin-top:14px">${isHome ? '어디로 가실까요?' : '어디서 탈까요?'}</h1>
-      <p class="p-sub">${isHome ? '수원대학교 대운동장에서 출발해요. 갈 곳과 시간을 고르세요.' : '거점과 시간을 고르고 번호표를 받으세요.'}</p>
+      <p class="p-sub">${isHome ? '수원대학교 벨칸토에서 출발해요. 갈 곳과 시간을 고르세요.' : '거점과 시간을 고르고 번호표를 받으세요.'}</p>
       <div class="stop-list" style="margin-top:12px">${rows}</div>
       <button class="add-stop-btn" data-act="p-newstop">➕ 찾는 거점이 없나요? 추가 거점 요청</button>
       ${contactBtnHtml()}
@@ -2282,26 +2449,26 @@ function passengerStatus(b) {
   let title = '', sub = '', carLine = '배정 대기', carSub = '';
   if (b.status === 'waiting') {
     title = '배차 대기 중';
-    sub = isHome ? '대운동장에서 출발하는 귀가 차량이 배정되면 남은 시간을 알려드려요.' : '차량이 배정되면 거점까지 남은 시간을 알려드려요.';
+    sub = isHome ? '벨칸토에서 출발하는 귀가 차량이 배정되면 남은 시간을 알려드려요.' : '차량이 배정되면 거점까지 남은 시간을 알려드려요.';
   } else if (b.status === 'assigned') {
     const ph = car ? carPhase(car) : 'assigned';
     if (ph === 'assigned') {
       title = '배차 완료 · 거점 출발 대기 중';
-      sub = `${cn}가 거점으로 출발하면 남은 시간과 지도 경로를 알려드려요.${isHome ? ' 대운동장 승차예요.' : ''}`;
+      sub = `${cn}가 거점으로 출발하면 남은 시간과 지도 경로를 알려드려요.${isHome ? ' 벨칸토 승차예요.' : ''}`;
     } else {
       title = '지금 타세요';
-      sub = `${cn} 기사에게 ${b.no}번이라고 말해 주세요.${isHome ? ' 대운동장 승차예요.' : ''}`;
+      sub = `${cn} 기사에게 ${b.no}번이라고 말해 주세요.${isHome ? ' 벨칸토 승차예요.' : ''}`;
     }
     carLine = cn;
     carSub = car ? `좌석 ${car.seats}석` : '';
   } else if (b.status === 'riding') {
     title = '탑승 완료 · 운행 중';
-    sub = `${cn} 기사와 함께 ${isHome ? stop.name + '로' : '대운동장으로'} 이동 중이에요.`;
+    sub = `${cn} 기사와 함께 ${isHome ? stop.name + '로' : '벨칸토으로'} 이동 중이에요.`;
     carLine = cn;
-    carSub = isHome ? `${stop.name} 귀가행 운행 중` : '대운동장까지 운행 중';
+    carSub = isHome ? `${stop.name} 귀가행 운행 중` : '벨칸토까지 운행 중';
   } else if (b.status === 'done') {
     title = '운행 완료';
-    sub = isHome ? `${stop.name}에 도착했어요. 편히 귀가하세요.` : '대운동장에 도착했어요. 이용해 주셔서 감사해요.';
+    sub = isHome ? `${stop.name}에 도착했어요. 편히 귀가하세요.` : '벨칸토에 도착했어요. 이용해 주셔서 감사해요.';
     carLine = cn;
     carSub = '운행 완료';
   }
@@ -2322,6 +2489,9 @@ function passengerStatus(b) {
   const who = (b.name || b.phone4) ? `<div class="irow"><span class="il">예약자</span><div class="iv"><b>${esc(b.name || '이름 없음')}</b>${b.phone4 ? `<span>연락처 뒷4자리 ${esc(b.phone4)}</span>` : ''}</div></div>` : '';
   const stopLabel = b.subStop ? `${stop.name} · ${b.subStop}` : stop.name;
   const carPlateBadge = car && car.plate && (b.status === 'assigned' || b.status === 'riding') ? `<span class="plate-badge">${esc(car.plate)}</span>` : '';
+  const carSeatLine = (car && (b.status === 'assigned' || b.status === 'riding'))
+    ? `<div class="car-seatline">${seatSlotsHtml(car, carLoadPax(car), { cls: 'sm' })}<span>${carLoadPax(car)}/${car.seats}석 탑승</span>${(carLoadPax(car) >= car.seats && carLoadPax(car) > 0) ? '<span class="seat-legend is-full">만석</span>' : ''}</div>`
+    : '';
   const paxPhoto = (b.status === 'assigned' && car && car.photo)
     ? `<button class="pax-carphoto" data-act="p-photo-view" aria-label="${esc(car.name)} 차량 사진 크게 보기">
         <img src="${esc(car.photo)}" alt="${esc(car.name)} 차량 사진">
@@ -2329,6 +2499,7 @@ function passengerStatus(b) {
           <div class="pcp-t">🚗 이 차량에 타세요</div>
           <div class="pcp-n">${esc(car.name)}</div>
           ${car.plate ? `<span class="plate-badge">${esc(car.plate)}</span>` : ''}
+          <div class="pcp-seat">${seatSlotsHtml(car, carLoadPax(car), { cls: 'sm' })}<span>${carLoadPax(car)}/${car.seats}석</span></div>
           <div class="pcp-z">탭해서 크게 보기 · 번호판 확인</div>
         </div>
       </button>`
@@ -2361,10 +2532,10 @@ function passengerStatus(b) {
       ${hotBadges}
       ${reconfirm}
       <div class="info-rows">
-        <div class="irow"><span class="il">${isHome ? '도착' : '탈 곳'}</span><div class="iv"><b>${isHome ? `대운동장 → ${esc(stopLabel)}` : esc(stopLabel)}</b><div class="stop-detail-line">📍 ${esc(b.subStop ? b.subStop + ' 승차' : stop.detail)}</div></div></div>
+        <div class="irow"><span class="il">${isHome ? '도착' : '탈 곳'}</span><div class="iv"><b>${isHome ? `벨칸토 → ${esc(stopLabel)}` : esc(stopLabel)}</b><div class="stop-detail-line">📍 ${esc(b.subStop ? b.subStop + ' 승차' : stop.detail)}</div></div></div>
         <div class="irow"><span class="il">시간</span><div class="iv"><b>탑승 시간: ${esc(slot)}</b>${isHome ? '<span>귀가행</span>' : ''}</div></div>
         <div class="irow"><span class="il">인원</span><div class="iv"><b>${b.pax}명</b></div></div>
-        <div class="irow"><span class="il">차</span><div class="iv"><b>${esc(carLine)}</b>${carPlateBadge}${carSub ? `<span>${esc(carSub)}</span>` : ''}</div></div>
+        <div class="irow"><span class="il">차</span><div class="iv"><b>${esc(carLine)}</b>${carPlateBadge}${carSub ? `<span>${esc(carSub)}</span>` : ''}${carSeatLine}</div></div>
         ${who}
       </div>
       ${notesBlock}
@@ -2392,11 +2563,28 @@ function carLoadPax(c) {
   if (isPreStop(c)) return carAssignedPax(c, c.currentStop) + (c.id === state.carId ? state.walkin : 0);
   return 0;
 }
+// 좌석 채움 인디케이터: 좌석 수(기본 4석)만큼 칸을 만들고, 탑승 인원만큼 앞에서부터 한 칸씩 채운다
+function seatSlotsHtml(car, pax, opts = {}) {
+  const seats = Math.max(1, Math.min(12, parseInt(car && car.seats, 10) || 4));
+  const filled = Math.max(0, Math.min(seats, parseInt(pax, 10) || 0));
+  const full = filled >= seats;
+  let cells = '';
+  for (let i = 0; i < seats; i++) cells += `<i class="seat${i < filled ? ' on' : ''}"></i>`;
+  return `<span class="seatstrip ${opts.cls || ''}${full ? ' is-full' : ''}" data-seat-strip data-filled="${filled}" data-seats="${seats}" role="img" aria-label="${seats}석 중 ${filled}석 탑승">${cells}</span>`;
+}
+function seatLegend(car, pax) {
+  const seats = Math.max(1, parseInt(car && car.seats, 10) || 4);
+  const filled = Math.max(0, Math.min(seats, parseInt(pax, 10) || 0));
+  if (filled <= 0) return '<span class="seat-legend">탑승 전</span>';
+  if (filled >= seats) return '<span class="seat-legend is-full">만석</span>';
+  return `<span class="seat-legend">${filled}명 탑승 · ${seats - filled}석 남음</span>`;
+}
 function carStrip() {
   const chips = state.cars.map(c => {
     const sel = c.id === state.carId;
-    return `<button class="carchip ${sel ? 'sel' : ''} st-${c.status}" data-act="a-carchip" data-id="${c.id}" aria-pressed="${sel}" aria-label="${esc(c.label)} ${carStatusText(c)}">
-      <span class="cc-dot"></span><span class="cc-l">${esc(c.label)}</span>
+    const cpax = carLoadPax(c);
+    return `<button class="carchip ${sel ? 'sel' : ''} st-${c.status}" data-act="a-carchip" data-id="${c.id}" aria-pressed="${sel}" aria-label="${esc(c.label)} ${carStatusText(c)} · ${c.seats}석 중 ${cpax}명 탑승">
+      <span class="cc-dot"></span><span class="cc-l">${esc(c.label)}</span>${seatSlotsHtml(c, cpax, { cls: 'xs' })}
     </button>`;
   }).join('');
   return `<div class="carstrip" aria-label="차량 선택"><button class="carchip allboard" data-act="a-allboard" aria-label="전체 차량 현황">🚐 전체 현황</button>${chips}<button class="carchip add" data-act="a-caradd" aria-label="차량 추가">+</button></div>`;
@@ -2406,7 +2594,7 @@ function driverBanner() {
   if (!state.driverCarNo) return carStrip();
   const c = state.car;
   if (!c) return '';
-  return `<div class="driver-banner"><b>🚗 기사님 화면 · ${esc(c.label)}</b><span>${esc(c.name)} · ${c.seats}석</span><button class="db-all" data-act="a-allboard" aria-label="전체 차량 현황">🚐 전체 현황</button></div>`;
+  return `<div class="driver-banner"><b>🚗 기사님 화면 · ${esc(c.label)}</b><span class="db-info">${esc(c.name)} · ${c.seats}석</span><span class="db-seat">${seatSlotsHtml(c, carLoadPax(c), { cls: 'xs' })}</span><button class="db-all" data-act="a-allboard" aria-label="전체 차량 현황">🚐 전체 현황</button></div>`;
 }
 function gpsAgo(t) {
   if (!t) return '';
@@ -2433,10 +2621,10 @@ function carCard() {
   const statusLine = ph === 'assigned'
     ? '배차 완료 · 거점 출발 대기 중'
     : ph === 'enroute'
-      ? (isHome ? `대운동장 승차장으로 이동 중 · ${stopById(c.currentStop).name} 귀가행` : `거점으로 이동 중 · ${stopById(c.currentStop).name}`)
+      ? (isHome ? `벨칸토 승차장으로 이동 중 · ${stopById(c.currentStop).name} 귀가행` : `거점으로 이동 중 · ${stopById(c.currentStop).name}`)
       : ph === 'driving'
-        ? (isHome ? `운행 중 · ${stopById(c.currentStop).name}로 이동` : '운행 중 · 대운동장으로 이동')
-        : '대기 중 · 대운동장';
+        ? (isHome ? `운행 중 · ${stopById(c.currentStop).name}로 이동` : '운행 중 · 벨칸토으로 이동')
+        : '대기 중 · 벨칸토';
   const note = state.carNotes[c.id] ? state.carNotes[c.id].text : '';
   const plate = c.plate ? String(c.plate) : '';
   const photoHtml = c.photo
@@ -2453,6 +2641,7 @@ function carCard() {
         <div class="carcard-name">${esc(c.name)}</div>
         <div class="carcard-seats"><b>${pax}</b>/${c.seats}석</div>
       </div>
+      <div class="carcard-seatrow"><span class="seat-lbl">좌석</span>${seatSlotsHtml(c, pax)}${seatLegend(c, pax)}</div>
       <div class="carcard-statusrow">
         <div class="carcard-status">${esc(statusLine)}</div>
         ${plate ? `<span class="plate-badge" aria-label="차량번호 ${esc(plate)}">${esc(plate)}</span>` : ''}
@@ -2643,7 +2832,7 @@ function adminPreDepart(phase) {
     return `<button class="chip ${on ? 'on' : 'off'}" data-act="a-chip" data-id="${b.id}" aria-pressed="${on}"><span class="c-no">${b.no}번</span>${slotTag(b)}${b.subStop ? `<span class="c-sub">${esc(b.subStop)}</span>` : ''}<span class="c-pax">${b.pax}명</span><span class="rc-badge ${b.reconfirmed ? 'ok' : ''}">${b.reconfirmed ? '✅ 타러옴' : '대기'}</span>${on ? ICON.check : ''}</button>`;
   }).join('');
   const emptyMsg = isHome
-    ? '대운동장으로 귀가하는 대기 번호가 없어요. 번호 없이 탄 사람만 계산해 출발할 수 있어요.'
+    ? '벨칸토으로 귀가하는 대기 번호가 없어요. 번호 없이 탄 사람만 계산해 출발할 수 있어요.'
     : '이 거점에 대기 번호가 없어요. 번호 없이 탄 사람만 계산해 출발할 수 있어요.';
   const noteLines = list.map(b => {
     const n = state.bookingNotes[b.id] && state.bookingNotes[b.id].text;
@@ -2656,9 +2845,9 @@ function adminPreDepart(phase) {
       <div class="flow">
         <div class="flow-stoprow">
           <div>
-            <div class="flow-cap">${isHome ? '🏠 귀가행 목적지 · 대운동장 출발' : '🏫 학교행 출발 거점'}</div>
+            <div class="flow-cap">${isHome ? '🏠 귀가행 목적지 · 벨칸토 출발' : '🏫 학교행 출발 거점'}</div>
             <div class="flow-name">${stop.name}</div>
-            <div class="flow-detail">📍 ${isHome ? '수원대학교 대운동장 승차 → ' + esc(stop.name) : esc(stop.detail)}</div>
+            <div class="flow-detail">📍 ${isHome ? '수원대학교 벨칸토 승차 → ' + esc(stop.name) : esc(stop.detail)}</div>
           </div>
           <button class="link-btn" data-act="a-pickstop">거점 변경</button>
         </div>
@@ -2699,8 +2888,8 @@ function adminDriving() {
   const car = state.car;
   const isHome = dirOf(car) === 'toHome';
   const stop = car.currentStop ? stopById(car.currentStop) : null;
-  const place = isHome ? (stop ? stop.name : '거점') : '대운동장';
-  const fromTxt = isHome ? '수원대학교 대운동장 출발' : (car.tripFrom && stopById(car.tripFrom) ? stopById(car.tripFrom).name + ' 출발' : '');
+  const place = isHome ? (stop ? stop.name : '거점') : '벨칸토';
+  const fromTxt = isHome ? '수원대학교 벨칸토 출발' : (car.tripFrom && stopById(car.tripFrom) ? stopById(car.tripFrom).name + ' 출발' : '');
   return `<div class="sheet-scroll">
       ${driverBanner()}
       ${carCard()}
@@ -2948,7 +3137,7 @@ function openNewStopModal() {
   const dir = state.pDir || 'toCampus';
   const isHome = dir === 'toHome';
   const slots = slotsForDir(dir);
-  const dirOpts = `<option value="toCampus" ${!isHome ? 'selected' : ''}>🏫 학교행 (거점 → 대운동장)</option><option value="toHome" ${isHome ? 'selected' : ''}>🏠 귀가행 (대운동장 → 거점)</option>`;
+  const dirOpts = `<option value="toCampus" ${!isHome ? 'selected' : ''}>🏫 학교행 (거점 → 벨칸토)</option><option value="toHome" ${isHome ? 'selected' : ''}>🏠 귀가행 (벨칸토 → 거점)</option>`;
   const curSlot = slots.includes(state.timeSlot) ? state.timeSlot : slots[0];
   const slotOpts = slots.map(t => `<option value="${esc(t)}" ${t === curSlot ? 'selected' : ''}>${esc(t)}</option>`).join('');
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
@@ -3375,7 +3564,7 @@ function goEnroute() {
   saveCar();
   render();
   updateRouteLine();
-  const toName = isHome ? '수원대학교 대운동장' : stop.name;
+  const toName = isHome ? '수원대학교 벨칸토' : stop.name;
   toast(`${car.label} ${toName}로 출발 · 남은 시간과 지도 경로를 표시할게요`);
   startCarMove(car);
   const destKm = isHome ? CAMPUS_KM : stop.km;
@@ -3406,11 +3595,11 @@ function depart() {
     }
   });
   car.status = 'driving'; car.tripPax = total; car.tripWalkin = state.walkin; car.tripFrom = stopId; car.lastUpdate = Date.now();
-  // 승차 지점에서 출발하므로 현재 위치를 승차 지점으로 맞춘다 (학교행: 거점, 귀가행: 대운동장)
+  // 승차 지점에서 출발하므로 현재 위치를 승차 지점으로 맞춘다 (학교행: 거점, 귀가행: 벨칸토)
   if (!hasGpsFix(car)) { carPosMap[car.id] = { ...(dir === 'toHome' ? CAMPUS_KM : stopKm(stopId)) }; delete carTrips[car.id]; }
   state.deselected = new Set(); state.walkin = 0;
   saveBookings(); saveCar();
-  toast(dir === 'toHome' ? `${total}명 태우고 ${stopById(stopId).name}으로 출발했어요` : `${total}명 태우고 대운동장으로 출발했어요`);
+  toast(dir === 'toHome' ? `${total}명 태우고 ${stopById(stopId).name}으로 출발했어요` : `${total}명 태우고 벨칸토으로 출발했어요`);
   render();
   fitPoints([stopKm(stopId), CAMPUS_KM], 54);
   startCarMove(car);
@@ -3436,7 +3625,7 @@ function arrive() {
   state.bookings.forEach(b => { if (b.status === 'riding' && b.carId === car.id) { b.status = 'done'; b.doneAt = Date.now(); stopPaxGps('booking', b.id, true); } });
   const donePax = car.tripPax || 0;
   recordTripStats(car, tripStopId, donePax);
-  // GPS를 공유하지 않는 차량은 도착 지점(학교행: 대운동장, 귀가행: 내린 거점)에 세운다
+  // GPS를 공유하지 않는 차량은 도착 지점(학교행: 벨칸토, 귀가행: 내린 거점)에 세운다
   if (!hasGpsFix(car) && car.currentStop) carPosMap[car.id] = { ...(dirOf(car) === 'toHome' ? stopKm(car.currentStop) : CAMPUS_KM) };
   delete carTrips[car.id];
   car.status = 'idle'; car.tripPax = 0; car.tripWalkin = 0; car.tripFrom = null; car.currentStop = null; car.lastUpdate = Date.now();
@@ -3531,7 +3720,7 @@ async function createBooking(name, phone4) {
     render();
     focusStop(stopId);
     toast(`${no}번 번호표를 받았어요`);
-    if (assigned) setTimeout(() => toast(`${no}번 · 지금 ${dir === 'toHome' ? '대운동장' : stopLabelOf(stopId, subStop)}에 있는 ${car.name}로 오세요`, 2600), 1200);
+    if (assigned) setTimeout(() => toast(`${no}번 · 지금 ${dir === 'toHome' ? '벨칸토' : stopLabelOf(stopId, subStop)}에 있는 ${car.name}로 오세요`, 2600), 1200);
   } catch (e) {
     state._bookPending = false;
     state.myId = null; DataAdapter.saveMyBookingId(null);
@@ -3582,7 +3771,7 @@ function subStopChipsPassenger(stopId) {
 function bkStopLabelHtml() {
   const s = stopById(state.pStop);
   const lbl = stopLabelOf(state.pStop, state.subStop);
-  return state.pDir === 'toHome' ? `대운동장 → ${esc(lbl)}` : esc(lbl);
+  return state.pDir === 'toHome' ? `벨칸토 → ${esc(lbl)}` : esc(lbl);
 }
 function openBookingModal() {
   const s = stopById(state.pStop);
@@ -3592,7 +3781,7 @@ function openBookingModal() {
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>예약 확인</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <div class="bk-sum">
-        <div class="bk-row"><span>${isHome ? '도착' : '탈 곳'}</span><b id="bkStopLabel">${bkStopLabelHtml()}</b><em>${isHome ? '대운동장 출발' : (state.subStop ? '' : esc(s.detail))}</em></div>
+        <div class="bk-row"><span>${isHome ? '도착' : '탈 곳'}</span><b id="bkStopLabel">${bkStopLabelHtml()}</b><em>${isHome ? '벨칸토 출발' : (state.subStop ? '' : esc(s.detail))}</em></div>
         <div class="bk-row"><span>시간</span><b>${esc(state.timeSlot)}</b><em>${isHome ? '귀가행' : '학교행'}</em></div>
         <div class="bk-row"><span>인원</span><b>${state.pax}명</b></div>
       </div>
@@ -3636,7 +3825,7 @@ function openStopPicker() {
     const isCur = curSame && cur === s.id;
     const openList = openSlotsOf(s.id, dir);
     return `<button class="pick-row ${isCur ? 'cur' : ''}" data-mact="pick" data-id="${s.id}">
-      <div><div class="pr-name">${s.name}${isStopHidden(s.id) ? ' <span class="smc-state off">숨김</span>' : ''}</div><div class="pr-detail">${isHome ? '대운동장 출발 → ' + s.name : s.detail} · ${distText(s)}</div>
+      <div><div class="pr-name">${s.name}${isStopHidden(s.id) ? ' <span class="smc-state off">숨김</span>' : ''}</div><div class="pr-detail">${isHome ? '벨칸토 출발 → ' + s.name : s.detail} · ${distText(s)}</div>
         <div class="pr-times">🏫 ${stS.pax}명 · 🏠 ${stH.pax}명 · ${openList.length ? '열린 시간 ' + openList.length + '개' : '<span class="pr-closed">열린 시간 없음</span>'}</div></div>
       <div class="pr-side"><div class="pr-wait ${st.pax ? '' : 'none'}">${isHome ? '귀가 ' : ''}${st.pax ? st.pax + '명 대기' : '대기 없음'}</div>${isCur ? '<span class="pr-tag">지금 여기</span>' : ''}</div>
     </button>`;
@@ -3644,10 +3833,10 @@ function openStopPicker() {
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>거점 · 방향 고르기</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <div class="dirseg" role="tablist" aria-label="방향 선택">
-        <button class="dirseg-b ${!isHome ? 'on' : ''}" data-mact="pickdir" data-dir="toCampus" role="tab" aria-selected="${!isHome}"><b>🏫 학교행</b><span>거점 → 대운동장 · 14시~00시</span></button>
-        <button class="dirseg-b ${isHome ? 'on' : ''}" data-mact="pickdir" data-dir="toHome" role="tab" aria-selected="${isHome}"><b>🏠 귀가행</b><span>대운동장 → 거점 · 01시~06시</span></button>
+        <button class="dirseg-b ${!isHome ? 'on' : ''}" data-mact="pickdir" data-dir="toCampus" role="tab" aria-selected="${!isHome}"><b>🏫 학교행</b><span>거점 → 벨칸토 · 14시~00시</span></button>
+        <button class="dirseg-b ${isHome ? 'on' : ''}" data-mact="pickdir" data-dir="toHome" role="tab" aria-selected="${isHome}"><b>🏠 귀가행</b><span>벨칸토 → 거점 · 01시~06시</span></button>
       </div>
-      <p class="mc-sub" style="margin-top:10px">${isHome ? '거점을 고르면 차가 대운동장에서 승차 대기로 배차돼요. 거점으로 출발을 누르면 이동과 ETA·경로선이 표시돼요.' : '거점을 고르면 ' + esc(state.car.label) + '가 그 거점에 배차돼요. 거점으로 출발을 누르면 남은 시간과 지도 경로선이 표시돼요.'}</p>
+      <p class="mc-sub" style="margin-top:10px">${isHome ? '거점을 고르면 차가 벨칸토에서 승차 대기로 배차돼요. 거점으로 출발을 누르면 이동과 ETA·경로선이 표시돼요.' : '거점을 고르면 ' + esc(state.car.label) + '가 그 거점에 배차돼요. 거점으로 출발을 누르면 남은 시간과 지도 경로선이 표시돼요.'}</p>
       <div class="pick-list">${rows}</div>
     </div></div>`);
 }
@@ -3746,7 +3935,7 @@ function openNoticeModal() {
   openModal(`<div class="modal-back" data-mact="backdrop"><div class="modal-card" role="dialog" aria-modal="true">
       <div class="mc-head"><h3>긴급 공지 1줄</h3><button class="x" data-mact="close" aria-label="닫기">${ICON.x}</button></div>
       <p class="mc-sub">모든 탑승자·기사 화면 상단에 빨간 배너로 바로 떠요. 비워 두면 내려가요.</p>
-      <label class="field"><span>공지 내용 (한 줄)</span><input id="noticeInput" maxlength="120" placeholder="예: 15시 강남행 차량 20분 지연 · 대운동장 집결" value="${esc(cur)}" autocomplete="off"></label>
+      <label class="field"><span>공지 내용 (한 줄)</span><input id="noticeInput" maxlength="120" placeholder="예: 15시 강남행 차량 20분 지연 · 벨칸토 집결" value="${esc(cur)}" autocomplete="off"></label>
       <div class="btn-row">
         <button class="btn btn-ghost" data-mact="notice-clear">공지 내리기</button>
         <button class="btn btn-primary grow" data-mact="notice-save">공지 올리기</button>
@@ -3843,7 +4032,7 @@ function openInfo() {
         <li><b>긴급 공지</b> — 메뉴 → 긴급 공지 1줄 로 올리면 모든 화면 상단에 빨간 배너로 실시간 표시돼요.</li>
         <li><b>바텀시트</b> — 손잡이(—)를 아래로 드래그하거나 탭하면 접혀서 지도가 넓게 보여요. 오른쪽 버튼으로 접힘 ↔ 기본 ↔ 확장.</li>
         <li><b>다중 차량</b> — 1호차~10호차를 따로 배차·운행하고, 메뉴 → 차량 관리에서 추가·수정·삭제할 수 있어요(좌석 1~12석).</li>
-        <li><b>배차 → 거점으로 출발 → 출발하기</b> — <b>배차하기</b>를 누르면 차량이 <b>배차 완료 · 거점 출발 대기 중</b>이 되고(이때는 ETA·경로선 없음), <b>🚗 거점으로 출발</b>을 누르면 그때부터 <b>거점까지 남은 시간(ETA)</b>과 지도 위 <b>차량 → 거점 실제 도로 예상 경로선</b>이 그려져요. 탑승자를 태우고 <b>출발하기</b>를 누르면 지도 경로선이 <b>차량 → 대운동장</b>(귀가행은 <b>대운동장 → 거점</b>)으로 바뀌고 목적지 ETA가 표시돼요. 도착 완료 후 실적이 누적돼요.</li>
+        <li><b>배차 → 거점으로 출발 → 출발하기</b> — <b>배차하기</b>를 누르면 차량이 <b>배차 완료 · 거점 출발 대기 중</b>이 되고(이때는 ETA·경로선 없음), <b>🚗 거점으로 출발</b>을 누르면 그때부터 <b>거점까지 남은 시간(ETA)</b>과 지도 위 <b>차량 → 거점 실제 도로 예상 경로선</b>이 그려져요. 탑승자를 태우고 <b>출발하기</b>를 누르면 지도 경로선이 <b>차량 → 벨칸토</b>(귀가행은 <b>벨칸토 → 거점</b>)으로 바뀌고 목적지 ETA가 표시돼요. 도착 완료 후 실적이 누적돼요.</li>
         <li><b>전체 차량 현황</b> — 관리자 차량 칩 줄의 <b>🚐 전체 현황</b>(또는 메뉴 → 전체 차량 현황)을 누르면 1~10호차 상태·인원·번호판을 한눈에 보고, 한 번 탭하면 그 호차로 전환돼요.</li>
         <li><b>지금 근처 오는 차</b> — 탑승자 화면에서 지도 위 차량 아이콘을 탭하면 <b>호차 · 차량명 · 번호판 · 어디로 가는 중 · 남은 시간 · 남은 좌석</b>이 미니 카드로 떠요.</li>
         <li><b>화면 켜짐 유지(Wake Lock)</b> — 기사·관리자 차량 카드의 <b>🔆 화면 켜짐 유지</b> 스위치를 켜면 운전 중 화면이 꺼지지 않아요(지원 브라우저에서). 메뉴 → <b>📲 홈 화면에 앱처럼 추가</b>로 홈 화면 아이콘(전체 화면 실행)으로도 쓸 수 있어요.</li>
@@ -4024,17 +4213,18 @@ function allCarRowHtml(c) {
   let stTxt = '대기 중';
   if (ph === 'driving') {
     if (dirOf(c) === 'toHome') stTxt = (stop ? stop.name : '거점') + '로 이동 중';
-    else stTxt = (c.tripFrom && stopById(c.tripFrom) ? stopById(c.tripFrom).name + ' 출발 ' : '') + '대운동장 이동 중';
+    else stTxt = (c.tripFrom && stopById(c.tripFrom) ? stopById(c.tripFrom).name + ' 출발 ' : '') + '벨칸토 이동 중';
   } else if (ph === 'enroute') {
-    stTxt = dirOf(c) === 'toHome' ? '대운동장 승차장으로 이동 중' : (stop ? stop.name + ' 거점으로 이동 중' : '거점으로 이동 중');
+    stTxt = dirOf(c) === 'toHome' ? '벨칸토 승차장으로 이동 중' : (stop ? stop.name + ' 거점으로 이동 중' : '거점으로 이동 중');
   } else if (ph === 'assigned') {
     stTxt = '배차 완료 · 거점 출발 대기 중' + (stop ? ' (' + stop.name + ')' : '');
   }
   const cur = c.id === state.carId;
   return `<button class="allcar-row st-${esc(ph)} ${cur ? 'cur' : ''}" data-mact="allcar-go" data-id="${esc(c.id)}" aria-label="${esc(c.label)} ${esc(stTxt)}${cur ? ' · 지금 보는 중' : ' · 전환'}">
       <div class="ac-main">
-        <div class="ac-lead"><span class="ac-no">${esc(c.label)}</span>${c.model ? `<span class="ac-model">· ${esc(c.model)}</span>` : ''}${c.plate ? `<span class="plate-badge">${esc(c.plate)}</span>` : ''}${pax ? `<span class="ac-pax">(${pax}명)</span>` : ''}</div>
+        <div class="ac-lead"><span class="ac-no">${esc(c.label)}</span>${c.model ? `<span class="ac-model">· ${esc(c.model)}</span>` : ''}${c.plate ? `<span class="plate-badge">${esc(c.plate)}</span>` : ''}</div>
         <div class="ac-st">${esc(stTxt)}</div>
+        <div class="ac-seatrow">${seatSlotsHtml(c, pax, { cls: 'sm' })}<span class="ac-pax">${pax}/${c.seats}석${(pax >= c.seats && pax > 0) ? ' · 만석' : ''}</span></div>
       </div>
       <div class="ac-side">${cur ? '<span class="ac-cur">지금 보는 중</span>' : '<span class="ac-go">전환 ›</span>'}</div>
     </button>`;
@@ -4438,7 +4628,7 @@ function boot() {
   measure();
   initMap();
 
-  $('#brandIco').innerHTML = ICON.bus;
+  $('#brandIco').innerHTML = '<span class="brand-s">S</span>';
   $('#fitIco').innerHTML = ICON.fit;
   $('#menuBtn').innerHTML = ICON.dots;
 
